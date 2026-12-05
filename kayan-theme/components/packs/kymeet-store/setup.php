@@ -347,7 +347,7 @@ function kymeet_store_pwa_head() {
 	if ( ! kymeet_store_active() ) {
 		return;
 	}
-	echo '<meta name="theme-color" content="#FFFFFF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">';
+	echo '<meta name="theme-color" content="#C9A35A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">';
 	echo '<link rel="manifest" href="' . esc_url( add_query_arg( 'kymeet-manifest', '1', home_url( '/' ) ) ) . '">';
 }
 add_action( 'template_redirect', 'kymeet_store_manifest_json' );

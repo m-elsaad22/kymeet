@@ -17,7 +17,7 @@ if( !isset($_GET['ajax']) ) {
 		if ( $kymeet_mode ) {
 			echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
 			echo '<meta charset="utf-8">';
-			echo '<meta name="theme-color" content="#FFFFFF">';
+			echo '<meta name="theme-color" content="#C9A35A">';
 			$font_preload = get_template_directory_uri() . '/assets/fonts/ibm-plex-sans-arabic/400.woff2';
 			echo '<link rel="preload" href="' . esc_url( $font_preload ) . '" as="font" type="font/woff2" crossorigin>';
 		} else {
