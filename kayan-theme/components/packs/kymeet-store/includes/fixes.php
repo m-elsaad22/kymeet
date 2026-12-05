@@ -45,7 +45,7 @@ function kymeet_app_suppress_legacy_chrome() {
 	echo '<style id="kymeet-app-legacy-hide">';
 	echo 'body.kymeet-app #rukn-toc-tab,body.kymeet-app #rukn-toc-panel,body.kymeet-app #rukn-toc-backdrop{display:none!important}';
 	echo 'body.kymeet-app .order-services-phonenumber,body.kymeet-app .order-services--overlay,body.kymeet-app .-order-services--single--popoover,body.kymeet-app .services-grid{display:none!important}';
-	echo 'body.kymeet-app footer:not(.kymeet-site-footer){display:none!important}';
+	echo 'body.kymeet-app footer:not(.kymeet-site-footer):not(.qs-foot){display:none!important}';
 	echo 'body.kymeet-app #loader{display:none!important;pointer-events:none!important}';
 	echo 'body.kymeet-app.before-start{opacity:1!important;visibility:visible!important}';
 	echo '</style>';
@@ -53,62 +53,21 @@ function kymeet_app_suppress_legacy_chrome() {
 add_action( 'wp_head', 'kymeet_app_suppress_legacy_chrome', 99 );
 
 /**
- * Late contrast overrides for dark v4 blocks.
- * Root cause: global `h1,h2,h3,h4{color:var(--royal-800)}` from kymeet.css paints
- * `.v4-spot h3` / `.v4-strip h3` navy on navy. Live still inlines old #kymeet-v4-css
- * without element colors. Force #fff on the exact markup:
- *   <a class="v4-spot">…<div><small>بيت العطر</small><h3>…</h3>…
- *   <section class="v4-strip"><div><h3>توصيل داخل مصر</h3><p>…
- * Injected in head + footer so leftover inline/theme CSS cannot win.
+ * Contrast / readability for Qissa homepage + leftover global heading colors.
+ * Light hero/copy stays dark-on-cream; brand blocks / gold footer stay white-on-dark.
  */
 function kymeet_app_contrast_css() {
-	$css  = 'html body.kymeet-app .v4-hero__copy,html body.kymeet-app .v4-hero__copy h2,html body.kymeet-app .v4-hero__copy p,html body.kymeet-app .v4-hero__copy .v4-kicker{color:#fff!important}';
-	$css .= 'html body.kymeet-app a.v4-spot,html body.kymeet-app .v4-spot,html body.kymeet-app a.v4-spot.v4-spot--flip{color:#fff!important}';
-	$css .= 'html body.kymeet-app a.v4-spot>div,html body.kymeet-app .v4-spot>div{background:transparent!important;color:#fff!important;box-shadow:none!important;padding:0!important}';
-	$css .= 'html body.kymeet-app a.v4-spot small,html body.kymeet-app .v4-spot small,html body.kymeet-app a.v4-spot h3,html body.kymeet-app .v4-spot h3,html body.kymeet-app a.v4-spot>div small,html body.kymeet-app a.v4-spot>div h3{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff!important}';
-	$css .= 'html body.kymeet-app a.v4-spot .v4-btn,html body.kymeet-app .v4-spot .v4-btn,html body.kymeet-app a.v4-spot span.v4-btn{background:#fff!important;color:#0A1A3D!important;-webkit-text-fill-color:#0A1A3D!important}';
-	$css .= 'html body.kymeet-app section.v4-strip,html body.kymeet-app .v4-strip,html body.kymeet-app section.v4-strip>div,html body.kymeet-app .v4-strip>div{color:#fff!important}';
-	$css .= 'html body.kymeet-app section.v4-strip h3,html body.kymeet-app .v4-strip h3,html body.kymeet-app section.v4-strip>div h3,html body.kymeet-app .v4-strip>div h3,html body.kymeet-app section.v4-strip p,html body.kymeet-app .v4-strip p,html body.kymeet-app section.v4-strip>div p{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff!important}';
-	$css .= 'html body.kymeet-app .v4-modal__card{background:linear-gradient(180deg,#F7FAFF,#E7F1FF 55%,#D6E8FF)!important;color:#0A1A3D!important;border:1px solid rgba(15,76,168,.16)}';
-	$css .= 'html body.kymeet-app .v4-modal__card .v4-kicker{color:#0F4CA8!important}';
-	$css .= 'html body.kymeet-app .v4-modal__card h2{color:#0A1A3D!important}';
-	$css .= 'html body.kymeet-app .v4-modal__card p{color:#33415C!important}';
-	$css .= 'html body.kymeet-app .v4-modal__card .v4-btn{background:#0F4CA8!important;color:#fff!important}';
-	$css .= 'html body.kymeet-app .v4-modal__x{background:rgba(15,76,168,.12)!important;color:#0A1A3D!important}';
-	$css .= 'html body.kymeet-app .v4-deal small,html body.kymeet-app .v4-deal h3,html body.kymeet-app .v4-brand__copy,html body.kymeet-app .v4-brand__copy h2,html body.kymeet-app .v4-brand__copy p,html body.kymeet-app .v4-bcount,html body.kymeet-app .v4-foot,html body.kymeet-app .v4-foot h5,html body.kymeet-app .v4-foot a,html body.kymeet-app .v4-foot p,html body.kymeet-app .v4-foot li,html body.kymeet-app .v4-logo,html body.kymeet-app .v4-bag,html body.kymeet-app .v4-bag b,html body.kymeet-app .v4-bag small{color:#fff!important}';
-	$css .= 'html body.kymeet-app .v4-brand__copy p{color:rgba(255,255,255,.92)!important}';
-	$css .= 'html body.kymeet-app .v4-card h3,html body.kymeet-app .v4-card b,html body.kymeet-app .v4-sec h2{color:#0A1A3D!important}';
-	$css .= 'html body.kymeet-app .v4-sec p{color:#5C6B8A!important}';
-	$css .= 'html body.kymeet-app .v4-hnav a,html body.kymeet-app .v4-act{color:#0A1A3D!important}';
+	$css  = 'html body.kymeet-app .qs-hero__title,html body.kymeet-app .qs-hero__desc,html body.kymeet-app h1.qs-hero__title{color:#111!important;-webkit-text-fill-color:#111!important}';
+	$css .= 'html body.kymeet-app .qs-hero__kicker{color:#C9A35A!important}';
+	$css .= 'html body.kymeet-app .qs-sec__title,html body.kymeet-app .qs-card__name h3,html body.kymeet-app .qs-card__now,html body.kymeet-app .qs-card__vendor,html body.kymeet-app .qs-cat__label{color:#111!important}';
+	$css .= 'html body.kymeet-app .qs-sec__sub,html body.kymeet-app .qs-hero__desc{color:#6B7280!important}';
+	$css .= 'html body.kymeet-app .qs-brand__title,html body.kymeet-app .qs-brand__desc,html body.kymeet-app .qs-brand__count,html body.kymeet-app .qs-see-all--light{color:#fff!important;-webkit-text-fill-color:#fff!important}';
+	$css .= 'html body.kymeet-app .qs-foot,html body.kymeet-app .qs-foot h5,html body.kymeet-app .qs-foot a,html body.kymeet-app .qs-foot p,html body.kymeet-app .qs-foot li,html body.kymeet-app .qs-logo,html body.kymeet-app .qs-bag,html body.kymeet-app .qs-bag b,html body.kymeet-app .qs-bag small,html body.kymeet-app .qs-brands__item{color:#fff!important}';
+	$css .= 'html body.kymeet-app .qs-btn--primary{background:#C9A35A!important;color:#fff!important}';
 	$css .= '@media (max-width:720px){';
-	$css .= 'html body.kymeet-app .v4-hero__stage{overflow:hidden!important}';
-	$css .= 'html body.kymeet-app .v4-hero__view{min-height:0!important;height:auto!important}';
-	$css .= 'html body.kymeet-app .v4-slide{position:relative!important;inset:auto!important;display:none!important;opacity:1!important;visibility:visible!important;grid-template-columns:1fr!important;padding:14px 12px 16px!important;gap:10px!important}';
-	$css .= 'html body.kymeet-app .v4-slide.is-on{display:grid!important}';
-	$css .= 'html body.kymeet-app .v4-hero__copy{min-width:0!important;max-width:100%!important}';
-	$css .= 'html body.kymeet-app .v4-hero__copy h2{color:#fff!important;font-size:clamp(13px,3.6vw,16px)!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;word-break:keep-all!important;-webkit-text-fill-color:#fff!important}';
-	$css .= 'html body.kymeet-app .v4-hero__copy p{color:rgba(255,255,255,.92)!important;font-size:clamp(10px,2.8vw,11px)!important;line-height:1.3!important;margin:4px 0 8px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;word-break:keep-all!important}';
-	$css .= 'html body.kymeet-app .v4-hero__card{height:auto!important;max-height:none!important;padding:10px 12px 14px!important;min-width:0!important}';
-	$css .= 'html body.kymeet-app .v4-hero__card img{max-height:112px!important}';
-	$css .= 'html body.kymeet-app .v4-hero__card strong{display:block!important;font-size:13px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;letter-spacing:.01em!important;max-width:100%!important}';
-	$css .= 'html body.kymeet-app .v4-cats{display:flex!important;overflow-x:auto!important;gap:10px!important}';
-	$css .= 'html body.kymeet-app .v4-cat{flex:0 0 auto!important;width:78px!important;font-size:11px!important}';
-	$css .= 'html body.kymeet-app .v4-cat b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}';
-	$css .= 'html body.kymeet-app a.v4-spot>div,html body.kymeet-app .v4-spot>div{background:transparent!important;color:#fff!important}';
-	$css .= 'html body.kymeet-app a.v4-spot h3,html body.kymeet-app .v4-spot h3{color:#fff!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;-webkit-text-fill-color:#fff!important}';
-	$css .= 'html body.kymeet-app a.v4-spot small,html body.kymeet-app .v4-spot small{color:#fff!important;-webkit-text-fill-color:#fff!important}';
-	$css .= 'html body.kymeet-app section.v4-strip h3,html body.kymeet-app .v4-strip h3,html body.kymeet-app section.v4-strip>div h3,html body.kymeet-app .v4-strip p{color:#fff!important;-webkit-text-fill-color:#fff!important}';
-	$css .= 'html body.kymeet-app .v4-card__img{overflow:hidden!important;height:140px!important}';
-	$css .= 'html body.kymeet-app .v4-card__body{position:relative!important;z-index:1!important;background:#fff!important;padding-top:8px!important;min-width:0!important}';
-	$css .= 'html body.kymeet-app .v4-card__body>a{display:block!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}';
-	$css .= 'html body.kymeet-app .v4-card small,html body.kymeet-app .v4-card h3{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-height:0!important;max-width:100%!important}';
-	$css .= 'html body.kymeet-app .v4-rail__btn{display:none!important}';
-	$css .= 'html body.kymeet-app .v4-deals{grid-template-columns:1fr!important}';
-	$css .= 'html body.kymeet-app .v4-deal{display:grid!important;grid-template-columns:1fr!important;grid-template-areas:"media" "kicker" "title" "cta"!important;min-height:0!important;padding:14px!important;gap:8px!important;justify-items:center!important;text-align:center!important}';
-	$css .= 'html body.kymeet-app .v4-deal small{grid-area:kicker!important;color:#fff!important}';
-	$css .= 'html body.kymeet-app .v4-deal h3{grid-area:title!important;color:#fff!important;font-size:16px!important;max-width:none!important;margin:0!important}';
-	$css .= 'html body.kymeet-app .v4-deal .v4-btn{grid-area:cta!important;justify-self:center!important}';
-	$css .= 'html body.kymeet-app .v4-deal img{grid-area:media!important;position:static!important;inset:auto!important;max-height:100px!important;max-width:100%!important;height:auto!important;width:auto!important;margin:0 auto!important}';
+	$css .= 'html body.kymeet-app .qs-hero__title{font-size:clamp(18px,5.8vw,26px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}';
+	$css .= 'html body.kymeet-app .qs-hero__desc{font-size:12px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}';
+	$css .= 'html body.kymeet-app .qs-sec__title,html body.kymeet-app .qs-brand__title,html body.kymeet-app .qs-card__name h3,html body.kymeet-app .qs-cat__label{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}';
 	$css .= '}';
 	return $css;
 }
@@ -130,9 +89,8 @@ function kymeet_app_contrast_overrides_footer() {
 add_action( 'wp_footer', 'kymeet_app_contrast_overrides_footer', 9999 );
 
 /**
- * Hero slide copy: drop currency mentions from description lines so mobile nowrap fits.
- * Live v4 hero HTML is not versioned in this pack; rewrite known phrases in the page HTML.
- * Keeps «ج.م» on product price UI (only edits .v4-hero__copy <p> bodies).
+ * Hero copy: drop currency mentions from description lines so mobile nowrap fits.
+ * Matches qs-hero (Qissa redesign) and legacy v4-hero markup if still cached.
  */
 function kymeet_app_hero_copy_replacements() {
 	return array(
@@ -150,25 +108,21 @@ function kymeet_app_hero_copy_replacements() {
 }
 
 function kymeet_app_rewrite_hero_copy_html( $html ) {
-	if ( ! is_string( $html ) || '' === $html || false === strpos( $html, 'v4-hero__copy' ) ) {
+	if ( ! is_string( $html ) || '' === $html ) {
 		return $html;
 	}
-	$map = kymeet_app_hero_copy_replacements();
+	if ( false === strpos( $html, 'v4-hero__copy' ) && false === strpos( $html, 'qs-hero__desc' ) ) {
+		return $html;
+	}
+	$map  = kymeet_app_hero_copy_replacements();
 	$html = str_replace( array_keys( $map ), array_values( $map ), $html );
-	// Belt: strip leftover currency clauses inside hero description <p> only.
 	$html = preg_replace_callback(
-		'/(<div class="v4-hero__copy">[\s\S]*?<p(?![^>]*v4-kicker)[^>]*>)([\s\S]*?)(<\/p>)/u',
+		'/(<(?:div class="v4-hero__copy"|p class="qs-hero__desc")[^>]*>[\s\S]*?)(<\/(?:div|p)>)/u',
 		static function ( $m ) {
-			$had_currency = ( false !== strpos( $m[2], 'بالجنيه' ) || false !== stripos( $m[2], 'EGP' ) );
-			$p            = $m[2];
-			$p            = preg_replace( '/[،,]?\s*بأسعار\s*بالجنيه(?:\s*المصري)?\.?/u', '', $p );
-			$p            = preg_replace( '/\s*\bEGP\b\.?/i', '', $p );
-			$p            = preg_replace( '/\s{2,}/u', ' ', $p );
-			$p            = trim( preg_replace( '/[،,]\s*$/u', '', $p ) );
-			if ( $had_currency && '' !== $p && ! preg_match( '/[.。]$/u', $p ) ) {
-				$p .= '.';
-			}
-			return $m[1] . $p . $m[3];
+			$chunk = $m[0];
+			$chunk = preg_replace( '/[،,]?\s*بأسعار\s*بالجنيه(?:\s*المصري)?\.?/u', '', $chunk );
+			$chunk = preg_replace( '/\s*\bEGP\b\.?/i', '', $chunk );
+			return $chunk;
 		},
 		$html
 	);
