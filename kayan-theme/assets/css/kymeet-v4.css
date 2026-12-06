@@ -283,3 +283,141 @@ body.kymeet-app .appnav .an-i.on,body.kymeet-app .appnav .an-i:hover{color:var(-
 .qs-brand__title,.qs-brand__desc,.qs-brand__count,.qs-foot h5,.qs-foot a,.qs-foot p,.qs-foot li,.qs-logo,.qs-bag,.qs-bag b,.qs-bag small{color:#fff}
 html body.kymeet-app .qs-hero__title,html body.kymeet-app .qs-sec__title,html body.kymeet-app .qs-card__name h3{color:var(--qs-text)!important}
 html body.kymeet-app .qs-brand__title,html body.kymeet-app .qs-brand__desc,html body.kymeet-app .qs-foot h5{color:#fff!important}
+
+/* ── Qissa pixel-close additions: cards, reels, videos, gender, promo ── */
+.qs-more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--qs-text);text-decoration:none;white-space:nowrap;flex:none}
+.qs-more:hover{color:var(--qs-gold)}
+.qs-more--fill{justify-content:center;width:100%;padding:12px;border:1px solid var(--qs-border);border-radius:999px;background:#fff}
+.qs-sec--flush{padding-inline:0}
+.qs-sec--video{padding-top:20px;padding-bottom:8px}
+.qs-sec--reels{padding-bottom:8px}
+
+.qs-card__badges{position:absolute;top:10px;inset-inline-start:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.qs-pill{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;color:#fff;line-height:1.2;letter-spacing:.2px}
+.qs-pill--sale{background:#E53935}
+.qs-pill--tag{background:#111}
+.qs-pill--trend{background:#F5C518;color:#111}
+.qs-pill--brown{background:#8B6914}
+.qs-pill--new{background:#111;gap:4px}
+.qs-pill--new:before{content:"★";color:var(--qs-gold);font-size:10px}
+.qs-pill--offer{background:#C0392B}
+.qs-card__oos{position:absolute;inset-inline:10px;bottom:10px;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:10px;background:rgba(17,17,17,.78);color:#fff;font-size:12px;font-weight:700}
+.qs-card__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:6px}
+.qs-card__price{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+html body.kymeet-app .qs-card__now{color:var(--qs-gold)!important}
+.qs-card__old{text-decoration:line-through;color:#969696;font-size:11px;font-weight:600}
+.qs-card__acts{display:flex;align-items:center;gap:8px;flex:none}
+.qs-card__bag{width:38px;height:38px;border-radius:50%;border:0;background:var(--qs-gold);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(201,163,90,.35);flex:none}
+.qs-card__bag:hover{background:var(--qs-gold-dark)}
+.qs-card__bag--off{background:#CBD5E1;box-shadow:none;cursor:default}
+.qs-heart{width:36px;height:36px;border-radius:50%;border:1.5px solid #E5E7EB;background:#fff;color:#94a3b8;display:grid;place-items:center;cursor:pointer}
+.qs-heart:hover,.qs-heart.active{color:var(--qs-gold);border-color:var(--qs-gold)}
+
+/* Hero overlay copy (banner style) */
+.qs-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.45));pointer-events:none;z-index:1}
+.qs-hero__brand{display:block;font-size:12px;font-weight:800;letter-spacing:.28em;color:var(--qs-gold);margin-bottom:6px}
+.qs-hero__price{display:inline-block;margin-top:10px;font-weight:800;color:var(--qs-gold)}
+
+/* Logo strip */
+.qs-logo-strip{overflow:hidden;background:#111;padding:12px 0;margin:0}
+.qs-logo-strip__track{display:flex;gap:36px;width:max-content;animation:qsMarquee 32s linear infinite;padding:0 16px}
+.qs-logo-strip__item{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#fff;white-space:nowrap;opacity:.92}
+.qs-logo-strip__item b{font-size:13px;letter-spacing:.16em;font-weight:800}
+.qs-logo-strip__item small{font-size:11px;opacity:.75}
+.qs-logo-strip__item:hover{color:var(--qs-gold)}
+[dir=rtl] .qs-logo-strip__track{animation-name:qsMarqueeRtl}
+
+/* Instagram reels carousel — tall rounded players */
+.qs-reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qs-reels::-webkit-scrollbar{display:none}
+.qs-reel{flex:0 0 148px;scroll-snap-align:start;text-decoration:none;color:#fff}
+.qs-reel__media{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1a1a1a;box-shadow:var(--qs-shadow-lg)}
+.qs-reel__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;transform:scale(1.02)}
+.qs-reel__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.qs-reel__play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+@media(min-width:768px){.qs-reel{flex-basis:180px}}
+
+/* Wide content video — rounded Instagram player */
+.qs-video{max-width:720px;margin:0 auto}
+.qs-video__frame{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#111;box-shadow:var(--qs-shadow-lg)}
+.qs-video__frame iframe{position:absolute;inset:0;width:100%;height:120%;top:-10%;border:0}
+.qs-video__fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,rgba(17,17,17,.15),rgba(17,17,17,.55));color:#fff;text-decoration:none;opacity:0;transition:opacity .3s ease;z-index:2}
+.qs-video__frame:hover .qs-video__fallback,.qs-video__fallback:focus{opacity:1}
+.qs-video__play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.qs-video__caption{font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+@media(max-width:720px){
+  .qs-video__frame{aspect-ratio:4/5;border-radius:18px}
+  .qs-video__fallback{opacity:1;background:linear-gradient(180deg,transparent 40%,rgba(17,17,17,.5))}
+}
+
+/* Brand logo grid */
+.qs-brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px}
+@media(min-width:600px){.qs-brand-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.qs-brand-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:16px;background:#fff;border:1px solid #F0F1F2;text-decoration:none;color:var(--qs-text);box-shadow:var(--qs-shadow);transition:transform .3s ease,box-shadow .3s ease}
+.qs-brand-tile:hover{transform:translateY(-4px);box-shadow:var(--qs-shadow-lg);color:var(--qs-gold)}
+.qs-brand-tile__logo{width:72px;height:72px;border-radius:50%;overflow:hidden;background:#FAFAFA;display:grid;place-items:center}
+.qs-brand-tile__logo img{width:100%;height:100%;object-fit:cover}
+.qs-brand-tile__logo b{font-size:28px;color:var(--qs-gold)}
+.qs-brand-tile__name{font-weight:800;font-size:13px;letter-spacing:.06em}
+.qs-brand-tile__ar{font-size:12px;color:var(--qs-muted)}
+.qs-gold-bar{display:flex;align-items:center;justify-content:center;margin:14px 16px 0;height:44px;border-radius:12px;background:var(--qs-gold);color:#fff;text-decoration:none;font-size:18px}
+.qs-gold-bar:hover{background:var(--qs-gold-dark);color:#fff}
+.qs-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;max-width:var(--qs-max);margin:0 auto}
+.qs-pills::-webkit-scrollbar{display:none}
+.qs-chip{flex:none;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--qs-border);color:var(--qs-text);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.qs-chip:hover{border-color:var(--qs-gold);color:var(--qs-gold)}
+
+/* Category circle grid */
+.qs-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;justify-items:center}
+.qs-cat-grid .qs-cat{width:auto;max-width:110px}
+.qs-cat-grid .qs-cat__ring{width:96px;height:96px;box-shadow:0 0 0 4px rgba(201,163,90,.18),0 10px 24px rgba(0,0,0,.08)}
+.qs-cat__label{display:flex;flex-direction:column;align-items:center;gap:2px}
+.qs-cat__label b{font-size:13px;font-weight:800}
+.qs-cat__label small{font-size:11px;color:var(--qs-muted);font-weight:600}
+.qs-cat-more-wrap{margin-top:18px}
+
+/* For Him / For Her */
+.qs-gender{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:var(--qs-max);margin:12px auto;padding:0 16px}
+.qs-gender__card{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;display:block;text-decoration:none;color:#fff;background:#222}
+.qs-gender__card img{width:100%;height:100%;object-fit:cover}
+.qs-gender__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.qs-gender__txt{position:absolute;inset-inline:16px;bottom:18px;z-index:1;display:flex;flex-direction:column}
+.qs-gender__txt b{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.1}
+.qs-gender__txt small{font-size:13px;opacity:.9;font-weight:600}
+
+/* Spotlight product */
+.qs-spotlight{max-width:var(--qs-max);margin:8px auto 16px;padding:0 16px}
+.qs-spotlight__card{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center;padding:18px;border-radius:18px;background:#fff;border:1px solid #F0F1F2;box-shadow:var(--qs-shadow);text-decoration:none;color:var(--qs-text)}
+.qs-spotlight__media{display:flex;justify-content:center}
+.qs-spotlight__img{max-height:220px;width:auto;object-fit:contain}
+.qs-spotlight__copy{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.qs-spotlight__copy small{font-weight:800;color:var(--qs-gold);letter-spacing:.06em}
+.qs-spotlight__copy b{font-size:clamp(18px,3vw,24px);line-height:1.25}
+.qs-spotlight__copy em{font-style:normal;font-weight:800;color:var(--qs-gold);font-size:18px}
+
+/* Promo banner */
+.qs-promo{max-width:var(--qs-max);margin:12px auto;padding:0 16px}
+.qs-promo__banner{position:relative;display:block;border-radius:20px;overflow:hidden;min-height:200px;background:#1a1a1a;text-decoration:none;color:#fff}
+.qs-promo__banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.qs-promo__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.25))}
+.qs-promo__inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;padding:28px 22px;min-height:200px;justify-content:center}
+.qs-promo__mark{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.12em}
+.qs-promo__mark i{width:28px;height:1px;background:rgba(255,255,255,.6)}
+.qs-promo__row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qs-promo__row strong{font-size:clamp(16px,3vw,22px)}
+.qs-promo .qs-more{color:#fff}
+
+/* Instagram profile CTA */
+.qs-ig-cta{max-width:var(--qs-max);margin:8px auto 20px;padding:0 16px}
+.qs-ig-cta__btn{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;background:#fff;border:1.5px solid var(--qs-border);color:var(--qs-text);text-decoration:none;font-weight:800;box-shadow:var(--qs-shadow);transition:border-color .25s ease,color .25s ease,transform .25s ease}
+.qs-ig-cta__btn i{font-size:20px;background:radial-gradient(circle at 30% 110%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qs-ig-cta__btn:hover{border-color:var(--qs-gold);color:var(--qs-gold);transform:translateY(-2px)}
+
+@media(max-width:720px){
+  .qs-spotlight__card{grid-template-columns:1fr;text-align:center}
+  .qs-spotlight__copy{align-items:center}
+  .qs-gender__card{border-radius:16px}
+  .qs-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qs-cat-grid .qs-cat__ring{width:86px;height:86px}
+  .qs-reel{flex-basis:132px}
+}
