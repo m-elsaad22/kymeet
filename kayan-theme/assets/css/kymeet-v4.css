@@ -41,6 +41,11 @@ body.kymeet-app .btn-gold,body.kymeet-app .prod-actions .add{background:var(--qs
 
 /* Hide legacy kapp home chrome when Qissa home is active */
 body.kymeet-home .kapp-home-top,body.kymeet-home .kapp-pill-nav,body.kymeet-home .kapp-banner,body.kymeet-home .kapp-sec{display:none!important}
+/* Defeat cached Pepsi rule: .kapp-main>:not(.kymeet-v4){display:none} */
+body.kymeet-home .kapp-main>.kymeet-v4,
+body.kymeet-home .kapp-main>.v4-mq,
+body.kymeet-home main.qs-main>.kymeet-v4{display:block!important;width:100%;max-width:none}
+body.kymeet-home .kapp-main{max-width:none!important;margin:0!important}
 
 /* ── Announce / top bar ── */
 .kapp-announce,.qs-top{
@@ -212,20 +217,21 @@ body.kymeet-app .kapp-brand__name{font-weight:900;font-size:22px;letter-spacing:
 .qs-usp__item b{display:block;color:var(--qs-text);font-size:14px}
 .qs-usp__item span{color:var(--qs-muted);font-size:12px}
 
-/* Footer (Qissa gold) */
+/* Footer — dark charcoal + cream (not solid gold wash) */
 body.kymeet-app footer.kymeet-site-footer{display:none!important}
-body.kymeet-app footer.qs-foot{display:block!important}
-.qs-foot{background:var(--qs-gold);color:#fff;margin-top:12px;padding:40px 20px calc(96px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
-.qs-foot:before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:rgba(255,255,255,.3)}
+body.kymeet-app footer.qs-foot,
+html body.kymeet-app footer.qs-foot{display:block!important;visibility:visible!important}
+.qs-foot{background:linear-gradient(180deg,#1b1b1f 0%,#121214 100%);color:#F7F4EE;margin-top:12px;padding:40px 20px calc(96px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden;border-top:1px solid rgba(201,163,90,.35)}
+.qs-foot:before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--qs-gold),transparent)}
 .qs-foot__grid{max-width:var(--qs-max);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
-.qs-foot h5{margin:0 0 14px;font-weight:800;font-size:16px;color:#fff}
+.qs-foot h5{margin:0 0 14px;font-weight:800;font-size:16px;color:#F7F4EE}
 .qs-foot ul{list-style:none;margin:0;padding:0}
-.qs-foot li,.qs-foot p{margin:0 0 10px;color:rgba(255,255,255,.92);font-size:14px}
-.qs-foot a,.qs-foot button{color:#fff;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:inherit;text-decoration:none}
-.qs-foot a:hover,.qs-foot button:hover{opacity:.85}
-.qs-logo{display:inline-block;font-weight:900;letter-spacing:.22em;font-size:22px;color:#fff;margin-bottom:12px;text-decoration:none}
-.qs-logo i{font-style:normal;color:#fff;opacity:.75}
-.qs-foot__copy{max-width:var(--qs-max);margin:18px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:13px;color:rgba(255,255,255,.9)}
+.qs-foot li,.qs-foot p{margin:0 0 10px;color:rgba(247,244,238,.78);font-size:14px}
+.qs-foot a,.qs-foot button{color:#F7F4EE;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:inherit;text-decoration:none}
+.qs-foot a:hover,.qs-foot button:hover{color:var(--qs-gold)}
+.qs-logo{display:inline-block;font-weight:900;letter-spacing:.22em;font-size:22px;color:#F7F4EE;margin-bottom:12px;text-decoration:none}
+.qs-logo i{font-style:normal;color:var(--qs-gold)}
+.qs-foot__copy{max-width:var(--qs-max);margin:18px auto 0;padding-top:16px;border-top:1px solid rgba(247,244,238,.12);font-size:13px;color:rgba(247,244,238,.65)}
 
 /* Mobile bottom nav — Qissa floating pill */
 body.kymeet-app .appnav.kapp-tabbar{
@@ -280,9 +286,11 @@ body.kymeet-app .appnav .an-i.on,body.kymeet-app .appnav .an-i:hover{color:var(-
 
 /* Force readable text — never inherit navy-on-dark from legacy rules */
 .qs-hero__title,.qs-hero__desc,.qs-hero__kicker,.qs-sec__title,.qs-card__name h3,.qs-card__now,.qs-card__vendor{color:inherit}
-.qs-brand__title,.qs-brand__desc,.qs-brand__count,.qs-foot h5,.qs-foot a,.qs-foot p,.qs-foot li,.qs-logo,.qs-bag,.qs-bag b,.qs-bag small{color:#fff}
+.qs-brand__title,.qs-brand__desc,.qs-brand__count,.qs-bag,.qs-bag b,.qs-bag small{color:#fff}
+.qs-foot h5,.qs-foot a,.qs-foot p,.qs-foot li,.qs-logo{color:#F7F4EE}
 html body.kymeet-app .qs-hero__title,html body.kymeet-app .qs-sec__title,html body.kymeet-app .qs-card__name h3{color:var(--qs-text)!important}
-html body.kymeet-app .qs-brand__title,html body.kymeet-app .qs-brand__desc,html body.kymeet-app .qs-foot h5{color:#fff!important}
+html body.kymeet-app .qs-brand__title,html body.kymeet-app .qs-brand__desc{color:#fff!important}
+html body.kymeet-app .qs-foot h5,html body.kymeet-app .qs-foot a,html body.kymeet-app .qs-logo{color:#F7F4EE!important}
 
 /* ── Qissa pixel-close additions: cards, reels, videos, gender, promo ── */
 .qs-more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--qs-text);text-decoration:none;white-space:nowrap;flex:none}
@@ -330,18 +338,18 @@ html body.kymeet-app .qs-card__now{color:var(--qs-gold)!important}
 /* Video reels carousel — tall rounded players (host chrome cropped) */
 .qs-reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qs-reels::-webkit-scrollbar{display:none}
-.qs-reel{flex:0 0 148px;scroll-snap-align:start;text-decoration:none;color:#fff}
-.qs-reel__media{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1a1a1a;box-shadow:var(--qs-shadow-lg)}
-.qs-reel__media iframe{position:absolute;left:50%;top:50%;width:180%;height:130%;border:0;pointer-events:none;transform:translate(-50%,-50%);max-width:none}
+.qs-reel{flex:0 0 148px;scroll-snap-align:start;text-decoration:none;color:#fff;border:0;padding:0;background:transparent;cursor:pointer;font:inherit}
+.qs-reel__media{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#2a2a2e,#121214 55%,#1a1520);box-shadow:var(--qs-shadow-lg)}
+.qs-reel__media iframe{position:absolute;left:50%;top:50%;width:180%;height:130%;border:0;transform:translate(-50%,-50%);max-width:none}
 .qs-reel__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none;z-index:1}
 .qs-reel__play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:2}
 @media(min-width:768px){.qs-reel{flex-basis:180px}}
 
 /* Wide content video — rounded player (host chrome cropped) */
 .qs-video{max-width:720px;margin:0 auto}
-.qs-video__frame{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#111;box-shadow:var(--qs-shadow-lg)}
-.qs-video__frame iframe{position:absolute;left:50%;top:50%;width:140%;height:140%;border:0;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
-.qs-video__fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(17,17,17,.08),rgba(17,17,17,.35));color:#fff;text-decoration:none;z-index:2}
+.qs-video__frame{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#2a2a2e,#121214);box-shadow:var(--qs-shadow-lg)}
+.qs-video__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.qs-video__fallback,.qs-video__boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(17,17,17,.08),rgba(17,17,17,.45));color:#fff;text-decoration:none;z-index:2;border:0;cursor:pointer;width:100%;padding:0}
 .qs-video__play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
 @media(max-width:720px){
   .qs-video__frame{aspect-ratio:4/5;border-radius:18px}

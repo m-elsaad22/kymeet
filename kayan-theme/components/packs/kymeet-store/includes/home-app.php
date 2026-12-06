@@ -5,16 +5,23 @@
 defined( 'ABSPATH' ) || exit;
 
 function kymeet_home_query( $extra = array() ) {
-	if ( ! function_exists( 'kymeet_wc_active' ) || ! kymeet_wc_active() ) {
+	$pt = 'product';
+	if ( function_exists( 'kymeet_store_pt' ) ) {
+		$pt = kymeet_store_pt();
+	} elseif ( ! function_exists( 'kymeet_wc_active' ) || ! kymeet_wc_active() ) {
+		$pt = post_type_exists( 'perfumes' ) ? 'perfumes' : 'product';
+	}
+	if ( 'product' === $pt && ( ! function_exists( 'kymeet_wc_active' ) || ! kymeet_wc_active() ) ) {
 		return array();
 	}
 	$q = new WP_Query(
 		array_merge(
 			array(
-				'post_type'      => 'product',
-				'post_status'    => 'publish',
-				'posts_per_page' => 12,
-				'no_found_rows'  => true,
+				'post_type'           => $pt,
+				'post_status'         => 'publish',
+				'posts_per_page'      => 12,
+				'no_found_rows'       => true,
+				'ignore_sticky_posts' => true,
 			),
 			$extra
 		)
@@ -22,7 +29,10 @@ function kymeet_home_query( $extra = array() ) {
 	$rows = array();
 	foreach ( $q->posts as $post ) {
 		if ( function_exists( 'kymeet_store_row' ) ) {
-			$rows[] = kymeet_store_row( $post );
+			$row = kymeet_store_row( $post );
+			if ( is_array( $row ) ) {
+				$rows[] = $row;
+			}
 		}
 	}
 	wp_reset_postdata();
@@ -217,8 +227,8 @@ function kymeet_home_brand_rows( $slug ) {
 	);
 }
 
-function kymeet_home_sale_rows() {
-	$rows = kymeet_home_query( array( 'posts_per_page' => 24, 'orderby' => 'date', 'order' => 'DESC' ) );
+function kymeet_home_sale_rows( $pool = null ) {
+	$rows = is_array( $pool ) ? $pool : kymeet_home_query( array( 'posts_per_page' => 16, 'orderby' => 'date', 'order' => 'DESC' ) );
 	$sale = array();
 	foreach ( $rows as $r ) {
 		if ( ! empty( $r['old'] ) && (float) $r['old'] > (float) $r['price'] ) {
@@ -226,6 +236,18 @@ function kymeet_home_sale_rows() {
 		}
 	}
 	return $sale ? $sale : $rows;
+}
+
+function kymeet_home_filter_brand( $rows, $slug ) {
+	$out = array();
+	$slug = sanitize_title( $slug );
+	foreach ( (array) $rows as $r ) {
+		$hay = strtolower( (string) ( $r['brand'] ?? '' ) . ' ' . (string) ( $r['id'] ?? '' ) );
+		if ( false !== strpos( $hay, str_replace( '-', '', $slug ) ) || false !== strpos( $hay, $slug ) ) {
+			$out[] = $r;
+		}
+	}
+	return $out;
 }
 
 function kymeet_home_video_reels() {
@@ -259,11 +281,12 @@ function kymeet_home_render_video_player( $reel, $variant = 'wide' ) {
 	$embed = kymeet_home_reel_embed_url( $reel['id'] );
 	$cls   = 'wide' === $variant ? 'qs-video qs-video--wide' : 'qs-video qs-video--reel';
 	echo '<div class="' . esc_attr( $cls ) . '">';
-	echo '<div class="qs-video__frame">';
-	echo '<iframe src="' . esc_url( $embed ) . '" title="' . esc_attr( $en ? 'Video' : 'فيديو' ) . '" loading="lazy" allowtransparency="true" allowfullscreen="true" frameborder="0" scrolling="no" tabindex="-1"></iframe>';
-	echo '<a class="qs-video__fallback" href="' . esc_url( $reel['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $en ? 'Play video' : 'تشغيل الفيديو' ) . '">';
+	echo '<div class="qs-video__frame" data-qs-embed="' . esc_url( $embed ) . '">';
+	echo '<button type="button" class="qs-video__fallback qs-video__boot" aria-label="' . esc_attr( $en ? 'Play video' : 'تشغيل الفيديو' ) . '">';
 	echo '<span class="qs-video__play" aria-hidden="true"><i class="fas fa-play"></i></span>';
-	echo '</a></div></div>';
+	echo '</button>';
+	echo '<a class="qs-video__ext" href="' . esc_url( $reel['url'] ) . '" target="_blank" rel="noopener noreferrer" hidden></a>';
+	echo '</div></div>';
 }
 
 function kymeet_home_render_reels_carousel( $reels ) {
@@ -274,12 +297,11 @@ function kymeet_home_render_reels_carousel( $reels ) {
 	echo '</div>';
 	echo '<div class="qs-reels">';
 	foreach ( $reels as $reel ) {
-		echo '<a class="qs-reel" href="' . esc_url( $reel['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $en ? 'Play video' : 'تشغيل الفيديو' ) . '">';
+		echo '<button type="button" class="qs-reel" data-qs-embed="' . esc_url( kymeet_home_reel_embed_url( $reel['id'] ) ) . '" data-qs-href="' . esc_url( $reel['url'] ) . '" aria-label="' . esc_attr( $en ? 'Play video' : 'تشغيل الفيديو' ) . '">';
 		echo '<div class="qs-reel__media">';
-		echo '<iframe src="' . esc_url( kymeet_home_reel_embed_url( $reel['id'] ) ) . '" title="' . esc_attr( $en ? 'Video' : 'فيديو' ) . '" loading="lazy" allowtransparency="true" frameborder="0" scrolling="no" tabindex="-1"></iframe>';
 		echo '<span class="qs-reel__shade" aria-hidden="true"></span>';
 		echo '<span class="qs-reel__play" aria-hidden="true"><i class="fas fa-play"></i></span>';
-		echo '</div></a>';
+		echo '</div></button>';
 	}
 	echo '</div></section>';
 }
@@ -287,12 +309,14 @@ function kymeet_home_render_reels_carousel( $reels ) {
 function kymeet_render_home_app() {
 	$en   = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
 	$shop = function_exists( 'kymeet_app_shop_url' ) ? kymeet_app_shop_url() : home_url( '/shop/' );
-	$latest   = kymeet_home_query( array( 'orderby' => 'date', 'order' => 'DESC', 'posts_per_page' => 12 ) );
+	// One primary catalog pull — reuse for sale/brand/hero to avoid N+1 WP_Query storms.
+	$latest   = kymeet_home_query( array( 'orderby' => 'date', 'order' => 'DESC', 'posts_per_page' => 16 ) );
 	$featured = kymeet_home_featured_rows();
 	if ( ! $featured ) {
 		$featured = array_slice( $latest, 0, 8 );
 	}
-	$sale   = kymeet_home_sale_rows();
+	$pool   = $featured ? array_merge( $featured, $latest ) : $latest;
+	$sale   = kymeet_home_sale_rows( $pool );
 	$reels  = kymeet_home_video_reels();
 	$hero   = array_slice( $featured ? $featured : $latest, 0, 3 );
 	$brands = array(
@@ -301,8 +325,18 @@ function kymeet_render_home_app() {
 		'paris-corner' => array( 'PARIS CORNER', 'باريس كورنر' ),
 		'rayhaan'      => array( 'RAYHAAN', 'ريحان' ),
 	);
+	$brand_cache = array();
+	foreach ( array_keys( $brands ) as $slug ) {
+		$filtered = kymeet_home_filter_brand( $pool, $slug );
+		$brand_cache[ $slug ] = $filtered ? $filtered : kymeet_home_brand_rows( $slug );
+	}
 
+	/*
+	 * .kymeet-v4 wrapper is required for compatibility with cached Pepsi-era CSS:
+	 * body.kymeet-home .kapp-main>:not(.kymeet-v4){display:none!important}
+	 */
 	echo '<main class="qs-main kapp-main">';
+	echo '<div class="kymeet-v4 v4-mq">';
 
 	/* 3. Hero banner — full-bleed rounded slides */
 	echo '<section class="qs-hero" id="qs-hero">';
@@ -363,7 +397,7 @@ function kymeet_render_home_app() {
 			: null;
 		$img  = $term instanceof WP_Term ? kymeet_home_term_thumb( $term ) : '';
 		if ( ! $img ) {
-			$brows = kymeet_home_brand_rows( $slug );
+			$brows = isset( $brand_cache[ $slug ] ) ? $brand_cache[ $slug ] : array();
 			$img   = ! empty( $brows[0]['image'] ) ? $brows[0]['image'] : '';
 		}
 		echo '<a class="qs-brand-tile" href="' . esc_url( $url ) . '">';
@@ -371,7 +405,7 @@ function kymeet_render_home_app() {
 		if ( $img ) {
 			echo '<img src="' . esc_url( $img ) . '" alt="" loading="lazy" width="96" height="96">';
 		} else {
-			echo '<b>' . esc_html( mb_substr( $lab[0], 0, 1 ) ) . '</b>';
+			echo '<b>' . esc_html( function_exists( 'mb_substr' ) ? mb_substr( $lab[0], 0, 1 ) : substr( $lab[0], 0, 1 ) ) . '</b>';
 		}
 		echo '</span><span class="qs-brand-tile__name">' . esc_html( $lab[0] ) . '</span>';
 		echo '<span class="qs-brand-tile__ar">' . esc_html( $lab[1] ) . '</span></a>';
@@ -389,7 +423,7 @@ function kymeet_render_home_app() {
 
 	/* 8. Per-brand collection rows (GISSAH first as “flagship”) */
 	foreach ( array( 'gissah', 'rayhaan' ) as $slug ) {
-		$rows = kymeet_home_brand_rows( $slug );
+		$rows = isset( $brand_cache[ $slug ] ) ? $brand_cache[ $slug ] : array();
 		if ( ! $rows ) {
 			continue;
 		}
@@ -517,7 +551,7 @@ function kymeet_render_home_app() {
 	}
 
 	/* 18. Brand promo banner (IBRAQ) */
-	$ibraq = kymeet_home_brand_rows( 'ibraq' );
+	$ibraq = isset( $brand_cache['ibraq'] ) ? $brand_cache['ibraq'] : array();
 	$ibimg = ! empty( $ibraq[0]['image'] ) ? $ibraq[0]['image'] : ( $featured[0]['image'] ?? '' );
 	echo '<section class="qs-promo" id="qs-promo-ibraq">';
 	echo '<a class="qs-promo__banner" href="' . esc_url( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ) ) . '">';
@@ -548,7 +582,7 @@ function kymeet_render_home_app() {
 
 	/* PARIS CORNER + RAYHAAN rows */
 	foreach ( array( 'paris-corner', 'rayhaan' ) as $slug ) {
-		$rows = kymeet_home_brand_rows( $slug );
+		$rows = isset( $brand_cache[ $slug ] ) ? $brand_cache[ $slug ] : array();
 		if ( ! $rows ) {
 			continue;
 		}
@@ -580,6 +614,7 @@ function kymeet_render_home_app() {
 	}
 	echo '</section>';
 
+	echo '</div>'; // .kymeet-v4
 	echo '</main>';
 	?>
 	<script>
@@ -608,6 +643,29 @@ function kymeet_render_home_app() {
 			window.addEventListener('scroll',onScroll,{passive:true});
 			onScroll();
 		}
+		function mountEmbed(el){
+			var url=el.getAttribute('data-qs-embed');
+			if(!url||el.getAttribute('data-qs-ready'))return;
+			el.setAttribute('data-qs-ready','1');
+			var frame=document.createElement('iframe');
+			frame.src=url;
+			frame.title='Video';
+			frame.loading='lazy';
+			frame.setAttribute('allowfullscreen','true');
+			frame.setAttribute('allowtransparency','true');
+			frame.setAttribute('frameborder','0');
+			frame.setAttribute('scrolling','no');
+			var media=el.classList.contains('qs-reel')?el.querySelector('.qs-reel__media'):el;
+			if(!media)media=el;
+			media.innerHTML='';
+			media.appendChild(frame);
+		}
+		document.addEventListener('click',function(e){
+			var boot=e.target.closest('[data-qs-embed]');
+			if(!boot)return;
+			e.preventDefault();
+			mountEmbed(boot);
+		});
 	})();
 	</script>
 	<?php

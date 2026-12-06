@@ -46,8 +46,12 @@ function kymeet_app_suppress_legacy_chrome() {
 	echo 'body.kymeet-app #rukn-toc-tab,body.kymeet-app #rukn-toc-panel,body.kymeet-app #rukn-toc-backdrop{display:none!important}';
 	echo 'body.kymeet-app .order-services-phonenumber,body.kymeet-app .order-services--overlay,body.kymeet-app .-order-services--single--popoover,body.kymeet-app .services-grid{display:none!important}';
 	echo 'body.kymeet-app footer:not(.kymeet-site-footer):not(.qs-foot){display:none!important}';
+	echo 'html body.kymeet-app footer.qs-foot{display:block!important;visibility:visible!important}';
 	echo 'body.kymeet-app #loader{display:none!important;pointer-events:none!important}';
 	echo 'body.kymeet-app.before-start{opacity:1!important;visibility:visible!important}';
+	/* Cached Pepsi CSS hid all homepage sections not wrapped in .kymeet-v4 */
+	echo 'body.kymeet-home .kapp-main>.kymeet-v4,body.kymeet-home .kapp-main>.v4-mq,body.kymeet-home main.kapp-main>.kymeet-v4{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:none!important}';
+	echo 'body.kymeet-home .kapp-main{max-width:none!important}';
 	echo '</style>';
 }
 add_action( 'wp_head', 'kymeet_app_suppress_legacy_chrome', 99 );
@@ -62,7 +66,10 @@ function kymeet_app_contrast_css() {
 	$css .= 'html body.kymeet-app .qs-sec__title,html body.kymeet-app .qs-card__name h3,html body.kymeet-app .qs-card__now,html body.kymeet-app .qs-card__vendor,html body.kymeet-app .qs-cat__label{color:#111!important}';
 	$css .= 'html body.kymeet-app .qs-sec__sub,html body.kymeet-app .qs-hero__desc{color:#6B7280!important}';
 	$css .= 'html body.kymeet-app .qs-brand__title,html body.kymeet-app .qs-brand__desc,html body.kymeet-app .qs-brand__count,html body.kymeet-app .qs-see-all--light{color:#fff!important;-webkit-text-fill-color:#fff!important}';
-	$css .= 'html body.kymeet-app .qs-foot,html body.kymeet-app .qs-foot h5,html body.kymeet-app .qs-foot a,html body.kymeet-app .qs-foot p,html body.kymeet-app .qs-foot li,html body.kymeet-app .qs-logo,html body.kymeet-app .qs-bag,html body.kymeet-app .qs-bag b,html body.kymeet-app .qs-bag small,html body.kymeet-app .qs-brands__item{color:#fff!important}';
+	$css .= 'html body.kymeet-app .qs-foot{background:linear-gradient(180deg,#1b1b1f,#121214)!important;color:#F7F4EE!important}';
+	$css .= 'html body.kymeet-app .qs-foot h5,html body.kymeet-app .qs-foot a,html body.kymeet-app .qs-logo{color:#F7F4EE!important}';
+	$css .= 'html body.kymeet-app .qs-foot p,html body.kymeet-app .qs-foot li,html body.kymeet-app .qs-foot__copy{color:rgba(247,244,238,.78)!important}';
+	$css .= 'html body.kymeet-app .qs-bag,html body.kymeet-app .qs-bag b,html body.kymeet-app .qs-bag small,html body.kymeet-app .qs-brands__item{color:#fff!important}';
 	$css .= 'html body.kymeet-app .qs-btn--primary{background:#C9A35A!important;color:#fff!important}';
 	$css .= '@media (max-width:720px){';
 	$css .= 'html body.kymeet-app .qs-hero__title{font-size:clamp(18px,5.8vw,26px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}';
