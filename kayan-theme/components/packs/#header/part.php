@@ -17,7 +17,7 @@ if( !isset($_GET['ajax']) ) {
 		if ( $kymeet_mode ) {
 			echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
 			echo '<meta charset="utf-8">';
-			echo '<meta name="theme-color" content="#FFFFFF">';
+			echo '<meta name="theme-color" content="#C9A35A">';
 			$font_preload = get_template_directory_uri() . '/assets/fonts/ibm-plex-sans-arabic/400.woff2';
 			echo '<link rel="preload" href="' . esc_url( $font_preload ) . '" as="font" type="font/woff2" crossorigin>';
 		} else {
@@ -99,18 +99,8 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 				$this->Part('fonts');
 			echo '</style>';
 			if ( $kymeet_mode ) {
-				$assets_uri = get_template_directory_uri() . '/assets/css/';
-				echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'tokens.css?v=' . filemtime( get_template_directory() . '/assets/css/tokens.css' ) ) . '" />';
-				echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'typography.css?v=' . filemtime( get_template_directory() . '/assets/css/typography.css' ) ) . '" />';
+				/* tokens / typography / kymeet-app / kymeet-v4 come from Enqueues (avoid duplicate + stale ajax-inlined CSS). */
 				echo '<link rel="stylesheet" data-style-ajax="kymeet" type="text/css" href="'.$this->StylesURL.'kymeet.css?v='.filemtime( $this->StylesPath.'kymeet.css' ).'" />';
-				$kapp_css = $this->StylesPath . 'kymeet-app.css';
-				if ( is_readable( $kapp_css ) ) {
-					echo '<link rel="stylesheet" data-style-ajax="kymeet-app" type="text/css" href="' . esc_url( $this->StylesURL . 'kymeet-app.css?v=' . filemtime( $kapp_css ) ) . '" />';
-				}
-				$v4_css = get_template_directory() . '/assets/css/kymeet-v4.css';
-				if ( is_readable( $v4_css ) ) {
-					echo '<link rel="stylesheet" data-style-ajax="kymeet-v4" type="text/css" href="' . esc_url( $assets_uri . 'kymeet-v4.css?v=' . filemtime( $v4_css ) ) . '" />';
-				}
 				$Styles = array();
 			}
 			if(isset($Styles)){
@@ -129,20 +119,9 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 		    echo '<style>';
 				$this->Part('fonts');
 				if ( $kymeet_mode ) {
-					$assets_uri = get_template_directory_uri() . '/assets/css/';
 					echo '</style>';
-					echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'tokens.css?v=' . filemtime( get_template_directory() . '/assets/css/tokens.css' ) ) . '" />';
-					echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'typography.css?v=' . filemtime( get_template_directory() . '/assets/css/typography.css' ) ) . '" />';
-					/* Link (do not inline) kymeet.css — inlining ~85KB blocks first paint. */
+					/* Link (do not inline) kymeet.css — inlining ~85KB blocks first paint. Enqueues handles tokens/v4. */
 					echo '<link rel="stylesheet" href="' . esc_url( $this->StylesURL . 'kymeet.css?v=' . filemtime( $this->StylesPath . 'kymeet.css' ) ) . '" />';
-					$kapp_css = $this->StylesPath . 'kymeet-app.css';
-					if ( is_readable( $kapp_css ) ) {
-						echo '<link rel="stylesheet" href="' . esc_url( $this->StylesURL . 'kymeet-app.css?v=' . filemtime( $kapp_css ) ) . '" />';
-					}
-					$v4_css = get_template_directory() . '/assets/css/kymeet-v4.css';
-					if ( is_readable( $v4_css ) ) {
-						echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'kymeet-v4.css?v=' . filemtime( $v4_css ) ) . '" />';
-					}
 					echo '<style>';
 				} else {
 				if(isset($Styles)){
@@ -178,7 +157,8 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 	echo '</head>';
 	$kayan_lang_class = ( function_exists( 'kayan_i18n_is_english' ) && kayan_i18n_is_english() ) ? ' kayan-lang-en' : ' kayan-lang-ar';
 	$kymeet_app_class = $kymeet_mode ? ' kymeet-app' : '';
-	echo '<body mode="light" class="before-start '.$bodyClass.$kayan_lang_class.$kymeet_app_class.'">';
+	$kymeet_home_class = ( $kymeet_mode && ( is_front_page() || is_home() ) ) ? ' kymeet-home' : '';
+	echo '<body mode="light" class="before-start '.$bodyClass.$kayan_lang_class.$kymeet_app_class.$kymeet_home_class.'">';
 	do_action('yc_hook_body_start');
 }
 
