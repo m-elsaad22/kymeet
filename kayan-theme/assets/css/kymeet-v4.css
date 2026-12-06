@@ -327,27 +327,25 @@ html body.kymeet-app .qs-card__now{color:var(--qs-gold)!important}
 .qs-logo-strip__item:hover{color:var(--qs-gold)}
 [dir=rtl] .qs-logo-strip__track{animation-name:qsMarqueeRtl}
 
-/* Instagram reels carousel — tall rounded players */
+/* Video reels carousel — tall rounded players (host chrome cropped) */
 .qs-reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qs-reels::-webkit-scrollbar{display:none}
 .qs-reel{flex:0 0 148px;scroll-snap-align:start;text-decoration:none;color:#fff}
 .qs-reel__media{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1a1a1a;box-shadow:var(--qs-shadow-lg)}
-.qs-reel__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;transform:scale(1.02)}
-.qs-reel__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
-.qs-reel__play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.qs-reel__media iframe{position:absolute;left:50%;top:50%;width:180%;height:130%;border:0;pointer-events:none;transform:translate(-50%,-50%);max-width:none}
+.qs-reel__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none;z-index:1}
+.qs-reel__play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:2}
 @media(min-width:768px){.qs-reel{flex-basis:180px}}
 
-/* Wide content video — rounded Instagram player */
+/* Wide content video — rounded player (host chrome cropped) */
 .qs-video{max-width:720px;margin:0 auto}
 .qs-video__frame{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#111;box-shadow:var(--qs-shadow-lg)}
-.qs-video__frame iframe{position:absolute;inset:0;width:100%;height:120%;top:-10%;border:0}
-.qs-video__fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,rgba(17,17,17,.15),rgba(17,17,17,.55));color:#fff;text-decoration:none;opacity:0;transition:opacity .3s ease;z-index:2}
-.qs-video__frame:hover .qs-video__fallback,.qs-video__fallback:focus{opacity:1}
+.qs-video__frame iframe{position:absolute;left:50%;top:50%;width:140%;height:140%;border:0;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
+.qs-video__fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(17,17,17,.08),rgba(17,17,17,.35));color:#fff;text-decoration:none;z-index:2}
 .qs-video__play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
-.qs-video__caption{font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 @media(max-width:720px){
   .qs-video__frame{aspect-ratio:4/5;border-radius:18px}
-  .qs-video__fallback{opacity:1;background:linear-gradient(180deg,transparent 40%,rgba(17,17,17,.5))}
+  .qs-video__frame iframe{width:180%;height:130%}
 }
 
 /* Brand logo grid */
@@ -406,12 +404,6 @@ html body.kymeet-app .qs-card__now{color:var(--qs-gold)!important}
 .qs-promo__row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .qs-promo__row strong{font-size:clamp(16px,3vw,22px)}
 .qs-promo .qs-more{color:#fff}
-
-/* Instagram profile CTA */
-.qs-ig-cta{max-width:var(--qs-max);margin:8px auto 20px;padding:0 16px}
-.qs-ig-cta__btn{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;background:#fff;border:1.5px solid var(--qs-border);color:var(--qs-text);text-decoration:none;font-weight:800;box-shadow:var(--qs-shadow);transition:border-color .25s ease,color .25s ease,transform .25s ease}
-.qs-ig-cta__btn i{font-size:20px;background:radial-gradient(circle at 30% 110%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.qs-ig-cta__btn:hover{border-color:var(--qs-gold);color:var(--qs-gold);transform:translateY(-2px)}
 
 @media(max-width:720px){
   .qs-spotlight__card{grid-template-columns:1fr;text-align:center}

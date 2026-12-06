@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage — pixel-close Qissa layout (Kymeet brand + WooCommerce + Instagram reels).
+ * Homepage — pixel-close Qissa layout (Kymeet brand + WooCommerce + video reels).
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -228,8 +228,8 @@ function kymeet_home_sale_rows() {
 	return $sale ? $sale : $rows;
 }
 
-function kymeet_home_instagram_reels() {
-	// Unique reel shortcodes only (deduped).
+function kymeet_home_video_reels() {
+	// Unique reel shortcodes only (deduped). Embed URLs kept under the hood; UI never names the host.
 	return array(
 		array(
 			'id'  => 'DeKXZUoR6ij',
@@ -250,20 +250,19 @@ function kymeet_home_instagram_reels() {
 	);
 }
 
-function kymeet_home_ig_profile_url() {
-	return 'https://www.instagram.com/kymeet_perfumes_store/';
+function kymeet_home_reel_embed_url( $id ) {
+	return 'https://www.instagram.com/reel/' . rawurlencode( $id ) . '/embed/captioned/?cr=1&v=14&wp=540';
 }
 
 function kymeet_home_render_video_player( $reel, $variant = 'wide' ) {
-	$en   = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
-	$embed = 'https://www.instagram.com/reel/' . rawurlencode( $reel['id'] ) . '/embed';
+	$en    = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
+	$embed = kymeet_home_reel_embed_url( $reel['id'] );
 	$cls   = 'wide' === $variant ? 'qs-video qs-video--wide' : 'qs-video qs-video--reel';
 	echo '<div class="' . esc_attr( $cls ) . '">';
 	echo '<div class="qs-video__frame">';
-	echo '<iframe src="' . esc_url( $embed ) . '" title="' . esc_attr( $en ? 'Instagram reel' : 'ريل إنستغرام' ) . '" loading="lazy" allowtransparency="true" allowfullscreen="true" frameborder="0" scrolling="no"></iframe>';
-	echo '<a class="qs-video__fallback" href="' . esc_url( $reel['url'] ) . '" target="_blank" rel="noopener noreferrer">';
+	echo '<iframe src="' . esc_url( $embed ) . '" title="' . esc_attr( $en ? 'Video' : 'فيديو' ) . '" loading="lazy" allowtransparency="true" allowfullscreen="true" frameborder="0" scrolling="no" tabindex="-1"></iframe>';
+	echo '<a class="qs-video__fallback" href="' . esc_url( $reel['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $en ? 'Play video' : 'تشغيل الفيديو' ) . '">';
 	echo '<span class="qs-video__play" aria-hidden="true"><i class="fas fa-play"></i></span>';
-	echo '<span class="qs-video__caption">' . esc_html( $en ? 'Watch on Instagram' : 'شاهد على إنستغرام' ) . '</span>';
 	echo '</a></div></div>';
 }
 
@@ -271,14 +270,13 @@ function kymeet_home_render_reels_carousel( $reels ) {
 	$en = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
 	echo '<section class="qs-sec qs-sec--reels" id="qs-reels">';
 	echo '<div class="qs-sec__head">';
-	echo '<h2 class="qs-sec__title">' . esc_html( $en ? 'From Instagram' : 'من إنستغرام' ) . '</h2>';
-	echo '<a class="qs-more" href="' . esc_url( kymeet_home_ig_profile_url() ) . '" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i><span>@kymeet_perfumes_store</span></a>';
+	echo '<h2 class="qs-sec__title">' . esc_html( $en ? 'Videos' : 'فيديوهات' ) . '</h2>';
 	echo '</div>';
 	echo '<div class="qs-reels">';
 	foreach ( $reels as $reel ) {
-		echo '<a class="qs-reel" href="' . esc_url( $reel['url'] ) . '" target="_blank" rel="noopener noreferrer">';
+		echo '<a class="qs-reel" href="' . esc_url( $reel['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $en ? 'Play video' : 'تشغيل الفيديو' ) . '">';
 		echo '<div class="qs-reel__media">';
-		echo '<iframe src="' . esc_url( 'https://www.instagram.com/reel/' . rawurlencode( $reel['id'] ) . '/embed' ) . '" title="reel" loading="lazy" allowtransparency="true" frameborder="0" scrolling="no" tabindex="-1"></iframe>';
+		echo '<iframe src="' . esc_url( kymeet_home_reel_embed_url( $reel['id'] ) ) . '" title="' . esc_attr( $en ? 'Video' : 'فيديو' ) . '" loading="lazy" allowtransparency="true" frameborder="0" scrolling="no" tabindex="-1"></iframe>';
 		echo '<span class="qs-reel__shade" aria-hidden="true"></span>';
 		echo '<span class="qs-reel__play" aria-hidden="true"><i class="fas fa-play"></i></span>';
 		echo '</div></a>';
@@ -295,7 +293,7 @@ function kymeet_render_home_app() {
 		$featured = array_slice( $latest, 0, 8 );
 	}
 	$sale   = kymeet_home_sale_rows();
-	$reels  = kymeet_home_instagram_reels();
+	$reels  = kymeet_home_video_reels();
 	$hero   = array_slice( $featured ? $featured : $latest, 0, 3 );
 	$brands = array(
 		'gissah'       => array( 'GISSAH', 'جيسه' ),
@@ -352,7 +350,7 @@ function kymeet_render_home_app() {
 	kymeet_home_grid( $sale, 4, array( 0 => array( array( 'text' => $en ? 'TREND' : 'تريند', 'cls' => 'qs-pill--trend' ) ) ) );
 	echo '</section>';
 
-	/* 6. Video reels carousel (Instagram) */
+	/* 6. Video reels carousel */
 	kymeet_home_render_reels_carousel( $reels );
 
 	/* 7. Brand logo grid */
@@ -457,7 +455,7 @@ function kymeet_render_home_app() {
 	);
 	echo '</section>';
 
-	/* 12. Content video 1 (rounded Instagram player) */
+	/* 12. Content video 1 (rounded player) */
 	if ( ! empty( $reels[0] ) ) {
 		echo '<section class="qs-sec qs-sec--video" id="qs-video-1">';
 		kymeet_home_render_video_player( $reels[0], 'wide' );
@@ -568,13 +566,6 @@ function kymeet_render_home_app() {
 		kymeet_home_render_video_player( $reels[3], 'wide' );
 		echo '</section>';
 	}
-
-	/* Instagram profile CTA */
-	echo '<section class="qs-ig-cta" id="qs-ig-profile">';
-	echo '<a class="qs-ig-cta__btn" href="' . esc_url( kymeet_home_ig_profile_url() ) . '" target="_blank" rel="noopener noreferrer">';
-	echo '<i class="fab fa-instagram" aria-hidden="true"></i>';
-	echo '<span>' . esc_html( $en ? 'Follow @kymeet_perfumes_store' : 'تابعنا @kymeet_perfumes_store' ) . '</span>';
-	echo '</a></section>';
 
 	/* USP */
 	echo '<section class="qs-usp" id="qs-usp">';
