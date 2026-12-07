@@ -122,7 +122,6 @@ function kymeet_render_app_header() {
 	echo '</a>';
 	echo '</div>';
 	echo '</header>';
-	kymeet_render_brands_bar();
 	kymeet_render_search_panel();
 	kymeet_render_wish_panel();
 	?>

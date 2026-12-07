@@ -436,7 +436,10 @@ function kymeet_render_home_app() {
 	}
 	echo '</div></section>';
 
-	/* Brand logos strip moved under header (qs-brands-bar). */
+	/* Brand logos strip after hero */
+	if ( function_exists( 'kymeet_render_brands_bar' ) ) {
+		kymeet_render_brands_bar();
+	}
 
 	/* 5. Half-price / deals offers */
 	echo '<section class="qs-sec" id="qs-deals">';
