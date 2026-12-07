@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage sections from WooCommerce products (Step 4).
+ * Homepage — pixel-close Qissa layout (Kymeet brand + WooCommerce + video reels).
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -13,7 +13,7 @@ function kymeet_home_query( $extra = array() ) {
 			array(
 				'post_type'      => 'product',
 				'post_status'    => 'publish',
-				'posts_per_page' => 8,
+				'posts_per_page' => 12,
 				'no_found_rows'  => true,
 			),
 			$extra
@@ -29,102 +29,191 @@ function kymeet_home_query( $extra = array() ) {
 	return $rows;
 }
 
-function kymeet_home_img( $row, $priority = false ) {
-	$alt = isset( $row['name'] ) ? $row['name'] : '';
-	if ( empty( $row['pid'] ) ) {
-		return '<span class="kapp-ph" role="img" aria-label="' . esc_attr( $alt ) . '"></span>';
-	}
-	$html = get_the_post_thumbnail(
-		(int) $row['pid'],
-		'woocommerce_thumbnail',
+
+/**
+ * Temporary campaign hero slides (Qissa-style) until store uploads own creatives.
+ * Replace URLs in Appearance > Customize or by editing this array.
+ */
+function kymeet_home_campaign_slides() {
+	$shop = function_exists( 'kymeet_app_shop_url' ) ? kymeet_app_shop_url() : home_url( '/shop/' );
+	// KYMEET campaign media (Media Library) — video + banners, Qissa-style full-bleed hero.
+	$slides = array(
 		array(
-			'alt'           => $alt,
-			'loading'       => $priority ? 'eager' : 'lazy',
-			'fetchpriority' => $priority ? 'high' : 'low',
-			'class'         => 'kapp-card__img',
-		)
+			'type'   => 'video',
+			'video'  => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-video.mp4',
+			'image'  => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-musk-scaled.jpg',
+			'url'    => $shop,
+			'brand'  => 'KYMEET',
+			'title'  => 'عطور كيميت',
+		),
+		array(
+			'type'  => 'image',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-musk-scaled.jpg',
+			'url'   => $shop,
+			'brand' => 'KYMEET',
+			'title' => 'توزيعات مسك كيميت',
+		),
+		array(
+			'type'  => 'image',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-offers-scaled.jpg',
+			'url'   => $shop,
+			'brand' => 'KYMEET',
+			'title' => 'عروض كُميت',
+		),
+		array(
+			'type'  => 'image',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-desert-scaled.jpg',
+			'url'   => $shop,
+			'brand' => 'KYMEET',
+			'title' => 'فقط في كيميت',
+		),
 	);
-	if ( $html ) {
-		return $html;
-	}
-	$external = ! empty( $row['image'] ) ? esc_url( $row['image'] ) : '';
-	if ( $external ) {
-		return '<img class="kapp-card__img" src="' . $external . '" alt="' . esc_attr( $alt ) . '" loading="lazy" width="300" height="375">';
-	}
-	$src = '';
-	if ( function_exists( 'wc_placeholder_img_src' ) ) {
-		$src = wc_placeholder_img_src( 'woocommerce_thumbnail' );
-		if ( ! $src ) {
-			$src = wc_placeholder_img_src();
+	// Allow override from theme_mod JSON later if needed.
+	$custom = get_theme_mod( 'kymeet_home_campaign_json', '' );
+	if ( is_string( $custom ) && $custom ) {
+		$decoded = json_decode( $custom, true );
+		if ( is_array( $decoded ) && $decoded ) {
+			return $decoded;
 		}
 	}
+	return $slides;
+}
+
+
+function kymeet_home_money( $n ) {
+	return number_format( (float) $n, 0, '.', ',' );
+}
+
+function kymeet_home_discount_pct( $row ) {
+	if ( empty( $row['old'] ) || empty( $row['price'] ) || (float) $row['old'] <= (float) $row['price'] ) {
+		return 0;
+	}
+	return (int) round( ( 1 - ( (float) $row['price'] / (float) $row['old'] ) ) * 100 );
+}
+
+function kymeet_home_img_tag( $row, $class = 'qs-card__img', $priority = false ) {
+	$alt  = isset( $row['name'] ) ? $row['name'] : '';
+	$attr = array(
+		'alt'      => $alt,
+		'loading'  => $priority ? 'eager' : 'lazy',
+		'class'    => $class,
+		'decoding' => 'async',
+	);
+	if ( $priority ) {
+		$attr['fetchpriority'] = 'high';
+	}
+	if ( ! empty( $row['pid'] ) ) {
+		$html = get_the_post_thumbnail( (int) $row['pid'], 'woocommerce_thumbnail', $attr );
+		if ( $html ) {
+			return $html;
+		}
+	}
+	$src = ! empty( $row['image'] ) ? $row['image'] : '';
+	if ( ! $src && function_exists( 'wc_placeholder_img_src' ) ) {
+		$src = wc_placeholder_img_src( 'woocommerce_thumbnail' );
+	}
 	if ( $src ) {
-		return '<img class="kapp-card__img" src="' . esc_url( $src ) . '" alt="" loading="lazy" width="300" height="375">';
+		return '<img class="' . esc_attr( $class ) . '" src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '" loading="' . esc_attr( $attr['loading'] ) . '" decoding="async" width="400" height="500">';
 	}
-	return '<span class="kapp-ph"></span>';
+	return '<span class="qs-ph" role="img" aria-label="' . esc_attr( $alt ) . '"></span>';
 }
 
-function kymeet_home_card_link( $row ) {
-	$url = ! empty( $row['url'] ) ? $row['url'] : '#';
-	$out = '<a class="kapp-card__link" href="' . esc_url( $url ) . '">';
-	$out .= '<span class="kapp-card__media">' . kymeet_home_img( $row ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	$out .= '<span class="kapp-card__name">' . esc_html( $row['name'] ) . '</span>';
-	if ( ! empty( $row['brand'] ) ) {
-		$out .= '<span class="kapp-card__brand">' . esc_html( $row['brand'] ) . '</span>';
-	}
-	if ( isset( $row['price'] ) && function_exists( 'wc_price' ) ) {
-		$out .= '<span class="kapp-card__price">' . wp_kses_post( wc_price( $row['price'] ) ) . '</span>';
-	}
-	return $out . '</a>';
+function kymeet_home_see_more( $url, $en = false ) {
+	return '<a class="qs-more" href="' . esc_url( $url ) . '"><i class="fas fa-chevron-left" aria-hidden="true"></i><span>' . esc_html( $en ? 'View more' : 'مشاهدة المزيد' ) . '</span></a>';
 }
 
-function kymeet_home_card( $row, $extra_class = '' ) {
-	$en     = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
-	$pid    = ! empty( $row['pid'] ) ? (int) $row['pid'] : 0;
+function kymeet_home_sec_head( $title, $link = '', $en = false ) {
+	echo '<div class="qs-sec__head">';
+	echo '<h2 class="qs-sec__title">' . esc_html( $title ) . '</h2>';
+	if ( $link ) {
+		echo kymeet_home_see_more( $link, $en ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+	echo '</div>';
+}
+
+/**
+ * Qissa product card: red %, gold bag circle, heart, gold price + بدلاً من strikethrough.
+ */
+function kymeet_home_card( $row, $extra_class = '', $badges = array() ) {
+	$en      = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
+	$pid     = ! empty( $row['pid'] ) ? (int) $row['pid'] : 0;
 	$wish_id = ! empty( $row['id'] ) ? (string) $row['id'] : ( $pid ? (string) $pid : '' );
-	$label  = $en ? 'Add to favorites' : 'المفضلة';
-	$out    = '<article class="kapp-card' . esc_attr( $extra_class ) . '"';
+	$url     = ! empty( $row['url'] ) ? $row['url'] : '#';
+	$pct     = kymeet_home_discount_pct( $row );
+	$oos     = isset( $row['stock'] ) && ! $row['stock'];
+	$label   = $en ? 'Favorites' : 'المفضلة';
+
+	$out  = '<article class="qs-card' . ( $oos ? ' qs-card--oos' : '' ) . esc_attr( $extra_class ) . '"';
 	if ( $wish_id ) {
 		$out .= ' data-id="' . esc_attr( $wish_id ) . '" data-pid="' . esc_attr( (string) $pid ) . '"';
 	}
 	$out .= '>';
+	$out .= '<div class="qs-card__media">';
+	$out .= '<div class="qs-card__badges">';
+	if ( $pct > 0 ) {
+		$out .= '<span class="qs-pill qs-pill--sale">-' . esc_html( (string) $pct ) . '%</span>';
+	}
+	foreach ( (array) $badges as $b ) {
+		$cls = ! empty( $b['cls'] ) ? $b['cls'] : 'qs-pill--tag';
+		$out .= '<span class="qs-pill ' . esc_attr( $cls ) . '">' . esc_html( $b['text'] ) . '</span>';
+	}
+	if ( ! empty( $row['tag'] ) && empty( $badges ) ) {
+		$out .= '<span class="qs-pill qs-pill--tag">' . esc_html( $row['tag'] ) . '</span>';
+	}
+	$out .= '</div>';
 	if ( $wish_id ) {
-		$out .= '<button type="button" class="prod-wish kapp-card__wish" data-id="' . esc_attr( $wish_id ) . '" aria-label="' . esc_attr( $label ) . '"><i class="far fa-heart" aria-hidden="true"></i></button>';
+		$out .= '<button type="button" class="prod-wish qs-card__wish" data-id="' . esc_attr( $wish_id ) . '" aria-label="' . esc_attr( $label ) . '"><i class="far fa-heart" aria-hidden="true"></i></button>';
 	}
-	$out .= kymeet_home_card_link( $row ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	return $out . '</article>';
+	$out .= '<a class="qs-card__thumb" href="' . esc_url( $url ) . '">' . kymeet_home_img_tag( $row ) . '</a>'; // phpcs:ignore
+	if ( $oos ) {
+		$out .= '<div class="qs-card__oos"><i class="fas fa-ban" aria-hidden="true"></i> ' . esc_html( $en ? 'Out of stock' : 'نفذ من المخزون' ) . '</div>';
+	}
+	$out .= '</div><div class="qs-card__body">';
+	$out .= '<a class="qs-card__name" href="' . esc_url( $url ) . '"><h3>' . esc_html( $row['name'] ) . '</h3></a>';
+	$out .= '<div class="qs-card__foot">';
+	$out .= '<div class="qs-card__price">';
+	if ( isset( $row['price'] ) ) {
+		$out .= '<b class="qs-card__now">' . ( $en ? 'EGP ' : '' ) . esc_html( kymeet_home_money( $row['price'] ) ) . ( $en ? '' : ' <small>ج.م</small>' ) . '</b>';
+	}
+	if ( ! empty( $row['old'] ) ) {
+		$out .= '<s class="qs-card__old">' . esc_html( $en ? ( 'Instead of ' . kymeet_home_money( $row['old'] ) . ' EGP' ) : ( 'بدلاً من ' . kymeet_home_money( $row['old'] ) . ' ج.م' ) ) . '</s>';
+	}
+	$out .= '</div><div class="qs-card__acts">';
+	if ( $wish_id && ! empty( $row['buy'] ) && ! $oos ) {
+		$out .= '<button type="button" class="qs-card__bag" onclick="addToCart(\'' . esc_js( $wish_id ) . '\',event' . ( $pid ? ',' . $pid : '' ) . ')" aria-label="' . esc_attr( $en ? 'Add to cart' : 'أضف للسلة' ) . '"><i class="fas fa-bag-shopping" aria-hidden="true"></i></button>';
+	} else {
+		$out .= '<span class="qs-card__bag qs-card__bag--off" aria-hidden="true"><i class="fas fa-bag-shopping"></i></span>';
+	}
+	if ( $wish_id ) {
+		$out .= '<button type="button" class="prod-wish qs-heart" data-id="' . esc_attr( $wish_id ) . '" aria-label="' . esc_attr( $label ) . '"><i class="far fa-heart" aria-hidden="true"></i></button>';
+	}
+	$out .= '</div></div></div></article>';
+	return $out;
 }
 
-function kymeet_home_cards( $rows, $slider = true ) {
-	$en = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
+function kymeet_home_grid( $rows, $limit = 4, $badges_map = array() ) {
+	$rows = array_slice( (array) $rows, 0, $limit );
 	if ( ! $rows ) {
-		echo '<p class="kapp-muted">' . esc_html( $en ? 'No products yet.' : 'لا توجد منتجات بعد.' ) . '</p>';
 		return;
 	}
-	if ( $slider && count( $rows ) > 1 ) {
-		echo '<div class="kslider kapp-slider" data-auto="0"><div class="kslider-track">';
-		foreach ( $rows as $row ) {
-			echo kymeet_home_card( $row, ' kapp-slider__item' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		}
-		echo '</div></div>';
-		return;
-	}
-	echo '<div class="kapp-row">';
-	foreach ( $rows as $row ) {
-		echo kymeet_home_card( $row ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo '<div class="qs-grid">';
+	foreach ( $rows as $i => $row ) {
+		$b = isset( $badges_map[ $i ] ) ? $badges_map[ $i ] : array();
+		echo kymeet_home_card( $row, '', $b ); // phpcs:ignore
 	}
 	echo '</div>';
 }
 
-function kymeet_home_head( $title, $link = '' ) {
-	$en = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
-	echo '<div class="kapp-sec__head"><h2>' . esc_html( $title ) . '</h2>';
-	if ( $link ) {
-		echo '<a class="kapp-sec__all" href="' . esc_url( $link ) . '">';
-		echo esc_html( $en ? 'View all' : 'عرض الكل' );
-		echo ' <i class="fas fa-chevron-left" aria-hidden="true"></i></a>';
+function kymeet_home_rail( $id, $rows, $limit = 8 ) {
+	$rows = array_slice( (array) $rows, 0, $limit );
+	if ( ! $rows ) {
+		return;
 	}
-	echo '</div>';
+	echo '<div class="qs-rail"><div class="qs-track" id="' . esc_attr( $id ) . '">';
+	foreach ( $rows as $row ) {
+		echo kymeet_home_card( $row ); // phpcs:ignore
+	}
+	echo '</div></div>';
 }
 
 function kymeet_home_term_thumb( $term ) {
@@ -144,188 +233,513 @@ function kymeet_home_term_thumb( $term ) {
 	return is_string( $img ) ? trim( $img ) : '';
 }
 
-function kymeet_home_cat_tile( $label, $url, $img_url = '' ) {
-	$out  = '<a class="kapp-cat-tile" href="' . esc_url( $url ) . '">';
-	$out .= '<span class="kapp-cat-tile__img">';
-	if ( $img_url ) {
-		$out .= '<img src="' . esc_url( $img_url ) . '" alt="" loading="lazy" width="120" height="120">';
-	} else {
-		$out .= '<i class="fas fa-spray-can-sparkles" aria-hidden="true"></i>';
+function kymeet_home_featured_rows() {
+	if ( ! taxonomy_exists( 'product_visibility' ) ) {
+		return array();
 	}
-	$out .= '</span><span class="kapp-cat-tile__label">' . esc_html( $label ) . '</span></a>';
-	return $out;
-}
-
-function kymeet_home_cat_grid( $tiles ) {
-	if ( ! $tiles ) {
-		return;
-	}
-	echo '<div class="kapp-cat-grid">';
-	foreach ( $tiles as $t ) {
-		echo kymeet_home_cat_tile( $t['label'], $t['url'], isset( $t['img'] ) ? $t['img'] : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	}
-	echo '</div>';
-}
-
-function kymeet_render_home_search_strip() {
-	$en = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
-	$ph = $en ? 'Search perfumes or brands…' : 'ابحث عن عطر أو علامة…';
-	echo '<div class="kapp-home-top">';
-	echo '<button type="button" class="kapp-search-bar" data-kapp-open="search">';
-	echo '<i class="fas fa-magnifying-glass kapp-search-bar__lead" aria-hidden="true"></i>';
-	echo '<span class="kapp-search-bar__ph">' . esc_html( $ph ) . '</span>';
-	echo '</button></div>';
-}
-
-function kymeet_render_home_quick_pills() {
-	if ( ! function_exists( 'kymeet_app_shop_url' ) ) {
-		return;
-	}
-	$en   = kymeet_app_en();
-	$shop = kymeet_app_shop_url();
-	$pills = array(
-		array( $en ? 'All perfumes' : 'كل العطور', $shop, true ),
-		array( $en ? 'Featured' : 'مميز', add_query_arg( 'kymeet_chip', 'feat', $shop ), false ),
-		array( $en ? 'Men' : 'رجالي', add_query_arg( 'kymeet_chip', 'men', $shop ), false ),
-		array( $en ? 'Women' : 'نسائي', add_query_arg( 'kymeet_chip', 'women', $shop ), false ),
-		array( $en ? 'Gifts' : 'هدايا', $shop, false ),
+	return kymeet_home_query(
+		array(
+			'tax_query' => array(
+				array(
+					'taxonomy' => 'product_visibility',
+					'field'    => 'name',
+					'terms'    => array( 'featured' ),
+				),
+			),
+		)
 	);
-	echo '<div class="kapp-pill-nav" role="navigation" aria-label="' . esc_attr( $en ? 'Quick links' : 'اختصارات' ) . '">';
-	foreach ( $pills as $i => $p ) {
-		echo '<a class="kapp-pill' . ( 0 === $i ? ' kapp-pill--on' : '' ) . '" href="' . esc_url( $p[1] ) . '">' . esc_html( $p[0] ) . '</a>';
+}
+
+function kymeet_home_brand_rows( $slug ) {
+	$tax = function_exists( 'kymeet_store_brand_tax' ) ? kymeet_store_brand_tax() : 'product_brand';
+	if ( ! taxonomy_exists( $tax ) ) {
+		return array();
 	}
-	echo '</div>';
+	return kymeet_home_query(
+		array(
+			'tax_query' => array(
+				array(
+					'taxonomy' => $tax,
+					'field'    => 'slug',
+					'terms'    => array( $slug ),
+				),
+			),
+		)
+	);
+}
+
+function kymeet_home_sale_rows() {
+	$rows = kymeet_home_query( array( 'posts_per_page' => 24, 'orderby' => 'date', 'order' => 'DESC' ) );
+	$sale = array();
+	foreach ( $rows as $r ) {
+		if ( ! empty( $r['old'] ) && (float) $r['old'] > (float) $r['price'] ) {
+			$sale[] = $r;
+		}
+	}
+	return $sale ? $sale : $rows;
+}
+
+/**
+ * Video slots use self-hosted MP4 files only.
+ * Add the original MP4 URLs in Appearance > Customize > KYMEET Homepage Videos.
+ * Instagram embeds are intentionally not used because their player UI contains
+ * Instagram branding and outbound links, which the store owner explicitly rejected.
+ */
+function kymeet_home_video_customizer( $wp_customize ) {
+	if ( ! $wp_customize || ! method_exists( $wp_customize, 'add_section' ) ) {
+		return;
+	}
+	$wp_customize->add_section(
+		'kymeet_home_videos',
+		array(
+			'title'       => 'KYMEET Homepage Videos',
+			'description' => 'ارفع ملفات MP4 الأصلية إلى مكتبة الوسائط ثم ضع روابطها هنا. لن يظهر أي مشغل أو شعار تابع لمنصة خارجية.',
+			'priority'    => 165,
+		)
+	);
+	for ( $i = 1; $i <= 4; $i++ ) {
+		$key = 'kymeet_home_video_' . $i;
+		$wp_customize->add_setting( $key, array( 'default' => '', 'sanitize_callback' => 'esc_url_raw', 'transport' => 'refresh' ) );
+		$wp_customize->add_control(
+			$key,
+			array(
+				'label'       => 'رابط فيديو الرئيسية ' . $i . ' (MP4)',
+				'description' => 'اتركه فارغاً لإخفاء موضع الفيديو. استخدم رابط ملف MP4 مباشر من مكتبة الوسائط.',
+				'section'     => 'kymeet_home_videos',
+				'type'        => 'url',
+			)
+		);
+	}
+}
+add_action( 'customize_register', 'kymeet_home_video_customizer' );
+
+function kymeet_home_video_reels() {
+	$reels = array();
+	$rows  = kymeet_home_query( array( 'posts_per_page' => 1, 'orderby' => 'date', 'order' => 'DESC' ) );
+	$poster = ! empty( $rows[0]['image'] ) ? $rows[0]['image'] : '';
+	for ( $i = 1; $i <= 4; $i++ ) {
+		$src = '';
+		if ( function_exists( 'get_theme_mod' ) ) {
+			$src = (string) get_theme_mod( 'kymeet_home_video_' . $i, '' );
+		}
+		if ( '' === $src ) {
+			$src = (string) get_option( 'kymeet_home_video_' . $i, '' );
+		}
+		$src = esc_url_raw( trim( $src ) );
+		if ( $src && preg_match( '/\.mp4(?:$|[?#])/i', $src ) ) {
+			$reels[] = array( 'id' => $i, 'src' => $src, 'poster' => $poster );
+		}
+	}
+	return $reels;
+}
+
+function kymeet_home_render_video_player( $reel, $variant = 'wide' ) {
+	if ( empty( $reel['src'] ) ) {
+		return;
+	}
+	$cls = 'wide' === $variant ? 'qs-video qs-video--wide' : 'qs-video qs-video--reel';
+	echo '<div class="' . esc_attr( $cls ) . '"><div class="qs-video__frame">';
+	echo '<video class="qs-native-video" controls playsinline preload="metadata"';
+	if ( ! empty( $reel['poster'] ) ) {
+		echo ' poster="' . esc_url( $reel['poster'] ) . '"';
+	}
+	echo '><source src="' . esc_url( $reel['src'] ) . '" type="video/mp4">' . esc_html__( 'متصفحك لا يدعم تشغيل الفيديو.', 'yourcolor' ) . '</video>';
+	echo '</div></div>';
+}
+
+function kymeet_home_render_reels_carousel( $reels ) {
+	if ( empty( $reels ) ) {
+		return;
+	}
+	$en = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
+	echo '<section class="qs-sec qs-sec--reels" id="qs-reels"><div class="qs-sec__head">';
+	echo '<h2 class="qs-sec__title">' . esc_html( $en ? 'Videos' : 'فيديوهات KYMEET' ) . '</h2></div><div class="qs-reels">';
+	foreach ( $reels as $reel ) {
+		echo '<div class="qs-reel"><div class="qs-reel__media">';
+		echo '<video class="qs-native-video qs-native-video--reel" controls playsinline preload="none"';
+		if ( ! empty( $reel['poster'] ) ) {
+			echo ' poster="' . esc_url( $reel['poster'] ) . '"';
+		}
+		echo '><source src="' . esc_url( $reel['src'] ) . '" type="video/mp4"></video>';
+		echo '</div></div>';
+	}
+	echo '</div></section>';
 }
 
 function kymeet_render_home_app() {
 	$en   = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
 	$shop = function_exists( 'kymeet_app_shop_url' ) ? kymeet_app_shop_url() : home_url( '/shop/' );
-	$hero_line = function_exists( 'kymeet_app_content_get' ) ? kymeet_app_content_get( 'hero_line_ar', 'hero_line_en' ) : '';
+	$latest   = kymeet_home_query( array( 'orderby' => 'date', 'order' => 'DESC', 'posts_per_page' => 12 ) );
+	$featured = kymeet_home_featured_rows();
+	if ( ! $featured ) {
+		$featured = array_slice( $latest, 0, 8 );
+	}
+	$sale   = kymeet_home_sale_rows();
+	$reels  = kymeet_home_video_reels();
+	$hero   = array_slice( $featured ? $featured : $latest, 0, 3 );
+	$brands = array(
+		'gissah'       => array( 'GISSAH', 'قصة' ),
+		'assaf'        => array( 'ASSAF', 'عساف' ),
+		'ibraq'        => array( 'IBRAQ', 'إبراق' ),
+		'laverne'      => array( 'LAVERNE', 'لافيرن' ),
+		'rayhaan'      => array( 'RAYHAAN', 'ريحان' ),
+		'paris-corner' => array( 'PARIS CORNER', 'باريس كورنر' ),
+		'rasasi'       => array( 'RASASI', 'الرصاصي' ),
+		'afnan'        => array( 'AFNAN', 'افنان' ),
+	);
 
-	echo '<main class="kapp-main">';
-	kymeet_render_home_search_strip();
-	kymeet_render_home_quick_pills();
+	echo '<main class="qs-main kapp-main">';
 
-	if ( function_exists( 'kymeet_store_hero_slider' ) ) {
-		echo '<section class="kapp-banner">';
-		if ( $hero_line ) {
-			echo '<p class="kapp-banner__tag">' . esc_html( $hero_line ) . '</p>';
+	/* 3. Hero banner — Qissa-style full-bleed campaign slides */
+	$campaigns = kymeet_home_campaign_slides();
+	echo '<section class="qs-hero" id="qs-hero">';
+	echo '<div class="qs-hero__stage">';
+	if ( $campaigns ) {
+		foreach ( $campaigns as $i => $slide ) {
+			$href  = ! empty( $slide['url'] ) ? $slide['url'] : $shop;
+			$img   = ! empty( $slide['image'] ) ? $slide['image'] : '';
+			$video = ! empty( $slide['video'] ) ? $slide['video'] : '';
+			$type  = ! empty( $slide['type'] ) ? $slide['type'] : ( $video ? 'video' : 'image' );
+			$title = ! empty( $slide['title'] ) ? $slide['title'] : '';
+			$brand = ! empty( $slide['brand'] ) ? $slide['brand'] : 'KYMEET';
+			echo '<a class="qs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . ( 'video' === $type ? ' qs-hero__slide--video' : '' ) . '" href="' . esc_url( $href ) . '" data-qs-type="' . esc_attr( $type ) . '">';
+			echo '<span class="qs-hero__media">';
+			if ( 'video' === $type && $video ) {
+				echo '<video class="qs-hero__video" muted playsinline loop preload="' . ( 0 === $i ? 'auto' : 'metadata' ) . '"';
+				if ( $img ) {
+					echo ' poster="' . esc_url( $img ) . '"';
+				}
+				echo '><source src="' . esc_url( $video ) . '" type="video/mp4"></video>';
+			} elseif ( $img ) {
+				echo '<img class="qs-hero__img skip-lazy" src="' . esc_url( $img ) . '" alt="' . esc_attr( $title ) . '" loading="' . ( 0 === $i ? 'eager' : 'lazy' ) . '" decoding="async" data-no-lazy="1" data-skip-lazy="1">';
+			}
+			echo '</span>';
+			echo '<span class="qs-hero__shade"></span>';
+			echo '<span class="qs-hero__copy">';
+			echo '<span class="qs-hero__brand">' . esc_html( $brand ) . '</span>';
+			if ( $title ) {
+				echo '<span class="qs-hero__title">' . esc_html( $title ) . '</span>';
+			}
+			echo '</span></a>';
 		}
-		echo kymeet_store_hero_slider(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( count( $campaigns ) > 1 ) {
+			echo '<button type="button" class="qs-hero__arrow qs-hero__prev" aria-label="' . esc_attr( $en ? 'Previous' : 'السابق' ) . '"><i class="fas fa-chevron-right"></i></button>';
+			echo '<button type="button" class="qs-hero__arrow qs-hero__next" aria-label="' . esc_attr( $en ? 'Next' : 'التالي' ) . '"><i class="fas fa-chevron-left"></i></button>';
+			echo '<div class="qs-hero__dots">';
+			foreach ( $campaigns as $i => $_r ) {
+				echo '<button type="button" class="' . ( 0 === $i ? 'is-on' : '' ) . '" data-qs-dot="' . esc_attr( (string) $i ) . '"></button>';
+			}
+			echo '</div>';
+		}
+	} elseif ( $hero ) {
+		foreach ( $hero as $i => $row ) {
+			echo '<a class="qs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . '" href="' . esc_url( $row['url'] ) . '">';
+			echo '<span class="qs-hero__media">' . kymeet_home_img_tag( $row, 'qs-hero__img', 0 === $i ) . '</span>'; // phpcs:ignore
+			echo '<span class="qs-hero__shade"></span>';
+			echo '<span class="qs-hero__copy">';
+			echo '<span class="qs-hero__brand">KYMEET</span>';
+			echo '<span class="qs-hero__title">' . esc_html( $row['name'] ) . '</span>';
+			echo '</span></a>';
+		}
+	}
+	echo '</div></section>';
+
+	/* 4. Brand logos strip */
+	echo '<section class="qs-logo-strip" aria-label="' . esc_attr( $en ? 'Brands' : 'الماركات' ) . '">';
+	echo '<div class="qs-logo-strip__track">';
+	$logo_loop = array_merge( array_values( $brands ), array_values( $brands ) );
+	$logo_slugs = array_merge( array_keys( $brands ), array_keys( $brands ) );
+	foreach ( $logo_loop as $li => $lab ) {
+		$slug = $logo_slugs[ $li ];
+		$url  = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
+		echo '<a class="qs-logo-strip__item" href="' . esc_url( $url ) . '"><b>' . esc_html( $lab[0] ) . '</b><small>' . esc_html( $lab[1] ) . '</small></a>';
+	}
+	echo '</div></section>';
+
+	/* 5. Half-price / deals offers */
+	echo '<section class="qs-sec" id="qs-deals">';
+	kymeet_home_sec_head( $en ? 'Offers under half price' : 'عروض بأقل من نص السعر🔥', add_query_arg( 'kymeet_chip', 'feat', $shop ), $en );
+	kymeet_home_grid( $sale, 4, array( 0 => array( array( 'text' => $en ? 'TREND' : 'تريند', 'cls' => 'qs-pill--trend' ) ) ) );
+	echo '</section>';
+
+	/* 6. Video reels carousel */
+	kymeet_home_render_reels_carousel( $reels );
+
+	/* 7. Brand logo grid */
+	echo '<section class="qs-sec qs-sec--flush" id="qs-brand-grid">';
+	echo '<div class="qs-brand-grid">';
+	foreach ( $brands as $slug => $lab ) {
+		$url  = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
+		$term = taxonomy_exists( function_exists( 'kymeet_store_brand_tax' ) ? kymeet_store_brand_tax() : 'product_brand' )
+			? get_term_by( 'slug', $slug, function_exists( 'kymeet_store_brand_tax' ) ? kymeet_store_brand_tax() : 'product_brand' )
+			: null;
+		$img  = $term instanceof WP_Term ? kymeet_home_term_thumb( $term ) : '';
+		if ( ! $img ) {
+			$brows = kymeet_home_brand_rows( $slug );
+			$img   = ! empty( $brows[0]['image'] ) ? $brows[0]['image'] : '';
+		}
+		echo '<a class="qs-brand-tile" href="' . esc_url( $url ) . '">';
+		echo '<span class="qs-brand-tile__logo">';
+		if ( $img ) {
+			echo '<img src="' . esc_url( $img ) . '" alt="" loading="lazy" width="96" height="96">';
+		} else {
+			echo '<b>' . esc_html( mb_substr( $lab[0], 0, 1 ) ) . '</b>';
+		}
+		echo '</span><span class="qs-brand-tile__name">' . esc_html( $lab[0] ) . '</span>';
+		echo '<span class="qs-brand-tile__ar">' . esc_html( $lab[1] ) . '</span></a>';
+	}
+	echo '</div>';
+	echo '<a class="qs-gold-bar" href="' . esc_url( $shop ) . '" aria-label="' . esc_attr( $en ? 'All brands' : 'كل الماركات' ) . '"><i class="fas fa-chevron-left"></i></a>';
+	echo '</section>';
+
+	/* Brand pills */
+	echo '<div class="qs-pills">';
+	foreach ( $brands as $slug => $lab ) {
+		echo '<a class="qs-chip" href="' . esc_url( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop ) ) . '">' . esc_html( $lab[1] ) . '</a>';
+	}
+	echo '</div>';
+
+	/* 8. Per-brand collection rows (GISSAH first as “flagship”) */
+	foreach ( array( 'gissah', 'rayhaan' ) as $slug ) {
+		$rows = kymeet_home_brand_rows( $slug );
+		if ( ! $rows ) {
+			continue;
+		}
+		$lab  = $brands[ $slug ];
+		$link = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
+		echo '<section class="qs-sec" id="qs-col-' . esc_attr( $slug ) . '">';
+		kymeet_home_sec_head( $en ? ( $lab[0] . ' collection' ) : ( 'مجموعة ' . $lab[1] ), $link, $en );
+		kymeet_home_grid( $rows, 4 );
 		echo '</section>';
 	}
 
-	$cat_tiles = array();
-	if ( taxonomy_exists( 'product_cat' ) ) {
-		$cats = get_terms(
-			array(
-				'taxonomy'   => 'product_cat',
-				'hide_empty' => true,
-				'number'     => 8,
-				'exclude'    => array( (int) get_option( 'default_product_cat', 0 ) ),
-			)
-		);
-		if ( is_array( $cats ) && ! is_wp_error( $cats ) ) {
-			foreach ( $cats as $cat ) {
-				if ( 'uncategorized' === $cat->slug ) {
-					continue;
-				}
-				$link = get_term_link( $cat );
-				if ( is_wp_error( $link ) ) {
-					continue;
-				}
-				$cat_tiles[] = array(
-					'label' => $cat->name,
-					'url'   => $link,
-					'img'   => kymeet_home_term_thumb( $cat ),
-				);
-			}
+	/* 9. Category circles */
+	$cats = array(
+		array( $en ? 'Perfume' : 'عطور', $en ? 'Perfume' : 'Perfume', add_query_arg( 'orderby', 'popularity', $shop ), $latest[0]['image'] ?? '' ),
+		array( $en ? 'Musk' : 'مسك', 'Musk', add_query_arg( 's', 'مسك', $shop ), $latest[1]['image'] ?? '' ),
+		array( $en ? 'Bakhoor' : 'بخور', 'Bakhoor', add_query_arg( 's', 'بخور', $shop ), $latest[2]['image'] ?? '' ),
+		array( $en ? 'Gifts' : 'هدايا', 'Box', $shop, $featured[0]['image'] ?? '' ),
+		array( $en ? 'Men' : 'رجالي', 'Men', add_query_arg( 'kymeet_chip', 'men', $shop ), $featured[1]['image'] ?? '' ),
+		array( $en ? 'Women' : 'نسائي', 'Women', add_query_arg( 'kymeet_chip', 'women', $shop ), $sale[0]['image'] ?? '' ),
+	);
+	echo '<section class="qs-sec" id="qs-cats">';
+	echo '<div class="qs-cat-grid">';
+	foreach ( $cats as $c ) {
+		echo '<a class="qs-cat" href="' . esc_url( $c[2] ) . '">';
+		echo '<span class="qs-cat__ring">';
+		if ( $c[3] ) {
+			echo '<img src="' . esc_url( $c[3] ) . '" alt="" loading="lazy" width="110" height="110">';
+		} else {
+			echo '<i class="fas fa-spray-can-sparkles" aria-hidden="true"></i>';
 		}
+		echo '</span><span class="qs-cat__label"><b>' . esc_html( $c[0] ) . '</b><small>' . esc_html( $c[1] ) . '</small></span></a>';
 	}
-	if ( $cat_tiles ) {
-		echo '<section class="kapp-sec kapp-sec--flush">';
-		kymeet_home_head( $en ? 'Categories' : 'الأقسام', $shop );
-		kymeet_home_cat_grid( $cat_tiles );
-		echo '</section>';
-	}
-
-	echo '<section class="kapp-sec">';
-	kymeet_home_head( $en ? 'Latest' : 'أحدث العطور', $shop );
-	kymeet_home_cards( kymeet_home_query( array( 'orderby' => 'date', 'order' => 'DESC' ) ) );
+	echo '</div>';
+	echo '<div class="qs-cat-more-wrap"><a class="qs-more qs-more--fill" href="' . esc_url( $shop ) . '">' . esc_html( $en ? 'Show more' : 'عرض المزيد' ) . ' <i class="fas fa-chevron-down"></i></a></div>';
 	echo '</section>';
 
-	echo '<section class="kapp-sec kapp-sec--soft">';
-	kymeet_home_head( $en ? 'Bestsellers' : 'الأكثر مبيعًا', add_query_arg( 'kymeet_chip', 'feat', $shop ) );
-	$best = array();
-	if ( taxonomy_exists( 'product_visibility' ) ) {
-		$best = kymeet_home_query(
-			array(
-				'tax_query' => array(
-					array(
-						'taxonomy' => 'product_visibility',
-						'field'    => 'name',
-						'terms'    => array( 'featured' ),
-					),
-				),
-			)
-		);
+	/* 10. For Him / For Her */
+	echo '<section class="qs-gender" id="qs-gender">';
+	echo '<a class="qs-gender__card qs-gender__card--him" href="' . esc_url( add_query_arg( 'kymeet_chip', 'men', $shop ) ) . '">';
+	if ( ! empty( $featured[0]['image'] ) ) {
+		echo '<img src="' . esc_url( $featured[0]['image'] ) . '" alt="" loading="lazy">';
 	}
-	kymeet_home_cards( $best );
+	echo '<span class="qs-gender__shade"></span><span class="qs-gender__txt"><b>' . esc_html( $en ? 'For Him' : 'له' ) . '</b><small>For Him</small></span></a>';
+	echo '<a class="qs-gender__card qs-gender__card--her" href="' . esc_url( add_query_arg( 'kymeet_chip', 'women', $shop ) ) . '">';
+	if ( ! empty( $featured[1]['image'] ) ) {
+		echo '<img src="' . esc_url( $featured[1]['image'] ) . '" alt="" loading="lazy">';
+	} elseif ( ! empty( $latest[1]['image'] ) ) {
+		echo '<img src="' . esc_url( $latest[1]['image'] ) . '" alt="" loading="lazy">';
+	}
+	echo '<span class="qs-gender__shade"></span><span class="qs-gender__txt"><b>' . esc_html( $en ? 'For Her' : 'لها' ) . '</b><small>For Her</small></span></a>';
 	echo '</section>';
 
-	echo '<section class="kapp-sec">';
-	kymeet_home_head( $en ? 'Brands' : 'العلامات', $shop );
-	$tax   = function_exists( 'kymeet_store_brand_tax' ) ? kymeet_store_brand_tax() : 'product_brand';
-	$terms = taxonomy_exists( $tax ) ? get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true, 'number' => 12 ) ) : array();
-	$brand_tiles = array();
-	if ( is_array( $terms ) && ! is_wp_error( $terms ) ) {
-		foreach ( $terms as $term ) {
-			$brand_tiles[] = array(
-				'label' => $term->name,
-				'url'   => add_query_arg(
-					array(
-						'kymeet_chip'  => 'brand',
-						'kymeet_brand' => $term->slug,
-					),
-					$shop
-				),
-				'img'   => kymeet_home_term_thumb( $term ),
-			);
-		}
-	}
-	if ( $brand_tiles ) {
-		kymeet_home_cat_grid( $brand_tiles );
-	} else {
-		echo '<p class="kapp-muted">' . esc_html( $en ? 'No brands yet.' : 'لا توجد علامات بعد.' ) . '</p>';
-	}
-	echo '</section>';
-
-	$gift_slugs = array();
-	if ( taxonomy_exists( 'product_tag' ) ) {
-		foreach ( array( 'gift', 'gifts' ) as $slug ) {
-			$term = get_term_by( 'slug', $slug, 'product_tag' );
-			if ( $term instanceof WP_Term ) {
-				$gift_slugs[] = $slug;
-			}
-		}
-	}
-	$gifts = $gift_slugs ? kymeet_home_query(
+	/* 11. Featured collection (bukhoor-style → featured picks) */
+	echo '<section class="qs-sec" id="qs-featured-picks">';
+	kymeet_home_sec_head( $en ? 'Featured picks' : 'مختارات مميزة', add_query_arg( 'kymeet_chip', 'feat', $shop ), $en );
+	kymeet_home_grid(
+		$featured,
+		4,
 		array(
-			'tax_query' => array(
-				array(
-					'taxonomy' => 'product_tag',
-					'field'    => 'slug',
-					'terms'    => $gift_slugs,
-				),
-			),
+			0 => array( array( 'text' => $en ? 'Featured' : 'مميزة', 'cls' => 'qs-pill--brown' ) ),
+			1 => array( array( 'text' => $en ? 'Featured' : 'مميزة', 'cls' => 'qs-pill--brown' ) ),
 		)
-	) : array();
-	if ( $gifts ) {
-		echo '<section class="kapp-sec">';
-		kymeet_home_head( $en ? 'Gifts' : 'الهدايا', $shop );
-		kymeet_home_cards( $gifts );
+	);
+	echo '</section>';
+
+	/* 12. Content video 1 (rounded player) */
+	if ( ! empty( $reels[0] ) ) {
+		echo '<section class="qs-sec qs-sec--video" id="qs-video-1">';
+		kymeet_home_render_video_player( $reels[0], 'wide' );
 		echo '</section>';
 	}
+
+	/* 13. Post-video product row */
+	echo '<section class="qs-sec" id="qs-after-video-1">';
+	kymeet_home_grid( array_slice( $latest, 0, 2 ), 2 );
+	echo '</section>';
+
+	/* 14. New arrivals */
+	echo '<section class="qs-sec" id="qs-new">';
+	kymeet_home_sec_head( $en ? 'New' : 'جديد', add_query_arg( 'orderby', 'date', $shop ), $en );
+	$new_badges = array();
+	foreach ( array_slice( $latest, 0, 4 ) as $i => $_r ) {
+		$new_badges[ $i ] = array( array( 'text' => $en ? 'NEW' : 'جديد', 'cls' => 'qs-pill--new' ) );
+	}
+	kymeet_home_grid( $latest, 4, $new_badges );
+	echo '</section>';
+
+	/* 15. Special offers */
+	echo '<section class="qs-sec" id="qs-offers">';
+	kymeet_home_sec_head( $en ? 'Special offers' : 'عروضنا المميزة', add_query_arg( 'kymeet_chip', 'feat', $shop ), $en );
+	kymeet_home_grid(
+		$sale,
+		4,
+		array(
+			0 => array( array( 'text' => $en ? 'BEST OFFERS' : 'عروضنا المميزة', 'cls' => 'qs-pill--offer' ) ),
+			1 => array( array( 'text' => $en ? 'BEST OFFERS' : 'عروضنا المميزة', 'cls' => 'qs-pill--offer' ) ),
+		)
+	);
+	echo '</section>';
+
+	/* 16. Content video 2 */
+	if ( ! empty( $reels[1] ) ) {
+		echo '<section class="qs-sec qs-sec--video" id="qs-video-2">';
+		kymeet_home_render_video_player( $reels[1], 'wide' );
+		echo '</section>';
+	}
+
+	/* 17. Featured product spotlight */
+	if ( ! empty( $featured[0] ) ) {
+		$sp = $featured[0];
+		echo '<section class="qs-spotlight" id="qs-spotlight">';
+		echo '<a class="qs-spotlight__card" href="' . esc_url( $sp['url'] ) . '">';
+		echo '<span class="qs-spotlight__media">' . kymeet_home_img_tag( $sp, 'qs-spotlight__img' ) . '</span>'; // phpcs:ignore
+		echo '<span class="qs-spotlight__copy">';
+		if ( ! empty( $sp['brand'] ) ) {
+			echo '<small>' . esc_html( $sp['brand'] ) . '</small>';
+		}
+		echo '<b>' . esc_html( $sp['name'] ) . '</b>';
+		$pct = kymeet_home_discount_pct( $sp );
+		if ( $pct > 0 ) {
+			echo '<span class="qs-pill qs-pill--sale">-' . esc_html( (string) $pct ) . '%</span>';
+		}
+		echo '<em>' . esc_html( kymeet_home_money( $sp['price'] ) ) . ' ج.م</em>';
+		echo '</span></a></section>';
+	}
+
+	/* 18. Brand promo banner (IBRAQ) */
+	$ibraq = kymeet_home_brand_rows( 'ibraq' );
+	$ibimg = ! empty( $ibraq[0]['image'] ) ? $ibraq[0]['image'] : ( $featured[0]['image'] ?? '' );
+	echo '<section class="qs-promo" id="qs-promo-ibraq">';
+	echo '<a class="qs-promo__banner" href="' . esc_url( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ) ) . '">';
+	if ( $ibimg ) {
+		echo '<img src="' . esc_url( $ibimg ) . '" alt="IBRAQ" loading="lazy">';
+	}
+	echo '<span class="qs-promo__shade"></span>';
+	echo '<span class="qs-promo__inner">';
+	echo '<span class="qs-promo__mark"><b>IBRAQ</b><i></i><em>إبراق</em></span>';
+	echo '<span class="qs-promo__row"><strong>' . esc_html( $en ? 'IBRAQ (Ibrahim Al Qurashi)' : 'ابراق (ابراهيم القرشي)' ) . '</strong>';
+	echo kymeet_home_see_more( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ), $en ); // phpcs:ignore
+	echo '</span></span></a></section>';
+
+	/* 19. Content video 3 */
+	if ( ! empty( $reels[2] ) ) {
+		echo '<section class="qs-sec qs-sec--video" id="qs-video-3">';
+		kymeet_home_render_video_player( $reels[2], 'wide' );
+		echo '</section>';
+	}
+
+	/* 20–22. IBRAQ collection + post products */
+	if ( $ibraq ) {
+		echo '<section class="qs-sec" id="qs-ibraq">';
+		kymeet_home_sec_head( $en ? 'IBRAQ collection' : 'مجموعة إبراق', add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ), $en );
+		kymeet_home_grid( $ibraq, 4 );
+		echo '</section>';
+	}
+
+	/* PARIS CORNER + RAYHAAN rows */
+	foreach ( array( 'paris-corner', 'rayhaan' ) as $slug ) {
+		$rows = kymeet_home_brand_rows( $slug );
+		if ( ! $rows ) {
+			continue;
+		}
+		$lab  = $brands[ $slug ];
+		$link = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
+		echo '<section class="qs-sec" id="qs-col-' . esc_attr( $slug ) . '-2">';
+		kymeet_home_sec_head( $lab[0], $link, $en );
+		kymeet_home_grid( $rows, 4 );
+		echo '</section>';
+	}
+
+	/* 23–24. Content video 4 (last unique reel) */
+	if ( ! empty( $reels[3] ) ) {
+		echo '<section class="qs-sec qs-sec--video" id="qs-video-4">';
+		kymeet_home_render_video_player( $reels[3], 'wide' );
+		echo '</section>';
+	}
+
+	/* USP */
+	echo '<section class="qs-usp" id="qs-usp">';
+	$usps = array(
+		array( 'fa-truck', $en ? 'Delivery in Egypt' : 'توصيل داخل مصر', $en ? 'All governorates' : 'لجميع المحافظات' ),
+		array( 'fa-hand-holding-dollar', $en ? 'Cash on delivery' : 'الدفع عند الاستلام', $en ? 'All products' : 'لجميع المنتجات' ),
+		array( 'fa-shield-halved', $en ? '100% authentic' : 'أصلية 100%', $en ? 'Guaranteed houses' : 'من البيوت المعتمدة' ),
+		array( 'fa-location-dot', $en ? 'Nasr City' : 'مدينة نصر', 'G2 · مكرم عبيد' ),
+	);
+	foreach ( $usps as $u ) {
+		echo '<article class="qs-usp__item"><i class="fas ' . esc_attr( $u[0] ) . '" aria-hidden="true"></i><div><b>' . esc_html( $u[1] ) . '</b><span>' . esc_html( $u[2] ) . '</span></div></article>';
+	}
+	echo '</section>';
 
 	echo '</main>';
+	?>
+	<script>
+	(function(){
+		var root=document.getElementById('qs-hero');
+		if(root){
+			var slides=[].slice.call(root.querySelectorAll('.qs-hero__slide'));
+			var dots=[].slice.call(root.querySelectorAll('[data-qs-dot]'));
+			var i=0;
+			var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			function syncVideo(active){
+				slides.forEach(function(s,k){
+					var v=s.querySelector('video');
+					if(!v) return;
+					if(k===active){
+						try{v.currentTime=0;var p=v.play(); if(p&&p.catch)p.catch(function(){})}catch(e){}
+					}else{
+						try{v.pause()}catch(e){}
+					}
+				});
+			}
+			function go(n){
+				if(!slides.length)return;
+				i=(n+slides.length)%slides.length;
+				slides.forEach(function(s,k){s.classList.toggle('is-on',k===i)});
+				dots.forEach(function(d,k){d.classList.toggle('is-on',k===i)});
+				syncVideo(i);
+			}
+			syncVideo(0);
+			var t=null;
+			function start(){ if(reduce||slides.length<2)return; clearInterval(t); t=setInterval(function(){go(i+1)},3000); }
+			function stop(){ clearInterval(t); t=null; }
+			start();
+			root.addEventListener('mouseenter',stop);
+			root.addEventListener('mouseleave',start);
+			root.addEventListener('touchstart',function(){stop(); setTimeout(start,4000)},{passive:true});
+			var nx=root.querySelector('.qs-hero__next'),pv=root.querySelector('.qs-hero__prev');
+			if(nx)nx.addEventListener('click',function(e){e.preventDefault();go(i+1);start()});
+			if(pv)pv.addEventListener('click',function(e){e.preventDefault();go(i-1);start()});
+			dots.forEach(function(d){d.addEventListener('click',function(){go(+d.getAttribute('data-qs-dot'));start()})});
+		}
+		var hdr=document.getElementById('kapp-hdr');
+		if(hdr){
+			var onScroll=function(){hdr.classList.toggle('is-scrolled',window.scrollY>12)};
+			window.addEventListener('scroll',onScroll,{passive:true});
+			onScroll();
+		}
+	})();
+	</script>
+	<?php
 }
