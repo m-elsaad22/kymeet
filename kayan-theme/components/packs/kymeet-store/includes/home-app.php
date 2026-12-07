@@ -405,7 +405,7 @@ function kymeet_render_home_app() {
 			echo '<a class="qs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . ( 'video' === $type ? ' qs-hero__slide--video' : '' ) . '" href="' . esc_url( $href ) . '" data-qs-type="' . esc_attr( $type ) . '">';
 			echo '<span class="qs-hero__media">';
 			if ( 'video' === $type && $video ) {
-				echo '<video class="qs-hero__video" muted playsinline loop preload="' . ( 0 === $i ? 'auto' : 'metadata' ) . '"';
+				echo '<video class="qs-hero__video" muted playsinline preload="' . ( 0 === $i ? 'auto' : 'metadata' ) . '"';
 				if ( $img ) {
 					echo ' poster="' . esc_url( $img ) . '"';
 				}
@@ -415,12 +415,7 @@ function kymeet_render_home_app() {
 			}
 			echo '</span>';
 			echo '<span class="qs-hero__shade"></span>';
-			echo '<span class="qs-hero__copy">';
-			echo '<span class="qs-hero__brand">' . esc_html( $brand ) . '</span>';
-			if ( $title ) {
-				echo '<span class="qs-hero__title">' . esc_html( $title ) . '</span>';
-			}
-			echo '</span></a>';
+			echo '</a>';
 		}
 		if ( count( $campaigns ) > 1 ) {
 			echo '<button type="button" class="qs-hero__arrow qs-hero__prev" aria-label="' . esc_attr( $en ? 'Previous' : 'السابق' ) . '"><i class="fas fa-chevron-right"></i></button>';
@@ -436,10 +431,7 @@ function kymeet_render_home_app() {
 			echo '<a class="qs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . '" href="' . esc_url( $row['url'] ) . '">';
 			echo '<span class="qs-hero__media">' . kymeet_home_img_tag( $row, 'qs-hero__img', 0 === $i ) . '</span>'; // phpcs:ignore
 			echo '<span class="qs-hero__shade"></span>';
-			echo '<span class="qs-hero__copy">';
-			echo '<span class="qs-hero__brand">KYMEET</span>';
-			echo '<span class="qs-hero__title">' . esc_html( $row['name'] ) . '</span>';
-			echo '</span></a>';
+			echo '</a>';
 		}
 	}
 	echo '</div></section>';
@@ -702,10 +694,15 @@ function kymeet_render_home_app() {
 			var dots=[].slice.call(root.querySelectorAll('[data-qs-dot]'));
 			var i=0;
 			var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var t=null;
+			var IMAGE_MS=3000;
+			function clearTimer(){ if(t){clearTimeout(t); t=null;} }
+			function activeVideo(){ return slides[i] ? slides[i].querySelector('video') : null; }
 			function syncVideo(active){
 				slides.forEach(function(s,k){
 					var v=s.querySelector('video');
 					if(!v) return;
+					v.onended=null;
 					if(k===active){
 						try{v.currentTime=0;var p=v.play(); if(p&&p.catch)p.catch(function(){})}catch(e){}
 					}else{
@@ -713,25 +710,41 @@ function kymeet_render_home_app() {
 					}
 				});
 			}
+			function armTimer(){
+				clearTimer();
+				if(reduce||slides.length<2) return;
+				var v=activeVideo();
+				if(v){
+					var advance=function(){ go(i+1); };
+					v.onended=function(){ advance(); };
+					// Fallback if ended does not fire: use duration or 10s
+					var ms=10000;
+					try{
+						if(isFinite(v.duration)&&v.duration>0) ms=Math.ceil(v.duration*1000);
+					}catch(e){}
+					t=setTimeout(advance, ms+150);
+					return;
+				}
+				t=setTimeout(function(){ go(i+1); }, IMAGE_MS);
+			}
 			function go(n){
 				if(!slides.length)return;
+				clearTimer();
 				i=(n+slides.length)%slides.length;
 				slides.forEach(function(s,k){s.classList.toggle('is-on',k===i)});
 				dots.forEach(function(d,k){d.classList.toggle('is-on',k===i)});
 				syncVideo(i);
+				armTimer();
 			}
 			syncVideo(0);
-			var t=null;
-			function start(){ if(reduce||slides.length<2)return; clearInterval(t); t=setInterval(function(){go(i+1)},3000); }
-			function stop(){ clearInterval(t); t=null; }
-			start();
-			root.addEventListener('mouseenter',stop);
-			root.addEventListener('mouseleave',start);
-			root.addEventListener('touchstart',function(){stop(); setTimeout(start,4000)},{passive:true});
+			armTimer();
+			root.addEventListener('mouseenter',clearTimer);
+			root.addEventListener('mouseleave',armTimer);
+			root.addEventListener('touchstart',function(){clearTimer(); setTimeout(armTimer,4000)},{passive:true});
 			var nx=root.querySelector('.qs-hero__next'),pv=root.querySelector('.qs-hero__prev');
-			if(nx)nx.addEventListener('click',function(e){e.preventDefault();go(i+1);start()});
-			if(pv)pv.addEventListener('click',function(e){e.preventDefault();go(i-1);start()});
-			dots.forEach(function(d){d.addEventListener('click',function(){go(+d.getAttribute('data-qs-dot'));start()})});
+			if(nx)nx.addEventListener('click',function(e){e.preventDefault();go(i+1)});
+			if(pv)pv.addEventListener('click',function(e){e.preventDefault();go(i-1)});
+			dots.forEach(function(d){d.addEventListener('click',function(){go(+d.getAttribute('data-qs-dot'))})});
 		}
 		var hdr=document.getElementById('kapp-hdr');
 		if(hdr){

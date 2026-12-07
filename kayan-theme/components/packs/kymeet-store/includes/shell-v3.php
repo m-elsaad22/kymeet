@@ -58,7 +58,7 @@ function kymeet_render_app_header() {
 	echo '<header class="kapp-hdr kapp-hdr--minimal" id="kapp-hdr">';
 	echo '<div class="qs-hrow qs-hrow--branded">';
 	echo '<a class="kapp-brand" href="' . esc_url( $home ) . '">';
-	echo '<img class="kapp-brand__word skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="200" height="56" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var t=this.nextElementSibling;if(t){t.hidden=false;}">';
+	echo '<img class="kapp-brand__word skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="220" height="64" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var t=this.nextElementSibling;if(t){t.hidden=false;}">';
 	echo '<span class="kapp-brand__name" hidden>' . esc_html( $name ? $name : 'KYMEET' ) . '</span>';
 	echo '</a>';
 	echo '</div>';
