@@ -82,6 +82,21 @@ function kymeet_render_brands_bar() {
 			'name'  => 'REEF',
 			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-reef.webp',
 		),
+		array(
+			'slug'  => 'riiffs-parfumes',
+			'name'  => 'RIIFFS',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-logo-riiffs.webp',
+		),
+		array(
+			'slug'  => 'deraah',
+			'name'  => 'DERAAH',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-logo-deraah.webp',
+		),
+		array(
+			'slug'  => 'al-nabeel',
+			'name'  => 'AL NABEEL',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-al-nabeel.webp',
+		),
 	);
 	echo '<section class="qs-brands-bar" aria-label="' . esc_attr( $en ? 'Brands' : 'الماركات' ) . '">';
 	echo '<div class="qs-brands-bar__track">';

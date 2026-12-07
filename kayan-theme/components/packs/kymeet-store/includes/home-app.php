@@ -439,39 +439,88 @@ function kymeet_render_home_app() {
 	/* 6. Video reels carousel */
 	kymeet_home_render_reels_carousel( $reels );
 
-	/* 7. Brand logo grid */
-	echo '<section class="qs-sec qs-sec--flush" id="qs-brand-grid">';
-	echo '<div class="qs-brand-grid">';
-	foreach ( $brands as $slug => $lab ) {
-		$url  = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
-		$term = taxonomy_exists( function_exists( 'kymeet_store_brand_tax' ) ? kymeet_store_brand_tax() : 'product_brand' )
-			? get_term_by( 'slug', $slug, function_exists( 'kymeet_store_brand_tax' ) ? kymeet_store_brand_tax() : 'product_brand' )
-			: null;
-		$img  = $term instanceof WP_Term ? kymeet_home_term_thumb( $term ) : '';
-		if ( ! $img ) {
-			$brows = kymeet_home_brand_rows( $slug );
-			$img   = ! empty( $brows[0]['image'] ) ? $brows[0]['image'] : '';
-		}
-		echo '<a class="qs-brand-tile" href="' . esc_url( $url ) . '">';
+	/* 7. Shop by Brand — Qissa 3×3 */
+	$brands_page = home_url( '/shop-by-brand/' );
+	$shop_by_brand = array(
+		array(
+			'slug'  => 'assaf',
+			'en'    => 'ASSAF',
+			'ar'    => 'عساف',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-assaf.webp',
+		),
+		array(
+			'slug'  => 'afnan',
+			'en'    => 'AFNAN',
+			'ar'    => 'افنان',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-afnan.webp',
+		),
+		array(
+			'slug'  => 'rayhaan',
+			'en'    => 'RAYHAAN',
+			'ar'    => 'ريحان',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-rayhaan.webp',
+		),
+		array(
+			'slug'  => 'ibraq',
+			'en'    => 'IBRAQ',
+			'ar'    => 'إبراق',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/logo-ibrahim.webp',
+		),
+		array(
+			'slug'  => 'riiffs-parfumes',
+			'en'    => 'RIIFFS',
+			'ar'    => 'ريفس',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-logo-riiffs.webp',
+		),
+		array(
+			'slug'  => 'al-nabeel',
+			'en'    => 'AL NABEEL',
+			'ar'    => 'النبيل',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-al-nabeel.webp',
+		),
+		array(
+			'slug'  => 'deraah',
+			'en'    => 'DERAAH',
+			'ar'    => 'درعه',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-logo-deraah.webp',
+		),
+		array(
+			'slug'  => 'oud-elite',
+			'en'    => 'OUD ELITE',
+			'ar'    => 'نخبة العود',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-logo-oudelite.webp',
+		),
+		array(
+			'slug'  => 'almas-perfumes',
+			'en'    => 'ALMAS',
+			'ar'    => 'ألماس',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-almas-perfumes.webp',
+		),
+	);
+	echo '<section class="qs-sec qs-sec--brands" id="qs-brand-grid">';
+	echo '<div class="qs-brands-shop">';
+	echo '<div class="qs-brands-shop__head">';
+	echo '<a class="qs-brands-shop__arrow" href="' . esc_url( $brands_page ) . '" aria-label="' . esc_attr( $en ? 'Shop by brand' : 'تسوق حسب البراند' ) . '"><i class="fas fa-chevron-left" aria-hidden="true"></i></a>';
+	echo '<h2 class="qs-brands-shop__title">' . esc_html( $en ? 'Shop by Brand' : 'تسوق حسب البراند' ) . '</h2>';
+	echo '<p class="qs-brands-shop__sub">' . esc_html( $en ? 'Discover our selected collection from the finest perfume houses' : 'اكتشف مجموعتنا المختارة من أفخم دور العطور العالمية' ) . '</p>';
+	echo '</div>';
+	echo '<div class="qs-brand-grid qs-brand-grid--3">';
+	foreach ( $shop_by_brand as $b ) {
+		$url = add_query_arg(
+			array(
+				'kymeet_chip'  => 'brand',
+				'kymeet_brand' => $b['slug'],
+			),
+			$shop
+		);
+		echo '<a class="qs-brand-tile qs-brand-tile--qissa" href="' . esc_url( $url ) . '">';
 		echo '<span class="qs-brand-tile__logo">';
-		if ( $img ) {
-			echo '<img src="' . esc_url( $img ) . '" alt="" loading="lazy" width="96" height="96">';
-		} else {
-			echo '<b>' . esc_html( mb_substr( $lab[0], 0, 1 ) ) . '</b>';
-		}
-		echo '</span><span class="qs-brand-tile__name">' . esc_html( $lab[0] ) . '</span>';
-		echo '<span class="qs-brand-tile__ar">' . esc_html( $lab[1] ) . '</span></a>';
+		echo '<img class="skip-lazy" src="' . esc_url( $b['image'] ) . '" alt="' . esc_attr( $b['en'] ) . '" loading="lazy" decoding="async" data-no-lazy="1" width="120" height="120">';
+		echo '</span>';
+		echo '<span class="qs-brand-tile__ar">' . esc_html( $en ? $b['en'] : $b['ar'] ) . '</span>';
+		echo '</a>';
 	}
-	echo '</div>';
-	echo '<a class="qs-gold-bar" href="' . esc_url( $shop ) . '" aria-label="' . esc_attr( $en ? 'All brands' : 'كل الماركات' ) . '"><i class="fas fa-chevron-left"></i></a>';
-	echo '</section>';
-
-	/* Brand pills */
-	echo '<div class="qs-pills">';
-	foreach ( $brands as $slug => $lab ) {
-		echo '<a class="qs-chip" href="' . esc_url( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop ) ) . '">' . esc_html( $lab[1] ) . '</a>';
-	}
-	echo '</div>';
+	echo '</div></div></section>';
 
 	/* 8. Per-brand collection rows (GISSAH first as “flagship”) */
 	foreach ( array( 'gissah', 'rayhaan' ) as $slug ) {
