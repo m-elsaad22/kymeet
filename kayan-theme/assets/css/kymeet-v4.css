@@ -867,32 +867,24 @@ body.kymeet-app .kapp-sheet__bar {
   margin-bottom: 10px;
 }
 
-/* Minimal header layout: search | bigger name | emblem */
+
+/* Minimal header: emblem (old search slot) + bigger centered name, no search */
 body.kymeet-app .kapp-hdr--minimal .qs-hrow--branded {
   display: grid !important;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  justify-content: stretch;
   gap: 10px !important;
   padding: 10px 14px !important;
   max-width: 100% !important;
 }
-body.kymeet-app .kapp-hdr--minimal .qs-hdr-search {
+body.kymeet-app .kapp-hdr--minimal .kapp-logo-side {
   grid-column: 1;
   justify-self: start;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-body.kymeet-app .kapp-hdr--minimal .qs-hdr-search i {
-  font-size: 18px;
-  line-height: 1;
+  width: 44px;
+  height: 44px;
 }
 body.kymeet-app .kapp-hdr--minimal .kapp-brand {
   grid-column: 2;
@@ -901,7 +893,12 @@ body.kymeet-app .kapp-hdr--minimal .kapp-brand {
   align-items: center;
   justify-content: center;
   min-width: 0;
-  gap: 0;
+}
+body.kymeet-app .kapp-hdr--minimal .kapp-hdr__spacer {
+  grid-column: 3;
+  width: 44px;
+  height: 44px;
+  justify-self: end;
 }
 body.kymeet-app .kapp-hdr--minimal .kapp-brand__word {
   height: 40px !important;
@@ -910,23 +907,14 @@ body.kymeet-app .kapp-hdr--minimal .kapp-brand__word {
   object-fit: contain;
   display: block;
 }
-body.kymeet-app .kapp-hdr--minimal .kapp-logo-side {
-  grid-column: 3;
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-}
 body.kymeet-app .kapp-hdr--minimal .kapp-brand__img--mark {
   width: 44px !important;
   height: 44px !important;
   max-width: 44px !important;
   border-radius: 50%;
   object-fit: cover;
-  flex: none;
 }
+body.kymeet-app .kapp-hdr--minimal .qs-hdr-search,
 body.kymeet-app .kapp-hdr--minimal .kapp-hdr__actions,
 body.kymeet-app .kapp-hdr--minimal .qs-search,
 body.kymeet-app .kapp-hdr--minimal .qs-hnav {
