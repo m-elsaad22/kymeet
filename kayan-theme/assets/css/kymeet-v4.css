@@ -955,8 +955,8 @@ body.kymeet-app .qs-hero__title {
 
 /* Brands bar directly under header */
 body.kymeet-app .qs-brands-bar {
-  background: #0a0a0a;
-  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: #fff;
+  border-bottom: 1px solid rgba(17,17,17,.06);
   overflow: hidden;
   direction: ltr;
 }
@@ -1002,16 +1002,17 @@ body.kymeet-app .qs-brands-bar__img {
   body.kymeet-app .qs-brands-bar__item { height: 38px; }
 }
 
-/* Deals section — full title + horizontal Qissa cards */
+
+/* Deals + Qissa compact cards */
 body.kymeet-app .qs-sec--deals {
-  background: #f7f7f8 !important;
-  padding: 20px 0 12px !important;
+  background: #fff !important;
+  padding: 16px 0 8px !important;
 }
 body.kymeet-app .qs-sec--deals .qs-sec__head {
-  padding-inline: 16px;
+  padding-inline: 14px;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 body.kymeet-app .qs-sec--deals .qs-sec__title,
 body.kymeet-app .qs-sec__title {
@@ -1020,61 +1021,161 @@ body.kymeet-app .qs-sec__title {
   text-overflow: clip !important;
   flex: 1 1 auto !important;
   min-width: 0 !important;
-  font-size: clamp(17px, 4.6vw, 22px) !important;
+  font-size: clamp(16px, 4.4vw, 20px) !important;
   line-height: 1.35 !important;
 }
-body.kymeet-app .qs-sec--deals .qs-more {
-  flex: none;
-}
-body.kymeet-app .qs-sec--deals .qs-rail {
-  padding-inline: 0;
-}
+body.kymeet-app .qs-sec--deals .qs-more { flex: none; }
+body.kymeet-app .qs-sec--deals .qs-rail { padding-inline: 0; }
 body.kymeet-app .qs-sec--deals .qs-track {
   display: flex !important;
-  gap: 12px !important;
+  gap: 10px !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   scroll-snap-type: x mandatory;
-  padding: 4px 16px 16px !important;
+  padding: 2px 14px 14px !important;
   -webkit-overflow-scrolling: touch;
 }
-body.kymeet-app .qs-sec--deals .qs-track > .qs-card {
-  flex: 0 0 58vw !important;
-  max-width: 220px;
+/* ~2 cards visible like Qissa */
+body.kymeet-app .qs-sec--deals .qs-track > .qs-card,
+body.kymeet-app .qs-card--qissa {
+  flex: 0 0 calc((100vw - 38px) / 2.05) !important;
+  max-width: 168px !important;
+  width: calc((100vw - 38px) / 2.05) !important;
   scroll-snap-align: start;
+  border-radius: 14px !important;
+  border: 1px solid #eee !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06) !important;
+  background: #fff !important;
 }
 @media (min-width: 768px) {
-  body.kymeet-app .qs-sec--deals .qs-track > .qs-card {
-    flex-basis: 200px !important;
+  body.kymeet-app .qs-sec--deals .qs-track > .qs-card,
+  body.kymeet-app .qs-card--qissa {
+    flex-basis: 168px !important;
+    max-width: 168px !important;
+    width: 168px !important;
   }
 }
-/* Sale badge top-right like Qissa */
-body.kymeet-app .qs-card__badges {
-  inset-inline-start: auto !important;
-  inset-inline-end: 10px !important;
-  align-items: flex-end !important;
+body.kymeet-app .qs-card--qissa .qs-card__media {
+  aspect-ratio: 1 / 1.05;
+  background: #fff;
 }
-body.kymeet-app .qs-card__wish { display: none !important; }
-body.kymeet-app .qs-heart {
-  width: 38px !important;
-  height: 38px !important;
+body.kymeet-app .qs-card--qissa .qs-card__img {
+  padding: 8px !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__body {
+  padding: 8px 10px 10px !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__name {
+  display: block;
+  text-align: center;
+}
+body.kymeet-app .qs-card--qissa .qs-card__name h3 {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #111 !important;
+}
+body.kymeet-app .qs-card__rule {
+  border: 0;
+  border-top: 1px solid #ececec;
+  margin: 8px 0;
+}
+body.kymeet-app .qs-card--qissa .qs-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 0 !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+  gap: 1px;
+  min-width: 0;
+}
+body.kymeet-app .qs-card--qissa .qs-card__now {
+  color: #C9A35A !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+body.kymeet-app .qs-card__cur {
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A35A;
+}
+body.kymeet-app .qs-card--qissa .qs-card__old {
+  font-size: 10.5px !important;
+  color: #9ca3af !important;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+body.kymeet-app .qs-card--qissa .qs-card__acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  direction: ltr;
+}
+body.kymeet-app .qs-card--qissa .qs-card__bag {
+  width: 34px !important;
+  height: 34px !important;
+  box-shadow: 0 3px 10px rgba(201,163,90,.32) !important;
+}
+/* Keep heart inline in card footer — override absolute .prod-wish */
+body.kymeet-app .qs-card .qs-heart--inline,
+body.kymeet-app .qs-card__acts .prod-wish,
+body.kymeet-app .qs-card__acts .qs-heart {
+  position: static !important;
+  top: auto !important;
+  inset: auto !important;
+  inset-inline-start: auto !important;
+  inset-inline-end: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  width: 34px !important;
+  height: 34px !important;
   border-radius: 50% !important;
   border: 1.5px solid #e5e7eb !important;
   background: #fff !important;
   color: #64748b !important;
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
+  display: inline-grid !important;
+  place-items: center !important;
+  box-shadow: none !important;
+  z-index: auto !important;
 }
-body.kymeet-app .qs-heart.active,
-body.kymeet-app .qs-heart:hover {
+body.kymeet-app .qs-card__acts .prod-wish.active,
+body.kymeet-app .qs-card__acts .qs-heart.active,
+body.kymeet-app .qs-card__acts .prod-wish:hover,
+body.kymeet-app .qs-card__acts .qs-heart:hover {
   color: #C9A35A !important;
   border-color: #C9A35A !important;
+  background: #fff !important;
 }
-body.kymeet-app .qs-card__foot {
+body.kymeet-app .qs-card__wish { display: none !important; }
+body.kymeet-app .qs-card__badges {
+  inset-inline-start: auto !important;
+  inset-inline-end: 8px !important;
   align-items: flex-end !important;
 }
-body.kymeet-app .qs-card__price {
-  align-items: flex-start !important;
-  text-align: start;
+
+/* Hide hero manual controls — auto timing only */
+body.kymeet-app .qs-hero__arrow,
+body.kymeet-app .qs-hero__dots,
+body.kymeet-app .qs-hero__prev,
+body.kymeet-app .qs-hero__next {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+body.kymeet-app .qs-hero {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
 }

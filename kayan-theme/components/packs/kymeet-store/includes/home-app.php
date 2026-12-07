@@ -143,7 +143,7 @@ function kymeet_home_card( $row, $extra_class = '', $badges = array() ) {
 	$oos     = isset( $row['stock'] ) && ! $row['stock'];
 	$label   = $en ? 'Favorites' : 'المفضلة';
 
-	$out  = '<article class="qs-card' . ( $oos ? ' qs-card--oos' : '' ) . esc_attr( $extra_class ) . '"';
+	$out  = '<article class="qs-card qs-card--qissa' . ( $oos ? ' qs-card--oos' : '' ) . esc_attr( $extra_class ) . '"';
 	if ( $wish_id ) {
 		$out .= ' data-id="' . esc_attr( $wish_id ) . '" data-pid="' . esc_attr( (string) $pid ) . '"';
 	}
@@ -157,9 +157,6 @@ function kymeet_home_card( $row, $extra_class = '', $badges = array() ) {
 		$cls = ! empty( $b['cls'] ) ? $b['cls'] : 'qs-pill--tag';
 		$out .= '<span class="qs-pill ' . esc_attr( $cls ) . '">' . esc_html( $b['text'] ) . '</span>';
 	}
-	if ( ! empty( $row['tag'] ) && empty( $badges ) ) {
-		$out .= '<span class="qs-pill qs-pill--tag">' . esc_html( $row['tag'] ) . '</span>';
-	}
 	$out .= '</div>';
 	$out .= '<a class="qs-card__thumb" href="' . esc_url( $url ) . '">' . kymeet_home_img_tag( $row ) . '</a>'; // phpcs:ignore
 	if ( $oos ) {
@@ -167,25 +164,28 @@ function kymeet_home_card( $row, $extra_class = '', $badges = array() ) {
 	}
 	$out .= '</div><div class="qs-card__body">';
 	$out .= '<a class="qs-card__name" href="' . esc_url( $url ) . '"><h3>' . esc_html( $row['name'] ) . '</h3></a>';
+	$out .= '<hr class="qs-card__rule" />';
 	$out .= '<div class="qs-card__foot">';
 	$out .= '<div class="qs-card__price">';
 	if ( isset( $row['price'] ) ) {
-		$out .= '<b class="qs-card__now">' . esc_html( kymeet_home_money( $row['price'] ) ) . ( $en ? ' EGP' : ' EGP' ) . '</b>';
+		$out .= '<b class="qs-card__now">' . esc_html( kymeet_home_money( $row['price'] ) ) . ' <span class="qs-card__cur">EGP</span></b>';
 	}
-	if ( ! empty( $row['old'] ) ) {
-		$out .= '<s class="qs-card__old">' . esc_html( $en ? ( 'Instead of ' . kymeet_home_money( $row['old'] ) . ' EGP' ) : ( 'بدلاً من ' . kymeet_home_money( $row['old'] ) . ' EGP' ) ) . '</s>';
+	if ( ! empty( $row['old'] ) && (float) $row['old'] > (float) $row['price'] ) {
+		$out .= '<s class="qs-card__old">' . esc_html( kymeet_home_money( $row['old'] ) ) . ' EGP</s>';
 	}
-	$out .= '</div><div class="qs-card__acts">';
+	$out .= '</div>';
+	$out .= '<div class="qs-card__acts">';
 	if ( $wish_id && ! empty( $row['buy'] ) && ! $oos ) {
 		$out .= '<button type="button" class="qs-card__bag" onclick="addToCart(\'' . esc_js( $wish_id ) . '\',event' . ( $pid ? ',' . $pid : '' ) . ')" aria-label="' . esc_attr( $en ? 'Add to cart' : 'أضف للسلة' ) . '"><i class="fas fa-bag-shopping" aria-hidden="true"></i></button>';
 	} else {
 		$out .= '<span class="qs-card__bag qs-card__bag--off" aria-hidden="true"><i class="fas fa-bag-shopping"></i></span>';
 	}
 	if ( $wish_id ) {
-		$out .= '<button type="button" class="prod-wish qs-heart" data-id="' . esc_attr( $wish_id ) . '" aria-label="' . esc_attr( $label ) . '"><i class="far fa-heart" aria-hidden="true"></i></button>';
+		$out .= '<button type="button" class="prod-wish qs-heart qs-heart--inline" data-id="' . esc_attr( $wish_id ) . '" aria-label="' . esc_attr( $label ) . '"><i class="far fa-heart" aria-hidden="true"></i></button>';
 	}
 	$out .= '</div></div></div></article>';
 	return $out;
+
 }
 
 function kymeet_home_grid( $rows, $limit = 4, $badges_map = array() ) {
@@ -414,15 +414,7 @@ function kymeet_render_home_app() {
 			echo '<span class="qs-hero__shade"></span>';
 			echo '</a>';
 		}
-		if ( count( $campaigns ) > 1 ) {
-			echo '<button type="button" class="qs-hero__arrow qs-hero__prev" aria-label="' . esc_attr( $en ? 'Previous' : 'السابق' ) . '"><i class="fas fa-chevron-right"></i></button>';
-			echo '<button type="button" class="qs-hero__arrow qs-hero__next" aria-label="' . esc_attr( $en ? 'Next' : 'التالي' ) . '"><i class="fas fa-chevron-left"></i></button>';
-			echo '<div class="qs-hero__dots">';
-			foreach ( $campaigns as $i => $_r ) {
-				echo '<button type="button" class="' . ( 0 === $i ? 'is-on' : '' ) . '" data-qs-dot="' . esc_attr( (string) $i ) . '"></button>';
-			}
-			echo '</div>';
-		}
+		/* Manual hero controls disabled - auto timing only. */
 	} elseif ( $hero ) {
 		foreach ( $hero as $i => $row ) {
 			echo '<a class="qs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . '" href="' . esc_url( $row['url'] ) . '">';
@@ -681,7 +673,6 @@ function kymeet_render_home_app() {
 		var root=document.getElementById('qs-hero');
 		if(root){
 			var slides=[].slice.call(root.querySelectorAll('.qs-hero__slide'));
-			var dots=[].slice.call(root.querySelectorAll('[data-qs-dot]'));
 			var i=0;
 			var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			var t=null;
@@ -707,11 +698,8 @@ function kymeet_render_home_app() {
 				if(v){
 					var advance=function(){ go(i+1); };
 					v.onended=function(){ advance(); };
-					// Fallback if ended does not fire: use duration or 10s
 					var ms=10000;
-					try{
-						if(isFinite(v.duration)&&v.duration>0) ms=Math.ceil(v.duration*1000);
-					}catch(e){}
+					try{ if(isFinite(v.duration)&&v.duration>0) ms=Math.ceil(v.duration*1000); }catch(e){}
 					t=setTimeout(advance, ms+150);
 					return;
 				}
@@ -722,19 +710,11 @@ function kymeet_render_home_app() {
 				clearTimer();
 				i=(n+slides.length)%slides.length;
 				slides.forEach(function(s,k){s.classList.toggle('is-on',k===i)});
-				dots.forEach(function(d,k){d.classList.toggle('is-on',k===i)});
 				syncVideo(i);
 				armTimer();
 			}
 			syncVideo(0);
 			armTimer();
-			root.addEventListener('mouseenter',clearTimer);
-			root.addEventListener('mouseleave',armTimer);
-			root.addEventListener('touchstart',function(){clearTimer(); setTimeout(armTimer,4000)},{passive:true});
-			var nx=root.querySelector('.qs-hero__next'),pv=root.querySelector('.qs-hero__prev');
-			if(nx)nx.addEventListener('click',function(e){e.preventDefault();go(i+1)});
-			if(pv)pv.addEventListener('click',function(e){e.preventDefault();go(i-1)});
-			dots.forEach(function(d){d.addEventListener('click',function(){go(+d.getAttribute('data-qs-dot'))})});
 		}
 		var hdr=document.getElementById('kapp-hdr');
 		if(hdr){
