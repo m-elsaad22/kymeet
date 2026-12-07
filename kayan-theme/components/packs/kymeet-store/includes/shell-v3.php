@@ -57,16 +57,10 @@ function kymeet_render_app_header() {
 	$alt  = $name ? $name : 'KYMEET';
 	echo '<header class="kapp-hdr kapp-hdr--minimal" id="kapp-hdr">';
 	echo '<div class="qs-hrow qs-hrow--branded">';
-	/* Emblem in the old search slot; no header search */
-	echo '<a class="kapp-logo-side" href="' . esc_url( $home ) . '" aria-label="' . esc_attr( $alt ) . '">';
-	echo '<img class="kapp-brand__img kapp-brand__img--mark skip-lazy" src="' . esc_url( $logo_mark ) . '" alt="' . esc_attr( $alt ) . '" width="44" height="44" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var s=this.nextElementSibling;if(s){s.hidden=false;}">';
-	echo '<span class="kapp-brand__mark" hidden aria-hidden="true"><i class="fas fa-crown"></i></span>';
-	echo '</a>';
 	echo '<a class="kapp-brand" href="' . esc_url( $home ) . '">';
-	echo '<img class="kapp-brand__word skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="160" height="48" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var t=this.nextElementSibling;if(t){t.hidden=false;}">';
+	echo '<img class="kapp-brand__word skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="200" height="56" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var t=this.nextElementSibling;if(t){t.hidden=false;}">';
 	echo '<span class="kapp-brand__name" hidden>' . esc_html( $name ? $name : 'KYMEET' ) . '</span>';
 	echo '</a>';
-	echo '<span class="kapp-hdr__spacer" aria-hidden="true"></span>';
 	echo '</div>';
 	echo '</header>';
 	kymeet_render_search_panel();
