@@ -1003,6 +1003,14 @@ body.kymeet-app .qs-brands-bar__img {
 }
 
 
+/* KYMEET Qissa fixes — brands bg, compact cards, hide hero controls */
+body.kymeet-app .qs-brands-bar {
+  background: #fff !important;
+  border-bottom: 1px solid rgba(17,17,17,.06) !important;
+  overflow: hidden;
+  direction: ltr;
+}
+
 /* Deals + Qissa compact cards */
 body.kymeet-app .qs-sec--deals {
   background: #fff !important;
@@ -1035,7 +1043,6 @@ body.kymeet-app .qs-sec--deals .qs-track {
   padding: 2px 14px 14px !important;
   -webkit-overflow-scrolling: touch;
 }
-/* ~2 cards visible like Qissa */
 body.kymeet-app .qs-sec--deals .qs-track > .qs-card,
 body.kymeet-app .qs-card--qissa {
   flex: 0 0 calc((100vw - 38px) / 2.05) !important;
@@ -1128,7 +1135,6 @@ body.kymeet-app .qs-card--qissa .qs-card__bag {
   height: 34px !important;
   box-shadow: 0 3px 10px rgba(201,163,90,.32) !important;
 }
-/* Keep heart inline in card footer — override absolute .prod-wish */
 body.kymeet-app .qs-card .qs-heart--inline,
 body.kymeet-app .qs-card__acts .prod-wish,
 body.kymeet-app .qs-card__acts .qs-heart {
