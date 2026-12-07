@@ -142,7 +142,7 @@ body.kymeet-app .kapp-brand__name{font-weight:900;font-size:22px;letter-spacing:
 .qs-sec{padding:36px 16px 12px;max-width:var(--qs-max);margin:0 auto}
 .qs-sec--soft{background:var(--qs-cream);border-radius:0;max-width:none;padding:36px max(16px,calc((100% - var(--qs-max))/2 + 16px)) 28px}
 .qs-sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
-.qs-sec__title{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800;color:var(--qs-text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qs-sec__title{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800;color:var(--qs-text);line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip;max-width:none;flex:1;min-width:0}
 .qs-sec__sub{margin:6px 0 0;color:var(--qs-muted);font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52ch}
 
 /* ── Product card (Qissa + Emarati) ── */
@@ -1000,4 +1000,81 @@ body.kymeet-app .qs-brands-bar__img {
   body.kymeet-app .qs-brands-bar__track { gap: 20px; padding: 8px 14px; }
   body.kymeet-app .qs-brands-bar__img { height: 30px; max-width: 120px; }
   body.kymeet-app .qs-brands-bar__item { height: 38px; }
+}
+
+/* Deals section — full title + horizontal Qissa cards */
+body.kymeet-app .qs-sec--deals {
+  background: #f7f7f8 !important;
+  padding: 20px 0 12px !important;
+}
+body.kymeet-app .qs-sec--deals .qs-sec__head {
+  padding-inline: 16px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body.kymeet-app .qs-sec--deals .qs-sec__title,
+body.kymeet-app .qs-sec__title {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  font-size: clamp(17px, 4.6vw, 22px) !important;
+  line-height: 1.35 !important;
+}
+body.kymeet-app .qs-sec--deals .qs-more {
+  flex: none;
+}
+body.kymeet-app .qs-sec--deals .qs-rail {
+  padding-inline: 0;
+}
+body.kymeet-app .qs-sec--deals .qs-track {
+  display: flex !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory;
+  padding: 4px 16px 16px !important;
+  -webkit-overflow-scrolling: touch;
+}
+body.kymeet-app .qs-sec--deals .qs-track > .qs-card {
+  flex: 0 0 58vw !important;
+  max-width: 220px;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  body.kymeet-app .qs-sec--deals .qs-track > .qs-card {
+    flex-basis: 200px !important;
+  }
+}
+/* Sale badge top-right like Qissa */
+body.kymeet-app .qs-card__badges {
+  inset-inline-start: auto !important;
+  inset-inline-end: 10px !important;
+  align-items: flex-end !important;
+}
+body.kymeet-app .qs-card__wish { display: none !important; }
+body.kymeet-app .qs-heart {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #e5e7eb !important;
+  background: #fff !important;
+  color: #64748b !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+body.kymeet-app .qs-heart.active,
+body.kymeet-app .qs-heart:hover {
+  color: #C9A35A !important;
+  border-color: #C9A35A !important;
+}
+body.kymeet-app .qs-card__foot {
+  align-items: flex-end !important;
+}
+body.kymeet-app .qs-card__price {
+  align-items: flex-start !important;
+  text-align: start;
 }

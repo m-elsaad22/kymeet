@@ -161,9 +161,6 @@ function kymeet_home_card( $row, $extra_class = '', $badges = array() ) {
 		$out .= '<span class="qs-pill qs-pill--tag">' . esc_html( $row['tag'] ) . '</span>';
 	}
 	$out .= '</div>';
-	if ( $wish_id ) {
-		$out .= '<button type="button" class="prod-wish qs-card__wish" data-id="' . esc_attr( $wish_id ) . '" aria-label="' . esc_attr( $label ) . '"><i class="far fa-heart" aria-hidden="true"></i></button>';
-	}
 	$out .= '<a class="qs-card__thumb" href="' . esc_url( $url ) . '">' . kymeet_home_img_tag( $row ) . '</a>'; // phpcs:ignore
 	if ( $oos ) {
 		$out .= '<div class="qs-card__oos"><i class="fas fa-ban" aria-hidden="true"></i> ' . esc_html( $en ? 'Out of stock' : 'نفذ من المخزون' ) . '</div>';
@@ -173,10 +170,10 @@ function kymeet_home_card( $row, $extra_class = '', $badges = array() ) {
 	$out .= '<div class="qs-card__foot">';
 	$out .= '<div class="qs-card__price">';
 	if ( isset( $row['price'] ) ) {
-		$out .= '<b class="qs-card__now">' . ( $en ? 'EGP ' : '' ) . esc_html( kymeet_home_money( $row['price'] ) ) . ( $en ? '' : ' <small>ج.م</small>' ) . '</b>';
+		$out .= '<b class="qs-card__now">' . esc_html( kymeet_home_money( $row['price'] ) ) . ( $en ? ' EGP' : ' EGP' ) . '</b>';
 	}
 	if ( ! empty( $row['old'] ) ) {
-		$out .= '<s class="qs-card__old">' . esc_html( $en ? ( 'Instead of ' . kymeet_home_money( $row['old'] ) . ' EGP' ) : ( 'بدلاً من ' . kymeet_home_money( $row['old'] ) . ' ج.م' ) ) . '</s>';
+		$out .= '<s class="qs-card__old">' . esc_html( $en ? ( 'Instead of ' . kymeet_home_money( $row['old'] ) . ' EGP' ) : ( 'بدلاً من ' . kymeet_home_money( $row['old'] ) . ' EGP' ) ) . '</s>';
 	}
 	$out .= '</div><div class="qs-card__acts">';
 	if ( $wish_id && ! empty( $row['buy'] ) && ! $oos ) {
@@ -441,10 +438,10 @@ function kymeet_render_home_app() {
 		kymeet_render_brands_bar();
 	}
 
-	/* 5. Half-price / deals offers */
-	echo '<section class="qs-sec" id="qs-deals">';
+	/* 5. Half-price / deals offers — Qissa horizontal cards */
+	echo '<section class="qs-sec qs-sec--deals" id="qs-deals">';
 	kymeet_home_sec_head( $en ? 'Offers under half price' : 'عروض بأقل من نص السعر🔥', add_query_arg( 'kymeet_chip', 'feat', $shop ), $en );
-	kymeet_home_grid( $sale, 4, array( 0 => array( array( 'text' => $en ? 'TREND' : 'تريند', 'cls' => 'qs-pill--trend' ) ) ) );
+	kymeet_home_rail( 'qs-deals-rail', $sale, 10 );
 	echo '</section>';
 
 	/* 6. Video reels carousel */
