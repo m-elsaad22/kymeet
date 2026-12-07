@@ -56,16 +56,19 @@ function kymeet_render_app_header() {
 	$name = get_bloginfo( 'name' );
 	$alt  = $name ? $name : 'KYMEET';
 	echo '<header class="kapp-hdr kapp-hdr--minimal" id="kapp-hdr">';
-	echo '<div class="qs-hrow">';
+	echo '<div class="qs-hrow qs-hrow--branded">';
+	/* Search on the opposite end from the emblem */
+	echo '<button type="button" class="qs-act qs-act--icon qs-hdr-search" data-kapp-open="search" aria-label="' . esc_attr( $en ? 'Search' : 'بحث' ) . '"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span class="screen-reader-text">' . esc_html( $en ? 'Search' : 'بحث' ) . '</span></button>';
 	echo '<a class="kapp-brand" href="' . esc_url( $home ) . '">';
-	echo '<img class="kapp-brand__img kapp-brand__img--mark skip-lazy" src="' . esc_url( $logo_mark ) . '" alt="' . esc_attr( $alt ) . '" width="40" height="40" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var s=this.nextElementSibling;if(s){s.hidden=false;}">';
-	echo '<span class="kapp-brand__mark" hidden aria-hidden="true"><i class="fas fa-crown"></i></span>';
-	echo '<img class="kapp-brand__word skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="120" height="36" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var t=this.nextElementSibling;if(t){t.hidden=false;}">';
+	echo '<img class="kapp-brand__word skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="160" height="48" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var t=this.nextElementSibling;if(t){t.hidden=false;}">';
 	echo '<span class="kapp-brand__name" hidden>' . esc_html( $name ? $name : 'KYMEET' ) . '</span>';
 	echo '</a>';
-	echo '<div class="kapp-hdr__actions">';
-	echo '<button type="button" class="qs-act qs-act--icon" data-kapp-open="search" aria-label="' . esc_attr( $en ? 'Search' : 'بحث' ) . '"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span class="screen-reader-text">' . esc_html( $en ? 'Search' : 'بحث' ) . '</span></button>';
-	echo '</div></div>';
+	/* Emblem takes the previous search-icon slot */
+	echo '<a class="kapp-logo-side" href="' . esc_url( $home ) . '" aria-label="' . esc_attr( $alt ) . '">';
+	echo '<img class="kapp-brand__img kapp-brand__img--mark skip-lazy" src="' . esc_url( $logo_mark ) . '" alt="' . esc_attr( $alt ) . '" width="44" height="44" decoding="async" data-no-lazy="1" onerror="this.hidden=true;var s=this.nextElementSibling;if(s){s.hidden=false;}">';
+	echo '<span class="kapp-brand__mark" hidden aria-hidden="true"><i class="fas fa-crown"></i></span>';
+	echo '</a>';
+	echo '</div>';
 	echo '</header>';
 	kymeet_render_search_panel();
 	kymeet_render_wish_panel();
