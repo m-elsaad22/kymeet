@@ -436,17 +436,7 @@ function kymeet_render_home_app() {
 	}
 	echo '</div></section>';
 
-	/* 4. Brand logos strip */
-	echo '<section class="qs-logo-strip" aria-label="' . esc_attr( $en ? 'Brands' : 'الماركات' ) . '">';
-	echo '<div class="qs-logo-strip__track">';
-	$logo_loop = array_merge( array_values( $brands ), array_values( $brands ) );
-	$logo_slugs = array_merge( array_keys( $brands ), array_keys( $brands ) );
-	foreach ( $logo_loop as $li => $lab ) {
-		$slug = $logo_slugs[ $li ];
-		$url  = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
-		echo '<a class="qs-logo-strip__item" href="' . esc_url( $url ) . '"><b>' . esc_html( $lab[0] ) . '</b><small>' . esc_html( $lab[1] ) . '</small></a>';
-	}
-	echo '</div></section>';
+	/* Brand logos strip moved under header (qs-brands-bar). */
 
 	/* 5. Half-price / deals offers */
 	echo '<section class="qs-sec" id="qs-deals">';

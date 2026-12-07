@@ -952,3 +952,52 @@ body.kymeet-app .qs-hero__brand,
 body.kymeet-app .qs-hero__title {
   display: none !important;
 }
+
+/* Brands bar directly under header */
+body.kymeet-app .qs-brands-bar {
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  overflow: hidden;
+  direction: ltr;
+}
+body.kymeet-app .qs-brands-bar__track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  padding: 10px 18px;
+  animation: qsBrandsMarquee 28s linear infinite;
+}
+body.kymeet-app .qs-brands-bar:hover .qs-brands-bar__track {
+  animation-play-state: paused;
+}
+body.kymeet-app .qs-brands-bar__item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  text-decoration: none;
+  opacity: .92;
+}
+body.kymeet-app .qs-brands-bar__item:hover { opacity: 1; }
+body.kymeet-app .qs-brands-bar__img {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  filter: none;
+}
+@keyframes qsBrandsMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.kymeet-app .qs-brands-bar__track { animation: none; flex-wrap: nowrap; overflow: auto; width: 100%; }
+}
+@media (max-width: 1023px) {
+  body.kymeet-app .qs-brands-bar__track { gap: 20px; padding: 8px 14px; }
+  body.kymeet-app .qs-brands-bar__img { height: 30px; max-width: 120px; }
+  body.kymeet-app .qs-brands-bar__item { height: 38px; }
+}

@@ -42,6 +42,65 @@ function kymeet_render_announce() {
 	echo '</div>';
 }
 
+
+function kymeet_render_brands_bar() {
+	$en   = function_exists( 'kymeet_app_en' ) ? kymeet_app_en() : false;
+	$shop = function_exists( 'kymeet_app_shop_url' ) ? kymeet_app_shop_url() : home_url( '/shop/' );
+	$items = array(
+		array(
+			'slug'  => 'abdul-samad-al-qurashi',
+			'name'  => 'Abdul Samad Al Qurashi',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-asq.webp',
+		),
+		array(
+			'slug'  => 'ibraq',
+			'name'  => 'IBRAQ',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/logo-ibrahim.webp',
+		),
+		array(
+			'slug'  => 'rayhaan',
+			'name'  => 'RAYHAAN',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-rayhaan.webp',
+		),
+		array(
+			'slug'  => 'assaf',
+			'name'  => 'ASSAF',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-assaf.webp',
+		),
+		array(
+			'slug'  => 'afnan',
+			'name'  => 'AFNAN',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-afnan.webp',
+		),
+		array(
+			'slug'  => 'rasasi',
+			'name'  => 'Rasasi',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/logo-rasasi-gold.webp',
+		),
+		array(
+			'slug'  => 'reef',
+			'name'  => 'REEF',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-reef.webp',
+		),
+	);
+	echo '<section class="qs-brands-bar" aria-label="' . esc_attr( $en ? 'Brands' : 'الماركات' ) . '">';
+	echo '<div class="qs-brands-bar__track">';
+	$loop = array_merge( $items, $items );
+	foreach ( $loop as $it ) {
+		$url = add_query_arg(
+			array(
+				'kymeet_chip'  => 'brand',
+				'kymeet_brand' => $it['slug'],
+			),
+			$shop
+		);
+		echo '<a class="qs-brands-bar__item" href="' . esc_url( $url ) . '">';
+		echo '<img class="qs-brands-bar__img skip-lazy" src="' . esc_url( $it['image'] ) . '" alt="' . esc_attr( $it['name'] ) . '" loading="lazy" decoding="async" data-no-lazy="1" width="160" height="56">';
+		echo '</a>';
+	}
+	echo '</div></section>';
+}
+
 function kymeet_render_app_header() {
 	$en   = kymeet_app_en();
 	$home = home_url( '/' );
@@ -63,6 +122,7 @@ function kymeet_render_app_header() {
 	echo '</a>';
 	echo '</div>';
 	echo '</header>';
+	kymeet_render_brands_bar();
 	kymeet_render_search_panel();
 	kymeet_render_wish_panel();
 	?>
