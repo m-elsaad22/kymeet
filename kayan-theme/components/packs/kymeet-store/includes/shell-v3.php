@@ -488,16 +488,22 @@ function kymeet_render_app_footer() {
 	echo '</ul></details>';
 	echo '</div>';
 
+	$pay_logos = array(
+		array( 'InstaPay', 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/pay-instapay-1.webp' ),
+		array( 'Etisalat Cash', 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/pay-etisalat-cash.webp' ),
+		array( 'Orange Cash', 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/pay-orange-cash.webp' ),
+		array( 'Vodafone Cash', 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/pay-vodafone-cash.webp' ),
+	);
 	echo '<div class="qs-foot__trust">';
 	echo '<span>' . esc_html( $en ? 'Safe shopping' : 'تسوق آمن' ) . '</span>';
 	echo '<div class="qs-foot__pay" aria-label="' . esc_attr( $en ? 'Payment methods' : 'طرق الدفع' ) . '">';
-	foreach ( array( 'Instapay', 'Etisalat Cash', 'Orange Cash', 'Vodafone Cash' ) as $pay ) {
-		echo '<b>' . esc_html( $pay ) . '</b>';
+	foreach ( $pay_logos as $pay ) {
+		echo '<span class="qs-foot__pay-logo"><img src="' . esc_url( $pay[1] ) . '" alt="' . esc_attr( $pay[0] ) . '" loading="lazy" decoding="async" width="88" height="36"></span>';
 	}
 	echo '</div></div>';
 
 	echo '<div class="qs-foot__meta">';
-	echo '<span class="qs-foot__dev">' . esc_html( $en ? 'Designed for KYMEET' : 'برمجة وتصميم KYMEET' ) . '</span>';
+	echo '<a class="qs-foot__dev" href="https://wa.me/201556644443" target="_blank" rel="noopener noreferrer">' . esc_html( $en ? 'Programming & development M ElSaad' : 'برمجة وتطوير M ElSaad' ) . '</a>';
 	echo '<p class="qs-foot__copy">© ' . esc_html( gmdate( 'Y' ) ) . ' ' . esc_html( $alt ) . '. ' . esc_html( $en ? 'All rights reserved.' : 'جميع الحقوق محفوظة.' ) . '</p>';
 	echo '</div>';
 	echo '</footer>';

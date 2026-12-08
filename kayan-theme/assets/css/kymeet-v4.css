@@ -1744,3 +1744,24 @@ body.kymeet-app .qs-foot__soc i,
 body.kymeet-app .qs-foot__contact-icons a i{font-size:18px;line-height:1;color:#fff!important}
 body.kymeet-app .qs-foot__addr{margin:6px 0 0;color:rgba(255,255,255,.9);font-size:13px;line-height:1.5}
 body.kymeet-app .qs-foot__logo{filter:none;height:52px;opacity:1}
+
+body.kymeet-app .qs-foot__pay{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+body.kymeet-app .qs-foot__pay-logo{
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:4px 8px;border-radius:8px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+}
+body.kymeet-app .qs-foot__pay-logo img{display:block;height:28px;width:auto;max-width:92px;object-fit:contain}
+body.kymeet-app a.qs-foot__dev{
+  display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.3);color:#fff!important;font-size:12px;font-weight:700;text-decoration:none;
+}
+body.kymeet-app a.qs-foot__dev:hover{background:rgba(255,255,255,.24)}
+/* Gender cards already include titles in art — keep overlay light */
+body.kymeet-app .qs-gender__card--her .qs-gender__txt,
+body.kymeet-app .qs-gender__card--him .qs-gender__txt{text-shadow:0 2px 12px rgba(0,0,0,.45)}
+body.kymeet-app .qs-cat__ring img{object-fit:cover;background:#111}
+
+body.kymeet-app .qs-gender__card{position:relative;overflow:hidden;border-radius:18px}
+body.kymeet-app .qs-gender__card img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+body.kymeet-app .qs-cat__ring{background:#111}
+body.kymeet-app .qs-cat__ring img{width:100%;height:100%;object-fit:cover}

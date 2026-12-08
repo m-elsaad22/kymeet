@@ -902,12 +902,12 @@ function kymeet_render_home_app() {
 
 	/* 9. Category circles */
 	$cats = array(
-		array( $en ? 'Perfume' : 'عطور', $en ? 'Perfume' : 'Perfume', add_query_arg( 'orderby', 'popularity', $shop ), $latest[0]['image'] ?? '' ),
-		array( $en ? 'Musk' : 'مسك', 'Musk', add_query_arg( 's', 'مسك', $shop ), $latest[1]['image'] ?? '' ),
-		array( $en ? 'Bakhoor' : 'بخور', 'Bakhoor', add_query_arg( 's', 'بخور', $shop ), $latest[2]['image'] ?? '' ),
-		array( $en ? 'Gifts' : 'هدايا', 'Box', $shop, $featured[0]['image'] ?? '' ),
-		array( $en ? 'Men' : 'رجالي', 'Men', add_query_arg( 'kymeet_chip', 'men', $shop ), $featured[1]['image'] ?? '' ),
-		array( $en ? 'Women' : 'نسائي', 'Women', add_query_arg( 'kymeet_chip', 'women', $shop ), $sale[0]['image'] ?? '' ),
+		array( $en ? 'Incense burner' : 'مبخرة', 'Mabkhara', add_query_arg( 's', 'مبخر', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-mabkhara-1.webp' ),
+		array( $en ? 'Perfumes' : 'عطور', 'Perfume', add_query_arg( 'orderby', 'popularity', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-perfumes-1.webp' ),
+		array( $en ? 'Bakhoor' : 'بخور', 'Bakhoor', add_query_arg( 's', 'بخور', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-bakhoor-1.webp' ),
+		array( $en ? 'Gift box' : 'بوكس', 'Box', add_query_arg( 's', 'بوكس', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-box-1.webp' ),
+		array( $en ? 'Beauty & Care' : 'العناية والجمال', 'Beauty & Care', add_query_arg( 's', 'عناية', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-beauty-1.webp' ),
+		array( $en ? 'Musk' : 'مسك', 'Musk', add_query_arg( 's', 'مسك', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-musk-1.webp' ),
 	);
 	echo '<section class="qs-sec" id="qs-cats">';
 	echo '<div class="qs-cat-grid">';
@@ -925,20 +925,14 @@ function kymeet_render_home_app() {
 	echo '<div class="qs-cat-more-wrap"><a class="qs-more qs-more--fill" href="' . esc_url( $shop ) . '">' . esc_html( $en ? 'Show more' : 'عرض المزيد' ) . ' <i class="fas fa-chevron-down"></i></a></div>';
 	echo '</section>';
 
-	/* 10. For Him / For Her */
+	/* 10. For Her / For Him */
 	echo '<section class="qs-gender" id="qs-gender">';
-	echo '<a class="qs-gender__card qs-gender__card--him" href="' . esc_url( add_query_arg( 'kymeet_chip', 'men', $shop ) ) . '">';
-	if ( ! empty( $featured[0]['image'] ) ) {
-		echo '<img src="' . esc_url( $featured[0]['image'] ) . '" alt="" loading="lazy">';
-	}
-	echo '<span class="qs-gender__shade"></span><span class="qs-gender__txt"><b>' . esc_html( $en ? 'For Him' : 'له' ) . '</b><small>For Him</small></span></a>';
 	echo '<a class="qs-gender__card qs-gender__card--her" href="' . esc_url( add_query_arg( 'kymeet_chip', 'women', $shop ) ) . '">';
-	if ( ! empty( $featured[1]['image'] ) ) {
-		echo '<img src="' . esc_url( $featured[1]['image'] ) . '" alt="" loading="lazy">';
-	} elseif ( ! empty( $latest[1]['image'] ) ) {
-		echo '<img src="' . esc_url( $latest[1]['image'] ) . '" alt="" loading="lazy">';
-	}
-	echo '<span class="qs-gender__shade"></span><span class="qs-gender__txt"><b>' . esc_html( $en ? 'For Her' : 'لها' ) . '</b><small>For Her</small></span></a>';
+	echo '<img src="' . esc_url( 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-her-1.webp' ) . '" alt="' . esc_attr( $en ? 'For Her' : 'لها' ) . '" loading="lazy" decoding="async">';
+	echo '<span class="screen-reader-text">' . esc_html( $en ? 'For Her' : 'لها' ) . '</span></a>';
+	echo '<a class="qs-gender__card qs-gender__card--him" href="' . esc_url( add_query_arg( 'kymeet_chip', 'men', $shop ) ) . '">';
+	echo '<img src="' . esc_url( 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-him-1.webp' ) . '" alt="' . esc_attr( $en ? 'For Him' : 'له' ) . '" loading="lazy" decoding="async">';
+	echo '<span class="screen-reader-text">' . esc_html( $en ? 'For Him' : 'له' ) . '</span></a>';
 	echo '</section>';
 
 	/* 11. Featured picks — centered Qissa coverflow slider */
