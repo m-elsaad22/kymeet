@@ -31,7 +31,7 @@ body.kymeet-app{
   background:var(--qs-white);
   color:var(--qs-text);
 }
-body.kymeet-app,body.kymeet-app :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,li,small,b,strong,em,div,span):not(.fas):not(.far):not(.fab):not(.fa){
+body.kymeet-app,body.kymeet-app :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,li,small,b,strong,em,div,span):not(.fas):not(.far):not(.fab):not(.fa):not(.fa-brands):not(.fa-solid):not(.fa-regular){
   font-family:ThmanyahSans,var(--kapp-font-ui-ar,"IBM Plex Sans Arabic","Cairo",sans-serif)!important;
 }
 body.kymeet-app .woocommerce-store-notice,body.kymeet-app p.demo_store{display:none!important}
@@ -1739,3 +1739,8 @@ body.kymeet-app .kapp-notify__list i{color:var(--qs-gold);margin-top:3px}
   body.kymeet-app .qs-blog-card{width:340px}
   body.kymeet-app .qs-rev-card{width:360px}
 }
+
+body.kymeet-app .qs-foot__soc i,
+body.kymeet-app .qs-foot__contact-icons a i{font-size:18px;line-height:1;color:#fff!important}
+body.kymeet-app .qs-foot__addr{margin:6px 0 0;color:rgba(255,255,255,.9);font-size:13px;line-height:1.5}
+body.kymeet-app .qs-foot__logo{filter:none;height:52px;opacity:1}

@@ -491,7 +491,7 @@ function kymeet_home_notes_blog_reviews( $shop, $en = false ) {
 			'ar'    => 'زهور',
 			'en'    => 'Floral',
 			'count' => 48,
-			'img'   => 'https://images.unsplash.com/photo-1496062031456-07b8f162a477?auto=format&fit=crop&w=640&q=80',
+			'img'   => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-note-floral.webp',
 			'q'     => 'floral rose jasmine',
 		),
 		array(
@@ -499,7 +499,7 @@ function kymeet_home_notes_blog_reviews( $shop, $en = false ) {
 			'ar'    => 'حمضيات',
 			'en'    => 'Citrus',
 			'count' => 36,
-			'img'   => 'https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=640&q=80',
+			'img'   => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-note-citrus.webp',
 			'q'     => 'citrus lemon bergamot',
 		),
 		array(
@@ -507,7 +507,7 @@ function kymeet_home_notes_blog_reviews( $shop, $en = false ) {
 			'ar'    => 'شرقي',
 			'en'    => 'Oriental',
 			'count' => 52,
-			'img'   => 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=640&q=80',
+			'img'   => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-note-oriental.webp',
 			'q'     => 'oriental oud amber',
 		),
 		array(
@@ -515,7 +515,7 @@ function kymeet_home_notes_blog_reviews( $shop, $en = false ) {
 			'ar'    => 'خشبي',
 			'en'    => 'Woody',
 			'count' => 41,
-			'img'   => 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=640&q=80',
+			'img'   => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-note-woody.webp',
 			'q'     => 'woody sandalwood cedar',
 		),
 		array(
@@ -523,7 +523,7 @@ function kymeet_home_notes_blog_reviews( $shop, $en = false ) {
 			'ar'    => 'فواكه',
 			'en'    => 'Fruity',
 			'count' => 29,
-			'img'   => 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=640&q=80',
+			'img'   => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-note-fruity.webp',
 			'q'     => 'fruity berry peach',
 		),
 		array(
@@ -531,7 +531,7 @@ function kymeet_home_notes_blog_reviews( $shop, $en = false ) {
 			'ar'    => 'توابل',
 			'en'    => 'Spicy',
 			'count' => 33,
-			'img'   => 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=640&q=80',
+			'img'   => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-note-spicy.webp',
 			'q'     => 'spicy pepper cinnamon',
 		),
 	);

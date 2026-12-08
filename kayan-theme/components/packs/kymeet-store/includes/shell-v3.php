@@ -422,19 +422,24 @@ function kymeet_render_app_footer() {
 	echo '<footer class="qs-foot qs-foot--qissa">';
 	echo '<div class="qs-foot__brand">';
 	echo '<img class="qs-foot__logo skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="180" height="52" decoding="async" data-no-lazy="1">';
-	echo '<p class="qs-foot__mark">KYMEET</p>';
 	echo '<p class="qs-foot__slogan">' . esc_html( $en ? 'A perfume for every moment' : 'لكل لحظة عطر يحكيها' ) . '</p>';
 	echo '</div>';
 
+	$mail = (string) get_option( 'admin_email' );
+	$addr = (string) get_option( 'company__adress' );
+	if ( ! $addr ) {
+		$addr = trim( (string) get_option( 'woocommerce_store_address' ) . ' ' . (string) get_option( 'woocommerce_store_address_2' ) );
+	}
+
 	echo '<div class="qs-foot__social">';
 	if ( $tt ) {
-		echo '<a class="qs-foot__soc" href="' . esc_url( $tt ) . '" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>';
+		echo '<a class="qs-foot__soc" href="' . esc_url( $tt ) . '" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>';
 	}
 	if ( $ig ) {
-		echo '<a class="qs-foot__soc" href="' . esc_url( $ig ) . '" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>';
+		echo '<a class="qs-foot__soc" href="' . esc_url( $ig ) . '" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>';
 	}
 	if ( ! $tt && ! $ig ) {
-		echo '<a class="qs-foot__soc" href="' . esc_url( $home ) . '" aria-label="KYMEET"><i class="fab fa-instagram"></i></a>';
+		echo '<a class="qs-foot__soc" href="' . esc_url( $home ) . '" aria-label="KYMEET"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>';
 	}
 	echo '</div>';
 
@@ -442,16 +447,27 @@ function kymeet_render_app_footer() {
 	echo '<h5>' . esc_html( $en ? 'Contact us' : 'تواصل معنا' ) . '</h5>';
 	echo '<div class="qs-foot__contact-icons">';
 	if ( $wa ) {
-		echo '<a href="https://wa.me/' . esc_attr( $wa ) . '" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>';
+		echo '<a href="https://wa.me/' . esc_attr( $wa ) . '" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>';
 	}
 	if ( $phone ) {
-		echo '<a href="tel:' . esc_attr( $phone ) . '" aria-label="' . esc_attr( $en ? 'Call' : 'اتصال' ) . '"><i class="fas fa-phone"></i></a>';
+		echo '<a href="tel:' . esc_attr( $phone ) . '" aria-label="' . esc_attr( $en ? 'Call' : 'اتصال' ) . '"><i class="fas fa-phone" aria-hidden="true"></i></a>';
+	}
+	if ( $mail ) {
+		echo '<a href="mailto:' . esc_attr( $mail ) . '" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>';
+	}
+	if ( ! $wa && ! $phone && $addr ) {
+		echo '<a href="' . esc_url( $home ) . '" aria-label="' . esc_attr( $en ? 'Store' : 'المتجر' ) . '"><i class="fas fa-location-dot" aria-hidden="true"></i></a>';
 	}
 	echo '</div>';
 	if ( $phone_display ) {
 		echo '<a class="qs-foot__phone" href="tel:' . esc_attr( $phone ? $phone : $phone_display ) . '">' . esc_html( $phone_display ) . '</a>';
 	} elseif ( $wa ) {
 		echo '<a class="qs-foot__phone" href="https://wa.me/' . esc_attr( $wa ) . '" target="_blank" rel="noopener noreferrer">+' . esc_html( $wa ) . '</a>';
+	} elseif ( $mail ) {
+		echo '<a class="qs-foot__phone" href="mailto:' . esc_attr( $mail ) . '">' . esc_html( $mail ) . '</a>';
+	}
+	if ( $addr ) {
+		echo '<p class="qs-foot__addr">' . esc_html( $addr ) . '</p>';
 	}
 	echo '</div>';
 
@@ -494,7 +510,7 @@ function kymeet_store_appnav() {
 	$fp   = is_front_page();
 	$out  = '<nav class="appnav kapp-tabbar qs-appnav" aria-label="' . esc_attr( $en ? 'Main' : 'التنقل الرئيسي' ) . '">';
 	$out .= '<a class="an-i" href="#kapp-menu" data-kapp-open="menu" aria-label="' . esc_attr( $en ? 'Menu' : 'القائمة' ) . '"><i class="fas fa-bars" aria-hidden="true"></i></a>';
-	$out .= '<a class="an-i an-i--bell" href="#kapp-notify" data-kapp-open="notify" aria-label="' . esc_attr( $en ? 'Notifications' : 'الإشعارات' ) . '"><i class="fas fa-bell" aria-hidden="true"></i><b class="qs-badge-count qs-badge-count--on" data-qs-notifycount>6</b></a>';
+	$out .= '<a class="an-i an-i--bell" href="#kapp-notify" data-kapp-open="notify" aria-label="' . esc_attr( $en ? 'Notifications' : 'الإشعارات' ) . '"><i class="fas fa-bell" aria-hidden="true"></i><b class="qs-badge-count qs-badge-count--on" data-qs-notifycount>3</b></a>';
 	$out .= '<a class="an-i" href="#kapp-search" data-kapp-open="search" aria-label="' . esc_attr( $en ? 'Search' : 'بحث' ) . '"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></a>';
 	$out .= '<a class="an-i an-i--cart" href="#kymeet-cart" onclick="if(typeof openCart===\'function\'){openCart();}return false;" aria-label="' . esc_attr( $en ? 'Cart' : 'السلة' ) . '"><i class="fas fa-bag-shopping" aria-hidden="true"></i><b class="qs-badge-count" id="kappCartCount" data-qs-cartcount hidden>0</b></a>';
 	$out .= '<a class="an-i" href="#kymeet-wish" data-kapp-open="wish" aria-label="' . esc_attr( $en ? 'Wishlist' : 'المفضلة' ) . '"><i class="far fa-heart" aria-hidden="true"></i></a>';
