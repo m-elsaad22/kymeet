@@ -201,12 +201,18 @@ function kymeet_home_grid( $rows, $limit = 4, $badges_map = array() ) {
 	echo '</div>';
 }
 
-function kymeet_home_rail( $id, $rows, $limit = 8 ) {
+function kymeet_home_rail( $id, $rows, $limit = 8, $extra_class = '' ) {
 	$rows = array_slice( (array) $rows, 0, $limit );
 	if ( ! $rows ) {
 		return;
 	}
-	echo '<div class="qs-rail"><div class="qs-track" id="' . esc_attr( $id ) . '">';
+	$cls  = 'qs-rail' . ( $extra_class ? ( ' ' . $extra_class ) : '' );
+	$auto = ( false !== strpos( (string) $extra_class, 'qs-rail--pair' ) );
+	echo '<div class="' . esc_attr( $cls ) . '"><div class="qs-track" id="' . esc_attr( $id ) . '"';
+	if ( $auto ) {
+		echo ' data-qs-auto="1" data-qs-auto-ms="3000"';
+	}
+	echo '>';
 	foreach ( $rows as $row ) {
 		echo kymeet_home_card( $row ); // phpcs:ignore
 	}
@@ -522,17 +528,25 @@ function kymeet_render_home_app() {
 	}
 	echo '</div></div></section>';
 
-	/* 8. Per-brand collection rows (GISSAH first as “flagship”) */
-	foreach ( array( 'gissah', 'rayhaan' ) as $slug ) {
-		$rows = kymeet_home_brand_rows( $slug );
-		if ( ! $rows ) {
-			continue;
-		}
-		$lab  = $brands[ $slug ];
-		$link = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
-		echo '<section class="qs-sec" id="qs-col-' . esc_attr( $slug ) . '">';
+	/* 8. GISSAH / قصة collection — Hersh-style 2-card auto slider */
+	$gissah_rows = kymeet_home_brand_rows( 'gissah' );
+	if ( $gissah_rows ) {
+		$lab  = $brands['gissah'];
+		$link = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'gissah' ), $shop );
+		echo '<section class="qs-sec qs-sec--pair" id="qs-col-gissah">';
 		kymeet_home_sec_head( $en ? ( $lab[0] . ' collection' ) : ( 'مجموعة ' . $lab[1] ), $link, $en );
-		kymeet_home_grid( $rows, 4 );
+		kymeet_home_rail( 'qs-gissah-rail', $gissah_rows, 8, 'qs-rail--pair' );
+		echo '</section>';
+	}
+
+	/* Rayhaan collection grid */
+	$rayhaan_rows = kymeet_home_brand_rows( 'rayhaan' );
+	if ( $rayhaan_rows ) {
+		$lab  = $brands['rayhaan'];
+		$link = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'rayhaan' ), $shop );
+		echo '<section class="qs-sec" id="qs-col-rayhaan">';
+		kymeet_home_sec_head( $en ? ( $lab[0] . ' collection' ) : ( 'مجموعة ' . $lab[1] ), $link, $en );
+		kymeet_home_grid( $rayhaan_rows, 4 );
 		echo '</section>';
 	}
 
@@ -771,6 +785,38 @@ function kymeet_render_home_app() {
 			window.addEventListener('scroll',onScroll,{passive:true});
 			onScroll();
 		}
+		/* Pair collection auto-slider (Hersh-style, every 3s) */
+		[].slice.call(document.querySelectorAll('.qs-track[data-qs-auto="1"]')).forEach(function(track){
+			var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var cards=[].slice.call(track.children).filter(function(el){return el.classList&&el.classList.contains('qs-card');});
+			if(reduce||cards.length<3) return;
+			var ms=parseInt(track.getAttribute('data-qs-auto-ms')||'3000',10)||3000;
+			var idx=0;
+			var paused=false;
+			var timer=null;
+			function go(n){
+				idx=((n%cards.length)+cards.length)%cards.length;
+				var card=cards[idx];
+				if(!card) return;
+				try{
+					card.scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'});
+				}catch(e){
+					track.scrollLeft=card.offsetLeft;
+				}
+			}
+			function arm(){
+				if(timer) clearInterval(timer);
+				timer=setInterval(function(){ if(!paused) go(idx+1); }, ms);
+			}
+			var pause=function(){ paused=true; };
+			var resume=function(){ paused=false; };
+			track.addEventListener('pointerenter', pause);
+			track.addEventListener('pointerleave', resume);
+			track.addEventListener('touchstart', pause, {passive:true});
+			track.addEventListener('touchend', function(){ setTimeout(resume, 2200); }, {passive:true});
+			document.addEventListener('visibilitychange', function(){ paused=document.hidden; });
+			arm();
+		});
 	})();
 	</script>
 	<?php

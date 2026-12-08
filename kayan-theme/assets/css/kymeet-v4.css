@@ -1246,3 +1246,63 @@ body.kymeet-app .qs-card--qissa {
 body.kymeet-app .qs-brands-bar__track {
   animation-duration: 12s !important;
 }
+
+
+/* GISSAH / قصة — Hersh-style two-card auto slider */
+body.kymeet-app .qs-sec--pair {
+  background: #fff !important;
+  padding: 18px 0 10px !important;
+}
+body.kymeet-app .qs-sec--pair .qs-sec__head {
+  padding-inline: 16px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body.kymeet-app .qs-sec--pair .qs-sec__title {
+  font-size: clamp(18px, 4.8vw, 24px) !important;
+  font-weight: 800 !important;
+  color: #111 !important;
+}
+body.kymeet-app .qs-sec--pair .qs-more {
+  flex: none;
+  border: 1.5px solid #C9A35A;
+  color: #8a6b2e;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #fff;
+  gap: 6px;
+}
+body.kymeet-app .qs-sec--pair .qs-more:hover {
+  background: #C9A35A;
+  color: #fff;
+}
+body.kymeet-app .qs-rail--pair {
+  padding-inline: 0;
+}
+body.kymeet-app .qs-rail--pair .qs-track {
+  display: flex !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory;
+  padding: 4px 16px 16px !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.kymeet-app .qs-rail--pair .qs-track::-webkit-scrollbar { display: none; }
+body.kymeet-app .qs-rail--pair .qs-track > .qs-card {
+  flex: 0 0 calc((100vw - 44px) / 2) !important;
+  max-width: 200px !important;
+  width: calc((100vw - 44px) / 2) !important;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  body.kymeet-app .qs-rail--pair .qs-track > .qs-card {
+    flex-basis: 200px !important;
+    max-width: 200px !important;
+    width: 200px !important;
+  }
+}
