@@ -220,7 +220,7 @@ function kymeet_home_rail( $id, $rows, $limit = 8, $extra_class = '' ) {
 }
 
 /**
- * Hersh-style brand collection: 2 visible cards + auto horizontal slide.
+ * Hersh-style product/brand collection: 2 visible cards + auto horizontal slide.
  */
 function kymeet_home_pair_collection( $id, $title, $link, $rows, $en = false ) {
 	$rows = array_values( (array) $rows );
@@ -228,9 +228,97 @@ function kymeet_home_pair_collection( $id, $title, $link, $rows, $en = false ) {
 		return;
 	}
 	echo '<section class="qs-sec qs-sec--pair" id="' . esc_attr( $id ) . '">';
-	kymeet_home_sec_head( $title, $link, $en );
+	if ( $title ) {
+		kymeet_home_sec_head( $title, $link, $en );
+	}
 	kymeet_home_rail( 'qs-rail-' . $id, $rows, 8, 'qs-rail--pair' );
 	echo '</section>';
+}
+
+/**
+ * Featured “مختارات” coverflow card (Qissa picks style).
+ */
+function kymeet_home_feature_card( $row ) {
+	$en      = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
+	$pid     = ! empty( $row['pid'] ) ? (int) $row['pid'] : 0;
+	$wish_id = ! empty( $row['id'] ) ? (string) $row['id'] : ( $pid ? (string) $pid : '' );
+	$url     = ! empty( $row['url'] ) ? $row['url'] : '#';
+	$pct     = kymeet_home_discount_pct( $row );
+	$oos     = isset( $row['stock'] ) && ! $row['stock'];
+	$brand   = ! empty( $row['brand'] ) ? $row['brand'] : '';
+	$label   = $en ? 'Favorites' : 'المفضلة';
+	$is_new  = ! empty( $row['tag'] ) && ( false !== stripos( (string) $row['tag'], 'new' ) || false !== strpos( (string) $row['tag'], 'جديد' ) );
+
+	$out  = '<article class="qs-feat-card' . ( $oos ? ' qs-feat-card--oos' : '' ) . '"';
+	if ( $wish_id ) {
+		$out .= ' data-id="' . esc_attr( $wish_id ) . '" data-pid="' . esc_attr( (string) $pid ) . '"';
+	}
+	$out .= '>';
+	$out .= '<div class="qs-feat-card__flip">';
+	$out .= '<div class="qs-feat-card__face qs-feat-card__face--front">';
+	if ( $wish_id ) {
+		$out .= '<button type="button" class="prod-wish qs-feat-card__wish" data-id="' . esc_attr( $wish_id ) . '" aria-label="' . esc_attr( $label ) . '"><i class="far fa-heart" aria-hidden="true"></i></button>';
+	}
+	$out .= '<div class="qs-feat-card__badges">';
+	if ( $is_new ) {
+		$out .= '<span class="qs-feat-card__new"><i class="fas fa-star" aria-hidden="true"></i> ' . esc_html( $en ? 'New' : 'جديد' ) . '</span>';
+	}
+	if ( $pct > 0 ) {
+		$out .= '<span class="qs-feat-card__sale">-' . esc_html( (string) $pct ) . '%</span>';
+	}
+	$out .= '</div>';
+	$out .= '<a class="qs-feat-card__media" href="' . esc_url( $url ) . '">' . kymeet_home_img_tag( $row, 'qs-feat-card__img' ) . '</a>'; // phpcs:ignore
+	$out .= '<div class="qs-feat-card__info">';
+	if ( $brand ) {
+		$out .= '<span class="qs-feat-card__brand">' . esc_html( $brand ) . '</span>';
+	}
+	$out .= '<a class="qs-feat-card__name" href="' . esc_url( $url ) . '"><h3>' . esc_html( $row['name'] ) . '</h3></a>';
+	$out .= '<div class="qs-feat-card__price">';
+	if ( isset( $row['price'] ) ) {
+		$out .= '<b>' . esc_html( kymeet_home_money( $row['price'] ) ) . ' <small>' . esc_html( $en ? 'EGP' : 'ج.م' ) . '</small></b>';
+	}
+	if ( ! empty( $row['old'] ) && (float) $row['old'] > (float) $row['price'] ) {
+		$out .= '<s>' . esc_html( kymeet_home_money( $row['old'] ) ) . ' ' . esc_html( $en ? 'EGP' : 'ج.م' ) . '</s>';
+	}
+	$out .= '</div></div>';
+	$out .= '<div class="qs-feat-card__cta">';
+	$out .= '<button type="button" class="qs-feat-card__notes" data-qs-flip aria-label="' . esc_attr( $en ? 'Fragrance notes' : 'الهرم العطري' ) . '"><i class="fas fa-leaf" aria-hidden="true"></i></button>';
+	if ( $wish_id && ! empty( $row['buy'] ) && ! $oos ) {
+		$out .= '<button type="button" class="qs-feat-card__bag" onclick="addToCart(\'' . esc_js( $wish_id ) . '\',event' . ( $pid ? ',' . $pid : '' ) . ')"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span>' . esc_html( $en ? 'Add to bag' : 'أضف للحقيبة' ) . '</span></button>';
+	} else {
+		$out .= '<a class="qs-feat-card__bag" href="' . esc_url( $url ) . '"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span>' . esc_html( $en ? 'View' : 'عرض' ) . '</span></a>';
+	}
+	$out .= '</div></div>';
+	$out .= '<div class="qs-feat-card__face qs-feat-card__face--back">';
+	$out .= '<button type="button" class="qs-feat-card__close" data-qs-flip aria-label="' . esc_attr( $en ? 'Close' : 'إغلاق' ) . '"><i class="fas fa-xmark"></i></button>';
+	$out .= '<div class="qs-feat-card__pyramid">';
+	$out .= '<span class="qs-feat-card__brand">' . esc_html( $brand ? $brand : 'KYMEET' ) . '</span>';
+	$out .= '<h3>' . esc_html( $row['name'] ) . '</h3>';
+	$out .= '<p>' . esc_html( $en ? 'Flip back and open the product page for full details.' : 'اقلب الكارت وافتح صفحة المنتج للتفاصيل الكاملة والهرم العطري.' ) . '</p>';
+	$out .= '<a class="qs-feat-card__more" href="' . esc_url( $url ) . '">' . esc_html( $en ? 'View product' : 'عرض المنتج' ) . '</a>';
+	$out .= '</div></div></div></article>';
+	return $out;
+}
+
+/**
+ * Centered coverflow featured slider (مختارات مميزة).
+ */
+function kymeet_home_feature_slider( $id, $rows, $en = false ) {
+	$rows = array_slice( array_values( (array) $rows ), 0, 8 );
+	if ( ! $rows ) {
+		return;
+	}
+	echo '<div class="qs-feat" id="' . esc_attr( $id ) . '">';
+	echo '<div class="qs-feat__track" data-qs-feature="1" data-qs-auto-ms="3000">';
+	foreach ( $rows as $row ) {
+		echo kymeet_home_feature_card( $row ); // phpcs:ignore
+	}
+	echo '</div>';
+	echo '<div class="qs-feat__dots" role="tablist" aria-label="' . esc_attr( $en ? 'Slides' : 'الشرائح' ) . '">';
+	foreach ( $rows as $i => $_r ) {
+		echo '<button type="button" class="qs-feat__dot' . ( 0 === $i ? ' is-on' : '' ) . '" data-qs-feat-dot="' . esc_attr( (string) $i ) . '" aria-label="' . esc_attr( (string) ( $i + 1 ) ) . '"></button>';
+	}
+	echo '</div></div>';
 }
 
 function kymeet_home_term_thumb( $term ) {
@@ -450,11 +538,14 @@ function kymeet_render_home_app() {
 		kymeet_render_brands_bar();
 	}
 
-	/* 5. Half-price / deals offers — Qissa horizontal cards */
-	echo '<section class="qs-sec qs-sec--deals" id="qs-deals">';
-	kymeet_home_sec_head( $en ? 'Offers under half price' : 'عروض بأقل من نص السعر🔥', add_query_arg( 'kymeet_chip', 'feat', $shop ), $en );
-	kymeet_home_rail( 'qs-deals-rail', $sale, 10 );
-	echo '</section>';
+	/* 5. Half-price / deals — Hersh-style 2-card auto slider */
+	kymeet_home_pair_collection(
+		'qs-deals',
+		$en ? 'Offers under half price' : 'عروض بأقل من نص السعر🔥',
+		add_query_arg( 'kymeet_chip', 'feat', $shop ),
+		$sale,
+		$en
+	);
 
 	/* 6. Video reels carousel */
 	kymeet_home_render_reels_carousel( $reels );
@@ -600,17 +691,14 @@ function kymeet_render_home_app() {
 	echo '<span class="qs-gender__shade"></span><span class="qs-gender__txt"><b>' . esc_html( $en ? 'For Her' : 'لها' ) . '</b><small>For Her</small></span></a>';
 	echo '</section>';
 
-	/* 11. Featured collection (bukhoor-style → featured picks) */
-	echo '<section class="qs-sec" id="qs-featured-picks">';
-	kymeet_home_sec_head( $en ? 'Featured picks' : 'مختارات مميزة', add_query_arg( 'kymeet_chip', 'feat', $shop ), $en );
-	kymeet_home_grid(
-		$featured,
-		4,
-		array(
-			0 => array( array( 'text' => $en ? 'Featured' : 'مميزة', 'cls' => 'qs-pill--brown' ) ),
-			1 => array( array( 'text' => $en ? 'Featured' : 'مميزة', 'cls' => 'qs-pill--brown' ) ),
-		)
-	);
+	/* 11. Featured picks — centered Qissa coverflow slider */
+	echo '<section class="qs-sec qs-sec--featured" id="qs-featured-picks">';
+	echo '<div class="qs-feat-head">';
+	echo '<span class="qs-feat-head__pill"><i class="fas fa-gem" aria-hidden="true"></i> ' . esc_html( $en ? 'Picks' : 'مختارات' ) . '</span>';
+	echo '<h2 class="qs-feat-head__title">' . esc_html( $en ? 'Featured picks' : 'مختارات مميزة' ) . '</h2>';
+	echo '<p class="qs-feat-head__sub">' . esc_html( $en ? 'Carefully selected perfumes — flip the card to see more details' : 'عطور مختارة بعناية — قَلّب الكارت عشان تشوف التفاصيل' ) . '</p>';
+	echo '</div>';
+	kymeet_home_feature_slider( 'qs-feat-slider', $featured ? $featured : $latest, $en );
 	echo '</section>';
 
 	/* 12. Content video 1 (rounded player) */
@@ -620,33 +708,30 @@ function kymeet_render_home_app() {
 		echo '</section>';
 	}
 
-	/* 13. Post-video product row */
-	echo '<section class="qs-sec" id="qs-after-video-1">';
-	kymeet_home_grid( array_slice( $latest, 0, 2 ), 2 );
-	echo '</section>';
-
-	/* 14. New arrivals */
-	echo '<section class="qs-sec" id="qs-new">';
-	kymeet_home_sec_head( $en ? 'New' : 'جديد', add_query_arg( 'orderby', 'date', $shop ), $en );
-	$new_badges = array();
-	foreach ( array_slice( $latest, 0, 4 ) as $i => $_r ) {
-		$new_badges[ $i ] = array( array( 'text' => $en ? 'NEW' : 'جديد', 'cls' => 'qs-pill--new' ) );
-	}
-	kymeet_home_grid( $latest, 4, $new_badges );
-	echo '</section>';
-
-	/* 15. Special offers */
-	echo '<section class="qs-sec" id="qs-offers">';
-	kymeet_home_sec_head( $en ? 'Special offers' : 'عروضنا المميزة', add_query_arg( 'kymeet_chip', 'feat', $shop ), $en );
-	kymeet_home_grid(
-		$sale,
-		4,
-		array(
-			0 => array( array( 'text' => $en ? 'BEST OFFERS' : 'عروضنا المميزة', 'cls' => 'qs-pill--offer' ) ),
-			1 => array( array( 'text' => $en ? 'BEST OFFERS' : 'عروضنا المميزة', 'cls' => 'qs-pill--offer' ) ),
-		)
+	/* 13–15. Product rows as Hersh-style 2-card auto sliders */
+	kymeet_home_pair_collection(
+		'qs-after-video-1',
+		$en ? 'More picks' : 'المزيد من المختارات',
+		$shop,
+		array_slice( $latest, 0, 8 ),
+		$en
 	);
-	echo '</section>';
+
+	kymeet_home_pair_collection(
+		'qs-new',
+		$en ? 'New' : 'جديد',
+		add_query_arg( 'orderby', 'date', $shop ),
+		$latest,
+		$en
+	);
+
+	kymeet_home_pair_collection(
+		'qs-offers',
+		$en ? 'Special offers' : 'عروضنا المميزة',
+		add_query_arg( 'kymeet_chip', 'feat', $shop ),
+		$sale,
+		$en
+	);
 
 	/* 16. Content video 2 */
 	if ( ! empty( $reels[1] ) ) {
@@ -799,6 +884,81 @@ function kymeet_render_home_app() {
 			window.addEventListener('scroll',onScroll,{passive:true});
 			onScroll();
 		}
+
+		/* Featured coverflow slider — centered, auto while visible, flip cards */
+		(function(){
+			var track=document.querySelector('.qs-feat__track[data-qs-feature="1"]');
+			if(!track) return;
+			var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var cards=[].slice.call(track.querySelectorAll('.qs-feat-card'));
+			var dots=[].slice.call(document.querySelectorAll('[data-qs-feat-dot]'));
+			if(cards.length<2) return;
+			var ms=parseInt(track.getAttribute('data-qs-auto-ms')||'3000',10)||3000;
+			var idx=0, onScreen=false, userPaused=false, timer=null;
+			var section=track.closest('.qs-sec--featured')||track.parentElement;
+			function setDot(i){
+				dots.forEach(function(d,k){ d.classList.toggle('is-on', k===i); });
+			}
+			function go(n, smooth){
+				idx=((n%cards.length)+cards.length)%cards.length;
+				var card=cards[idx];
+				if(!card) return;
+				var delta=card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+				/* center card in track viewport */
+				delta = delta - (track.clientWidth - card.clientWidth)/2;
+				if(Math.abs(delta)>1){
+					try{ track.scrollBy({left:delta, behavior: smooth===false?'auto':'smooth'}); }
+					catch(e){ track.scrollLeft += delta; }
+				}
+				setDot(idx);
+			}
+			function arm(){
+				if(timer){ clearInterval(timer); timer=null; }
+				if(reduce||!onScreen) return;
+				timer=setInterval(function(){
+					if(!userPaused&&!document.hidden&&onScreen) go(idx+1);
+				}, ms);
+			}
+			function disarm(){ if(timer){ clearInterval(timer); timer=null; } }
+			track.addEventListener('pointerenter', function(){ userPaused=true; });
+			track.addEventListener('pointerleave', function(){ userPaused=false; });
+			track.addEventListener('touchstart', function(){ userPaused=true; }, {passive:true});
+			track.addEventListener('touchend', function(){ setTimeout(function(){ userPaused=false; }, 2200); }, {passive:true});
+			track.addEventListener('scroll', function(){
+				var mid=track.getBoundingClientRect().left + track.clientWidth/2;
+				var best=0, bestDist=1e9;
+				cards.forEach(function(c,i){
+					var r=c.getBoundingClientRect();
+					var d=Math.abs((r.left+r.width/2)-mid);
+					if(d<bestDist){ bestDist=d; best=i; }
+				});
+				if(best!==idx){ idx=best; setDot(idx); }
+			}, {passive:true});
+			dots.forEach(function(d){
+				d.addEventListener('click', function(){
+					go(parseInt(d.getAttribute('data-qs-feat-dot'),10)||0);
+				});
+			});
+			document.addEventListener('click', function(e){
+				var btn=e.target.closest('[data-qs-flip]');
+				if(!btn) return;
+				var card=btn.closest('.qs-feat-card');
+				if(card) card.classList.toggle('is-flipped');
+			});
+			if('IntersectionObserver' in window){
+				var io=new IntersectionObserver(function(entries){
+					var e=entries[0];
+					onScreen=!!(e&&e.isIntersecting&&e.intersectionRatio>=0.45);
+					if(onScreen) arm(); else disarm();
+				},{threshold:[0,0.45,0.75]});
+				io.observe(section||track);
+			}else{ onScreen=true; arm(); }
+			document.addEventListener('visibilitychange', function(){
+				if(document.hidden) disarm(); else if(onScreen) arm();
+			});
+			go(0,false);
+		})();
+
 		/* Pair collection auto-slider: horizontal only; only the most-visible section runs */
 		(function(){
 			var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
