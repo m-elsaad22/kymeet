@@ -139,6 +139,8 @@ function kymeet_render_app_header() {
 	echo '</header>';
 	kymeet_render_search_panel();
 	kymeet_render_wish_panel();
+	kymeet_render_menu_panel();
+	kymeet_render_notify_panel();
 	?>
 	<script>
 	(function(){
@@ -186,6 +188,47 @@ function kymeet_render_wish_panel() {
 function kymeet_shop_chip_url( $args ) {
 	return add_query_arg( $args, kymeet_app_shop_url() );
 }
+
+
+function kymeet_render_menu_panel() {
+	$en   = kymeet_app_en();
+	$home = home_url( '/' );
+	$shop = kymeet_app_shop_url();
+	$acc  = kymeet_app_account_url();
+	echo '<div class="kapp-sheet kapp-menu" id="kapp-menu" hidden role="dialog" aria-modal="true" aria-labelledby="kapp-menu-title">';
+	echo '<div class="kapp-sheet__bar"><h2 id="kapp-menu-title">' . esc_html( $en ? 'Menu' : 'القائمة' ) . '</h2>';
+	echo '<button type="button" class="kapp-icon-btn" data-kapp-close aria-label="' . esc_attr( $en ? 'Close' : 'إغلاق' ) . '"><i class="fas fa-xmark"></i></button></div>';
+	echo '<nav class="kapp-menu__nav">';
+	$links = array(
+		array( $home, $en ? 'Home' : 'الرئيسية', 'fas fa-house' ),
+		array( $shop, $en ? 'Shop' : 'المتجر', 'fas fa-bag-shopping' ),
+		array( add_query_arg( 'kymeet_chip', 'feat', $shop ), $en ? 'Featured' : 'مختارات مميزة', 'fas fa-star' ),
+		array( home_url( '/shop-by-brand/' ), $en ? 'Shop by brand' : 'تسوق حسب البراند', 'fas fa-tags' ),
+		array( $acc, $en ? 'My account' : 'حسابي', 'fas fa-user' ),
+	);
+	foreach ( $links as $l ) {
+		echo '<a href="' . esc_url( $l[0] ) . '"><i class="' . esc_attr( $l[2] ) . '" aria-hidden="true"></i><span>' . esc_html( $l[1] ) . '</span></a>';
+	}
+	echo '</nav></div>';
+}
+
+function kymeet_render_notify_panel() {
+	$en = kymeet_app_en();
+	echo '<div class="kapp-sheet kapp-notify" id="kapp-notify" hidden role="dialog" aria-modal="true" aria-labelledby="kapp-notify-title">';
+	echo '<div class="kapp-sheet__bar"><h2 id="kapp-notify-title">' . esc_html( $en ? 'Notifications' : 'الإشعارات' ) . '</h2>';
+	echo '<button type="button" class="kapp-icon-btn" data-kapp-close aria-label="' . esc_attr( $en ? 'Close' : 'إغلاق' ) . '"><i class="fas fa-xmark"></i></button></div>';
+	echo '<ul class="kapp-notify__list">';
+	$items = array(
+		array( $en ? 'Cash on delivery available nationwide' : 'الدفع عند الاستلام متاح لجميع المحافظات', 'fas fa-truck' ),
+		array( $en ? 'New arrivals from RAYHAAN & GISSAH' : 'وصول جديد من RAYHAAN و GISSAH', 'fas fa-star' ),
+		array( $en ? 'Free shipping tips inside the cart' : 'نصائح الشحن المجاني داخل السلة', 'fas fa-gift' ),
+	);
+	foreach ( $items as $it ) {
+		echo '<li><i class="' . esc_attr( $it[1] ) . '" aria-hidden="true"></i><span>' . esc_html( $it[0] ) . '</span></li>';
+	}
+	echo '</ul></div>';
+}
+
 
 function kymeet_render_shop_chips() {
 	if ( ! function_exists( 'kymeet_store_active' ) || ! kymeet_store_active() ) {
@@ -328,69 +371,135 @@ function kymeet_render_app_footer() {
 	$shop = kymeet_app_shop_url();
 	$acc  = kymeet_app_account_url();
 	$home = home_url( '/' );
-	$addr = (string) get_option( 'company__adress' );
-	$mail = (string) get_option( 'admin_email' );
-	echo '<footer class="qs-foot">';
-	echo '<div class="qs-foot__grid">';
-	echo '<div><a class="qs-logo" href="' . esc_url( $home ) . '">KYM<i>E</i>ET</a>';
-	if ( $addr ) {
-		echo '<p>' . esc_html( $addr ) . '</p>';
-	} else {
-		echo '<p>' . esc_html( $en ? 'Nasr City, Cairo' : 'مكتب G2، 3 شارع مكرم عبيد، مدينة نصر' ) . '</p>';
+	$wa   = preg_replace( '/\D+/', '', (string) get_option( 'whatsapp_number' ) );
+	$phone_raw = (string) get_option( 'phonenumber' );
+	$phone = preg_replace( '/\D+/', '', $phone_raw );
+	if ( ! $phone && $wa ) {
+		$phone = $wa;
 	}
-	if ( $mail ) {
-		echo '<p><a href="mailto:' . esc_attr( $mail ) . '">' . esc_html( $mail ) . '</a></p>';
+	$phone_display = $phone_raw ? $phone_raw : ( $phone ? ( '+' . $phone ) : '' );
+	$ig = '';
+	$tt = '';
+	$social = get_option( 'social_footer_list' );
+	if ( is_array( $social ) ) {
+		foreach ( $social as $row ) {
+			$type = isset( $row['type'] ) ? strtolower( (string) $row['type'] ) : '';
+			$url  = isset( $row['url'] ) ? (string) $row['url'] : ( isset( $row['link'] ) ? (string) $row['link'] : '' );
+			if ( ! $url ) {
+				continue;
+			}
+			if ( ! $ig && false !== strpos( $type, 'insta' ) ) {
+				$ig = $url;
+			}
+			if ( ! $tt && false !== strpos( $type, 'tik' ) ) {
+				$tt = $url;
+			}
+		}
+	}
+	if ( ! $ig ) {
+		$ig = (string) get_option( 'instagram_url' );
+	}
+	if ( ! $tt ) {
+		$tt = (string) get_option( 'tiktok_url' );
+	}
+	$logo_word = 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-logo-word.webp';
+	$name = get_bloginfo( 'name' );
+	$alt  = $name ? $name : 'KYMEET';
+
+	$about_links = array(
+		array( $home, $en ? 'About us' : 'من نحن' ),
+		array( home_url( '/privacy-policy/' ), $en ? 'Privacy policy' : 'سياسة الخصوصية' ),
+		array( home_url( '/shipping/' ), $en ? 'Shipping & delivery' : 'الشحن والتوصيل' ),
+		array( home_url( '/returns/' ), $en ? 'Returns policy' : 'السياسات والاسترجاع' ),
+		array( get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/' ), $en ? 'Blog' : 'المدونة' ),
+	);
+	$support_links = array(
+		array( $acc, $en ? 'Track order' : 'تتبع الطلب' ),
+		array( home_url( '/faqs/' ), $en ? 'FAQ' : 'الأسئلة الشائعة' ),
+		array( home_url( '/contact/' ), $en ? 'Contact us' : 'اتصل بنا' ),
+	);
+
+	echo '<footer class="qs-foot qs-foot--qissa">';
+	echo '<div class="qs-foot__brand">';
+	echo '<img class="qs-foot__logo skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="180" height="52" decoding="async" data-no-lazy="1">';
+	echo '<p class="qs-foot__mark">KYMEET</p>';
+	echo '<p class="qs-foot__slogan">' . esc_html( $en ? 'A perfume for every moment' : 'لكل لحظة عطر يحكيها' ) . '</p>';
+	echo '</div>';
+
+	echo '<div class="qs-foot__social">';
+	if ( $tt ) {
+		echo '<a class="qs-foot__soc" href="' . esc_url( $tt ) . '" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>';
+	}
+	if ( $ig ) {
+		echo '<a class="qs-foot__soc" href="' . esc_url( $ig ) . '" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>';
+	}
+	if ( ! $tt && ! $ig ) {
+		echo '<a class="qs-foot__soc" href="' . esc_url( $home ) . '" aria-label="KYMEET"><i class="fab fa-instagram"></i></a>';
 	}
 	echo '</div>';
-	echo '<div><h5>' . esc_html( $en ? 'Shop' : 'المتجر' ) . '</h5><ul>';
-	echo '<li><a href="' . esc_url( $home ) . '">' . esc_html( $en ? 'Home' : 'الرئيسية' ) . '</a></li>';
-	echo '<li><a href="' . esc_url( $shop ) . '">' . esc_html( $en ? 'All perfumes' : 'كل العطور' ) . '</a></li>';
-	echo '<li><a href="' . esc_url( add_query_arg( 'kymeet_chip', 'feat', $shop ) ) . '">' . esc_html( $en ? 'Featured' : 'مميز' ) . '</a></li>';
-	echo '<li><a href="' . esc_url( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'gissah' ), $shop ) ) . '">GISSAH</a></li>';
-	echo '<li><a href="' . esc_url( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ) ) . '">IBRAQ</a></li>';
-	echo '</ul></div>';
-	echo '<div><h5>' . esc_html( $en ? 'Account' : 'حسابي' ) . '</h5><ul>';
-	echo '<li><button type="button" data-kapp-open="wish">' . esc_html( $en ? 'Favorites' : 'المفضلة' ) . '</button></li>';
-	echo '<li><button type="button" onclick="openCart()">' . esc_html( $en ? 'My cart' : 'سلتي' ) . '</button></li>';
-	echo '<li><a href="' . esc_url( $acc ) . '">' . esc_html( $en ? 'Orders' : 'طلباتي' ) . '</a></li>';
-	echo '</ul></div>';
-	echo '<div><h5>' . esc_html( $en ? 'Pay & ship' : 'الدفع والتوصيل' ) . '</h5><ul>';
-	echo '<li>' . esc_html( $en ? 'Cash on delivery' : 'الدفع عند الاستلام' ) . '</li>';
-	echo '<li>' . esc_html( $en ? 'Delivery in Egypt' : 'توصيل داخل مصر' ) . '</li>';
-	echo '<li>' . esc_html( $en ? 'Prices in EGP' : 'الأسعار بالجنيه' ) . '</li>';
-	echo '</ul></div>';
+
+	echo '<div class="qs-foot__contact">';
+	echo '<h5>' . esc_html( $en ? 'Contact us' : 'تواصل معنا' ) . '</h5>';
+	echo '<div class="qs-foot__contact-icons">';
+	if ( $wa ) {
+		echo '<a href="https://wa.me/' . esc_attr( $wa ) . '" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>';
+	}
+	if ( $phone ) {
+		echo '<a href="tel:' . esc_attr( $phone ) . '" aria-label="' . esc_attr( $en ? 'Call' : 'اتصال' ) . '"><i class="fas fa-phone"></i></a>';
+	}
 	echo '</div>';
-	echo '<div class="qs-foot__copy">© ' . esc_html( gmdate( 'Y' ) ) . ' KYMEET</div>';
+	if ( $phone_display ) {
+		echo '<a class="qs-foot__phone" href="tel:' . esc_attr( $phone ? $phone : $phone_display ) . '">' . esc_html( $phone_display ) . '</a>';
+	} elseif ( $wa ) {
+		echo '<a class="qs-foot__phone" href="https://wa.me/' . esc_attr( $wa ) . '" target="_blank" rel="noopener noreferrer">+' . esc_html( $wa ) . '</a>';
+	}
+	echo '</div>';
+
+	echo '<div class="qs-foot__acc">';
+	echo '<details class="qs-foot__details" open>';
+	echo '<summary><span>' . esc_html( $en ? 'About us' : 'معلومات عنا' ) . '</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>';
+	echo '<ul>';
+	foreach ( $about_links as $l ) {
+		echo '<li><a href="' . esc_url( $l[0] ) . '">' . esc_html( $l[1] ) . '</a></li>';
+	}
+	echo '</ul></details>';
+	echo '<details class="qs-foot__details">';
+	echo '<summary><span>' . esc_html( $en ? 'Customer service' : 'خدمة العملاء' ) . '</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>';
+	echo '<ul>';
+	foreach ( $support_links as $l ) {
+		echo '<li><a href="' . esc_url( $l[0] ) . '">' . esc_html( $l[1] ) . '</a></li>';
+	}
+	echo '</ul></details>';
+	echo '</div>';
+
+	echo '<div class="qs-foot__trust">';
+	echo '<span>' . esc_html( $en ? 'Safe shopping' : 'تسوق آمن' ) . '</span>';
+	echo '<div class="qs-foot__pay" aria-label="' . esc_attr( $en ? 'Payment methods' : 'طرق الدفع' ) . '">';
+	foreach ( array( 'Instapay', 'Etisalat Cash', 'Orange Cash', 'Vodafone Cash' ) as $pay ) {
+		echo '<b>' . esc_html( $pay ) . '</b>';
+	}
+	echo '</div></div>';
+
+	echo '<div class="qs-foot__meta">';
+	echo '<span class="qs-foot__dev">' . esc_html( $en ? 'Designed for KYMEET' : 'برمجة وتصميم KYMEET' ) . '</span>';
+	echo '<p class="qs-foot__copy">© ' . esc_html( gmdate( 'Y' ) ) . ' ' . esc_html( $alt ) . '. ' . esc_html( $en ? 'All rights reserved.' : 'جميع الحقوق محفوظة.' ) . '</p>';
+	echo '</div>';
 	echo '</footer>';
 }
 
+
 function kymeet_store_appnav() {
-	$en      = kymeet_app_en();
-	$home    = home_url( '/' );
-	$shop    = kymeet_app_shop_url();
-	$acc     = kymeet_app_account_url();
-	$fp      = is_front_page();
-	$is_shop = ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() );
-	$is_acc  = function_exists( 'is_account_page' ) && is_account_page();
-	$items   = array(
-		array( 'home', $home, 'fas fa-house', $en ? 'Home' : 'الرئيسية', $fp ),
-		array( 'search', '#kapp-search', 'fas fa-magnifying-glass', $en ? 'Search' : 'البحث', false ),
-		array( 'cart', '#kymeet-cart', 'fas fa-bag-shopping', $en ? 'Cart' : 'السلة', false ),
-		array( 'wish', '#kymeet-wish', 'fas fa-heart', $en ? 'Wish' : 'المفضلة', false ),
-		array( 'account', $acc, 'fas fa-user', $en ? 'Account' : 'حسابي', $is_acc ),
-	);
-	$out = '<nav class="appnav kapp-tabbar" aria-label="' . esc_attr( $en ? 'Main' : 'التنقل الرئيسي' ) . '">';
-	foreach ( $items as $i ) {
-		if ( 'cart' === $i[0] ) {
-			$attrs = ' href="#kymeet-cart" onclick="if(typeof openCart===\'function\'){openCart();}return false;"';
-			$out  .= '<a class="an-i an-i--cart' . ( $i[4] ? ' on' : '' ) . '"' . $attrs . '><i class="' . esc_attr( $i[2] ) . '" aria-hidden="true"></i><span>' . esc_html( $i[3] ) . '</span><b class="qs-badge-count" id="kappCartCount" data-qs-cartcount hidden>0</b></a>';
-			continue;
-		}
-		$attrs = 'home' === $i[0] || 'account' === $i[0]
-			? ' href="' . esc_url( $i[1] ) . '"'
-			: ' href="' . esc_attr( $i[1] ) . '" data-kapp-open="' . esc_attr( $i[0] ) . '"';
-		$out .= '<a class="an-i' . ( $i[4] ? ' on' : '' ) . '"' . $attrs . '><i class="' . esc_attr( $i[2] ) . '" aria-hidden="true"></i><span>' . esc_html( $i[3] ) . '</span></a>';
-	}
+	$en   = kymeet_app_en();
+	$home = home_url( '/' );
+	$fp   = is_front_page();
+	$out  = '<nav class="appnav kapp-tabbar qs-appnav" aria-label="' . esc_attr( $en ? 'Main' : 'التنقل الرئيسي' ) . '">';
+	$out .= '<a class="an-i" href="#kapp-menu" data-kapp-open="menu" aria-label="' . esc_attr( $en ? 'Menu' : 'القائمة' ) . '"><i class="fas fa-bars" aria-hidden="true"></i></a>';
+	$out .= '<a class="an-i an-i--bell" href="#kapp-notify" data-kapp-open="notify" aria-label="' . esc_attr( $en ? 'Notifications' : 'الإشعارات' ) . '"><i class="fas fa-bell" aria-hidden="true"></i><b class="qs-badge-count qs-badge-count--on" data-qs-notifycount>6</b></a>';
+	$out .= '<a class="an-i" href="#kapp-search" data-kapp-open="search" aria-label="' . esc_attr( $en ? 'Search' : 'بحث' ) . '"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></a>';
+	$out .= '<a class="an-i an-i--cart" href="#kymeet-cart" onclick="if(typeof openCart===\'function\'){openCart();}return false;" aria-label="' . esc_attr( $en ? 'Cart' : 'السلة' ) . '"><i class="fas fa-bag-shopping" aria-hidden="true"></i><b class="qs-badge-count" id="kappCartCount" data-qs-cartcount hidden>0</b></a>';
+	$out .= '<a class="an-i" href="#kymeet-wish" data-kapp-open="wish" aria-label="' . esc_attr( $en ? 'Wishlist' : 'المفضلة' ) . '"><i class="far fa-heart" aria-hidden="true"></i></a>';
+	$out .= '<a class="an-i an-i--home' . ( $fp ? ' on' : '' ) . '" href="' . esc_url( $home ) . '" aria-label="' . esc_attr( $en ? 'Home' : 'الرئيسية' ) . '"><i class="fas fa-house" aria-hidden="true"></i></a>';
 	$out .= '</nav>';
 	return $out;
 }
+

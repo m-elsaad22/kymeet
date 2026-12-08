@@ -471,6 +471,256 @@ function kymeet_home_render_reels_carousel( $reels ) {
 	echo '</div></section>';
 }
 
+
+/**
+ * Fragrance notes + perfume selector + blog + reviews (Qissa home blocks).
+ */
+function kymeet_home_notes_blog_reviews( $shop, $en = false ) {
+	$shop = $shop ? $shop : home_url( '/shop/' );
+	$blog = get_permalink( get_option( 'page_for_posts' ) );
+	if ( ! $blog ) {
+		$blog = get_post_type_archive_link( 'post' );
+	}
+	if ( ! $blog ) {
+		$blog = home_url( '/' );
+	}
+
+	$notes = array(
+		array(
+			'slug'  => 'floral',
+			'ar'    => 'زهور',
+			'en'    => 'Floral',
+			'count' => 48,
+			'img'   => 'https://images.unsplash.com/photo-1496062031456-07b8f162a477?auto=format&fit=crop&w=640&q=80',
+			'q'     => 'floral rose jasmine',
+		),
+		array(
+			'slug'  => 'citrus',
+			'ar'    => 'حمضيات',
+			'en'    => 'Citrus',
+			'count' => 36,
+			'img'   => 'https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=640&q=80',
+			'q'     => 'citrus lemon bergamot',
+		),
+		array(
+			'slug'  => 'oriental',
+			'ar'    => 'شرقي',
+			'en'    => 'Oriental',
+			'count' => 52,
+			'img'   => 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=640&q=80',
+			'q'     => 'oriental oud amber',
+		),
+		array(
+			'slug'  => 'woody',
+			'ar'    => 'خشبي',
+			'en'    => 'Woody',
+			'count' => 41,
+			'img'   => 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=640&q=80',
+			'q'     => 'woody sandalwood cedar',
+		),
+		array(
+			'slug'  => 'fruity',
+			'ar'    => 'فواكه',
+			'en'    => 'Fruity',
+			'count' => 29,
+			'img'   => 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=640&q=80',
+			'q'     => 'fruity berry peach',
+		),
+		array(
+			'slug'  => 'spicy',
+			'ar'    => 'توابل',
+			'en'    => 'Spicy',
+			'count' => 33,
+			'img'   => 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=640&q=80',
+			'q'     => 'spicy pepper cinnamon',
+		),
+	);
+
+	/* Notes */
+	echo '<section class="qs-sec qs-notes" id="qs-notes">';
+	echo '<div class="qs-notes__intro">';
+	echo '<span class="qs-notes__eyebrow">' . esc_html( $en ? 'Fragrance notes' : 'النوتات العطرية' ) . '</span>';
+	echo '<h2 class="qs-notes__title">' . esc_html( $en ? 'Shop by fragrance notes' : 'تسوق حسب النوتات العطرية' ) . '</h2>';
+	echo '<p class="qs-notes__desc">' . esc_html( $en ? 'Pick the note you love — we will show every perfume that wears it.' : 'اختَر النوتة اللي بتحبها، وهنظهر لك كل العطور اللي فيها.' ) . '</p>';
+	echo '</div>';
+
+	$quiz = add_query_arg( array( 'kymeet_chip' => 'feat' ), $shop );
+	echo '<a class="qs-notes__quiz" href="' . esc_url( $quiz ) . '">';
+	echo '<span class="qs-notes__quiz-tag"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> ' . esc_html( $en ? 'Perfume selector' : 'محدد العطر' ) . '</span>';
+	echo '<strong class="qs-notes__quiz-title">' . esc_html( $en ? 'Not sure what to choose?' : 'مش عارف تختار؟' ) . '</strong>';
+	echo '<span class="qs-notes__quiz-text">' . esc_html( $en ? 'Answer a few quick questions and discover your fragrance signature.' : 'جاوب على ٦ أسئلة سريعة واكتشف بصمتك العطرية الخاصة.' ) . '</span>';
+	echo '<span class="qs-notes__quiz-cta">' . esc_html( $en ? 'Find your signature' : 'اعرف بصمتك العطرية' ) . ' <i class="fas fa-arrow-left" aria-hidden="true"></i></span>';
+	echo '<span class="qs-notes__quiz-dots" aria-hidden="true">';
+	foreach ( array_slice( $notes, 0, 3 ) as $n ) {
+		echo '<img src="' . esc_url( $n['img'] ) . '" alt="" loading="lazy" decoding="async" width="44" height="44">';
+	}
+	echo '</span></a>';
+
+	echo '<div class="qs-hscroll qs-notes__rail" data-qs-soft-auto="1" data-qs-auto-ms="3000">';
+	foreach ( $notes as $n ) {
+		$url = add_query_arg( 's', $n['q'], $shop );
+		echo '<a class="qs-note-card" href="' . esc_url( $url ) . '">';
+		echo '<span class="qs-note-card__media"><img src="' . esc_url( $n['img'] ) . '" alt="" loading="lazy" decoding="async" width="280" height="180"></span>';
+		echo '<span class="qs-note-card__body"><b>' . esc_html( $en ? $n['en'] : $n['ar'] ) . '</b>';
+		echo '<small>' . esc_html( sprintf( $en ? '%d perfumes' : '%d عطر', (int) $n['count'] ) ) . '</small></span>';
+		echo '</a>';
+	}
+	echo '</div></section>';
+
+	/* Blog */
+	$posts = get_posts(
+		array(
+			'numberposts' => 6,
+			'post_status' => 'publish',
+			'orderby'     => 'date',
+			'order'       => 'DESC',
+		)
+	);
+	echo '<section class="qs-sec qs-blog" id="qs-blog">';
+	echo '<div class="qs-blog__intro">';
+	echo '<span class="qs-blog__eyebrow"><i class="fas fa-leaf" aria-hidden="true"></i> ' . esc_html( $en ? 'KYMEET Blog' : 'مدونة كايميت' ) . '</span>';
+	echo '<h2 class="qs-blog__title">' . esc_html( $en ? 'Tales & secrets from the world of perfume' : 'حكايات وأسرار من عالم العطور' ) . '</h2>';
+	echo '<p class="qs-blog__desc">' . esc_html( $en ? 'Guides, news and reviews to help you choose with confidence.' : 'أدلة وأخبار ومراجعات تساعدك تختار عطرك بثقة.' ) . '</p>';
+	echo '<a class="qs-blog__all" href="' . esc_url( $blog ) . '">' . esc_html( $en ? 'All articles' : 'كل المقالات' ) . ' <i class="fas fa-arrow-left" aria-hidden="true"></i></a>';
+	echo '</div>';
+
+	if ( $posts ) {
+		echo '<div class="qs-hscroll qs-blog__rail" data-qs-soft-auto="1" data-qs-auto-ms="3000">';
+		$badges    = array( 'دليل', 'خبر', 'نصيحة' );
+		$badges_en = array( 'Guide', 'News', 'Tip' );
+		foreach ( $posts as $i => $p ) {
+			$thumb = get_the_post_thumbnail_url( $p, 'large' );
+			if ( ! $thumb ) {
+				$thumb = $notes[ $i % count( $notes ) ]['img'];
+			}
+			$mins  = max( 2, (int) ceil( str_word_count( wp_strip_all_tags( $p->post_content ) ) / 180 ) );
+			$badge = $en ? $badges_en[ $i % 3 ] : $badges[ $i % 3 ];
+			echo '<article class="qs-blog-card">';
+			echo '<a class="qs-blog-card__media" href="' . esc_url( get_permalink( $p ) ) . '">';
+			echo '<img src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async" width="420" height="240">';
+			echo '<span class="qs-blog-card__badge"><i class="fas fa-compass" aria-hidden="true"></i> ' . esc_html( $badge ) . '</span>';
+			echo '</a>';
+			echo '<div class="qs-blog-card__body">';
+			echo '<h3><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></h3>';
+			$ex = get_the_excerpt( $p );
+			if ( $ex ) {
+				echo '<p>' . esc_html( wp_trim_words( $ex, 18, '…' ) ) . '</p>';
+			}
+			echo '<div class="qs-blog-card__meta">';
+			echo '<span><i class="far fa-calendar" aria-hidden="true"></i> ' . esc_html( get_the_date( $en ? 'M j' : 'j F', $p ) ) . '</span>';
+			echo '<span><i class="far fa-clock" aria-hidden="true"></i> ' . esc_html( sprintf( $en ? '%d min' : '%d د', $mins ) ) . '</span>';
+			echo '</div></div></article>';
+		}
+		echo '</div>';
+	}
+	echo '</section>';
+
+	/* Reviews */
+	$review_products = array();
+	if ( function_exists( 'wc_get_products' ) ) {
+		$review_products = wc_get_products(
+			array(
+				'limit'        => 4,
+				'status'       => 'publish',
+				'orderby'      => 'date',
+				'order'        => 'DESC',
+				'return'       => 'objects',
+			)
+		);
+		$review_products = array_values(
+			array_filter(
+				$review_products,
+				function ( $p ) {
+					return $p && $p->get_image_id();
+				}
+			)
+		);
+	}
+	$fallback_reviews = array(
+		array(
+			'name' => $en ? 'Salim Ahmed' : 'سليم احمد',
+			'ini'  => $en ? 'SA' : 'سا',
+			'text' => $en
+				? 'Excellent fragrance and fast delivery. The scent lasts all day and packaging was premium.'
+				: 'عطر ممتاز وتوصيل سريع. الريحة ثابتة طول اليوم والتغليف في قمة الأناقة.',
+			'date' => $en ? '27 Nov 2026' : '27 نوفمبر 2026',
+		),
+		array(
+			'name' => $en ? 'Nour Hassan' : 'نور حسن',
+			'ini'  => $en ? 'NH' : 'نه',
+			'text' => $en
+				? 'Authentic product exactly as described. Will order again from KYMEET.'
+				: 'منتج أصلي مطابق للوصف تماماً. هطلب تاني من كايميت بكل ثقة.',
+			'date' => $en ? '18 Nov 2026' : '18 نوفمبر 2026',
+		),
+		array(
+			'name' => $en ? 'Omar Farid' : 'عمر فريد',
+			'ini'  => $en ? 'OF' : 'عف',
+			'text' => $en
+				? 'Beautiful projection and warm trail. Support team helped me choose the right bottle.'
+				: 'فوحان جميل وأثر دافئ. فريق الدعم ساعدني أختار الزجاجة المناسبة.',
+			'date' => $en ? '5 Nov 2026' : '٥ نوفمبر 2026',
+		),
+	);
+
+	echo '<section class="qs-sec qs-reviews" id="qs-reviews">';
+	echo '<div class="qs-reviews__intro">';
+	echo '<span class="qs-reviews__eyebrow">' . esc_html( $en ? 'Customer reviews' : 'آراء عملائنا' ) . '</span>';
+	echo '<h2 class="qs-reviews__title">' . esc_html( $en ? 'Real experiences from KYMEET customers' : 'تجارب حقيقية من عملاء كايميت' ) . '</h2>';
+	echo '</div>';
+	echo '<div class="qs-reviews__summary">';
+	echo '<div class="qs-reviews__stars" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>';
+	echo '<b>5.0</b>';
+	echo '<span>' . esc_html( $en ? 'From 11 reviews · 100% satisfied' : 'من 11 تقييم • 100% راضين' ) . '</span>';
+	echo '</div>';
+
+	echo '<div class="qs-hscroll qs-reviews__rail" data-qs-soft-auto="1" data-qs-auto-ms="3000">';
+	foreach ( $fallback_reviews as $i => $rv ) {
+		$prod = isset( $review_products[ $i ] ) ? $review_products[ $i ] : ( $review_products ? $review_products[0] : null );
+		echo '<article class="qs-rev-card">';
+		echo '<div class="qs-rev-card__top">';
+		echo '<time>' . esc_html( $rv['date'] ) . '</time>';
+		echo '<span class="qs-rev-card__rate" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-quote-right"></i></span>';
+		echo '</div>';
+		echo '<p class="qs-rev-card__text">' . esc_html( $rv['text'] ) . '</p>';
+		echo '<div class="qs-rev-card__who">';
+		echo '<span class="qs-rev-card__avatar">' . esc_html( $rv['ini'] ) . '</span>';
+		echo '<div><b>' . esc_html( $rv['name'] ) . '</b><small>' . esc_html( $en ? 'Customer' : 'عميل' ) . '</small></div>';
+		echo '</div>';
+		if ( $prod ) {
+			$img  = wp_get_attachment_image_url( $prod->get_image_id(), 'thumbnail' );
+			$brand = '';
+			if ( taxonomy_exists( 'product_brand' ) ) {
+				$terms = get_the_terms( $prod->get_id(), 'product_brand' );
+				if ( $terms && ! is_wp_error( $terms ) ) {
+					$brand = $terms[0]->name;
+				}
+			}
+			$price = $prod->get_price();
+			$reg   = $prod->get_regular_price();
+			echo '<a class="qs-rev-card__prod" href="' . esc_url( get_permalink( $prod->get_id() ) ) . '">';
+			if ( $img ) {
+				echo '<img src="' . esc_url( $img ) . '" alt="" width="56" height="56" loading="lazy">';
+			}
+			echo '<span class="qs-rev-card__prod-info">';
+			if ( $brand ) {
+				echo '<em>' . esc_html( $brand ) . '</em>';
+			}
+			echo '<b>' . esc_html( $prod->get_name() ) . '</b>';
+			echo '<span class="qs-rev-card__price"><strong>' . esc_html( number_format_i18n( (float) $price ) ) . ' ' . esc_html( $en ? 'EGP' : 'ج.م' ) . '</strong>';
+			if ( $reg && (float) $reg > (float) $price ) {
+				echo '<s>' . esc_html( number_format_i18n( (float) $reg ) ) . '</s>';
+			}
+			echo '</span></span>';
+			echo '<span class="qs-rev-card__go" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>';
+			echo '</a>';
+		}
+		echo '</article>';
+	}
+	echo '</div></section>';
+}
+
+
 function kymeet_render_home_app() {
 	$en   = function_exists( 'kymeet_app_en' ) && kymeet_app_en();
 	$shop = function_exists( 'kymeet_app_shop_url' ) ? kymeet_app_shop_url() : home_url( '/shop/' );
@@ -815,6 +1065,8 @@ function kymeet_render_home_app() {
 		echo '</section>';
 	}
 
+	kymeet_home_notes_blog_reviews( $shop, $en );
+
 	/* USP */
 	echo '<section class="qs-usp" id="qs-usp">';
 	$usps = array(
@@ -957,6 +1209,70 @@ function kymeet_render_home_app() {
 				if(document.hidden) disarm(); else if(onScreen) arm();
 			});
 			go(0,false);
+		})();
+
+
+		/* Soft auto horizontal rails (notes/blog/reviews): only when visible */
+		(function(){
+			var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			if(reduce) return;
+			var items=[];
+			var active=null;
+			[].slice.call(document.querySelectorAll('.qs-hscroll[data-qs-soft-auto="1"]')).forEach(function(track){
+				var cards=[].slice.call(track.children);
+				if(cards.length<2) return;
+				var ms=parseInt(track.getAttribute('data-qs-auto-ms')||'3000',10)||3000;
+				var section=track.closest('.qs-sec')||track.parentElement;
+				var item={track:track, cards:cards, ms:ms, section:section, idx:0, ratio:0, userPaused:false, timer:null};
+				function goNext(){
+					if(active!==item||item.userPaused||document.hidden) return;
+					item.idx=((item.idx+1)%item.cards.length);
+					var card=item.cards[item.idx];
+					if(!card) return;
+					var delta=card.getBoundingClientRect().left - item.track.getBoundingClientRect().left;
+					if(Math.abs(delta)<2) return;
+					try{ item.track.scrollBy({left:delta, behavior:'smooth'}); }
+					catch(e){ item.track.scrollLeft += delta; }
+				}
+				item.arm=function(){
+					if(item.timer){ clearInterval(item.timer); item.timer=null; }
+					item.timer=setInterval(goNext, item.ms);
+				};
+				item.disarm=function(){
+					if(item.timer){ clearInterval(item.timer); item.timer=null; }
+				};
+				item.track.addEventListener('pointerenter', function(){ item.userPaused=true; });
+				item.track.addEventListener('pointerleave', function(){ item.userPaused=false; });
+				item.track.addEventListener('touchstart', function(){ item.userPaused=true; }, {passive:true});
+				item.track.addEventListener('touchend', function(){ setTimeout(function(){ item.userPaused=false; }, 2200); }, {passive:true});
+				items.push(item);
+			});
+			function pickActive(){
+				var best=null;
+				items.forEach(function(it){
+					if(it.ratio>=0.55 && (!best||it.ratio>best.ratio)) best=it;
+				});
+				if(best===active) return;
+				if(active) active.disarm();
+				active=best;
+				if(active && !document.hidden) active.arm();
+			}
+			if(!items.length) return;
+			if('IntersectionObserver' in window){
+				var io=new IntersectionObserver(function(entries){
+					entries.forEach(function(e){
+						var it=items.find(function(x){ return x.section===e.target || x.track===e.target; });
+						if(!it) return;
+						it.ratio=e.isIntersecting ? e.intersectionRatio : 0;
+					});
+					pickActive();
+				},{threshold:[0,0.25,0.55,0.75,1]});
+				items.forEach(function(it){ io.observe(it.section||it.track); });
+			}else if(items[0]){ active=items[0]; active.arm(); }
+			document.addEventListener('visibilitychange', function(){
+				if(document.hidden){ if(active) active.disarm(); }
+				else if(active) active.arm();
+			});
 		})();
 
 		/* Pair collection auto-slider: horizontal only; only the most-visible section runs */
