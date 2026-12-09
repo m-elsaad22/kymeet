@@ -22,8 +22,6 @@ function kymeet_brand_logo_map() {
 		'abdul-samad-al-qurashi'  => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-asq.webp',
 		'rasasi'                  => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/logo-rasasi-gold.webp',
 		'reef'                    => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-reef.webp',
-		'gissah'                  => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-rayhaan.webp',
-		'paris-corner'            => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/brand-afnan.webp',
 	);
 }
 
