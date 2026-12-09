@@ -451,22 +451,36 @@ body.elementor-editor-active .kapp-announce { z-index: 1; }
    KYMEET × QISSA visual parity patch (temporary campaign media)
    ============================================================ */
 
-/* Gold top ticker like Qissa */
+/* Gold top ticker like Qissa — compact height */
 body.kymeet-app .kapp-announce,
 body.kymeet-app .qs-top,
 body.kymeet-app .qs-ticker {
   background: #C9A35A !important;
   color: #fff !important;
-  padding: 9px 12px !important;
-  font-size: 12.5px !important;
+  min-height: 0 !important;
+  padding: 4px 12px !important;
+  font-size: 11.5px !important;
   font-weight: 500 !important;
   letter-spacing: .02em;
+  line-height: 1.25 !important;
   text-align: center;
   border: 0 !important;
 }
+body.kymeet-app .kapp-announce p,
+body.kymeet-app .qs-top p {
+  margin: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
 body.kymeet-app .kapp-announce a,
 body.kymeet-app .qs-top a { color: #fff !important; text-decoration: none; }
-body.kymeet-app .kapp-announce__x { color: rgba(255,255,255,.85) !important; }
+body.kymeet-app .kapp-announce__x {
+  color: rgba(255,255,255,.85) !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+}
 
 /* Header: clean white, centered logo emphasis */
 body.kymeet-app .kapp-hdr,
@@ -1627,10 +1641,10 @@ body.kymeet-app .qs-rev-card__go{
   width:34px;height:34px;border-radius:50%;background:#1f2937;color:#fff;display:grid;place-items:center;flex:none;
 }
 
-/* Footer Qissa gold */
+/* Footer Qissa gold — ends at copyright (no tall empty pad) */
 body.kymeet-app footer.qs-foot.qs-foot--qissa{
   background:linear-gradient(180deg,#c9a35a 0%,#b08d4b 100%)!important;
-  color:#fff;margin-top:8px;padding:36px 18px calc(110px + env(safe-area-inset-bottom,0px));
+  color:#fff;margin-top:8px;padding:28px 18px 14px;
   text-align:center;position:relative;overflow:hidden;
 }
 body.kymeet-app .qs-foot--qissa .qs-foot__grid{display:none}
@@ -1669,7 +1683,7 @@ body.kymeet-app .qs-foot__details a{
 }
 body.kymeet-app .qs-foot__trust{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;
-  max-width:560px;margin:0 auto 16px;padding:12px 14px;border-radius:16px;
+  max-width:560px;margin:0 auto 12px;padding:12px 14px;border-radius:16px;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);
 }
 body.kymeet-app .qs-foot__trust > span{color:#fff;font-weight:700;font-size:13px;padding-inline-end:12px;border-inline-end:1px solid rgba(255,255,255,.35)}
@@ -1678,12 +1692,12 @@ body.kymeet-app .qs-foot__pay b{
   display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 8px;border-radius:6px;
   background:rgba(255,255,255,.92);color:#5b4630;font-size:10px;font-weight:800;letter-spacing:.02em;
 }
-body.kymeet-app .qs-foot__meta{display:flex;flex-direction:column;align-items:center;gap:10px}
+body.kymeet-app .qs-foot__meta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:0 0 2px}
 body.kymeet-app .qs-foot__dev{
   display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);
   border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:700;
 }
-body.kymeet-app .qs-foot__copy{margin:0;color:rgba(255,255,255,.92);font-size:13px}
+body.kymeet-app .qs-foot__copy{margin:0;padding:0;color:rgba(255,255,255,.92);font-size:13px;line-height:1.35}
 
 /* Floating pill appnav — icon-only Qissa */
 body.kymeet-app .appnav.kapp-tabbar.qs-appnav,
@@ -1734,7 +1748,7 @@ body.kymeet-app .kapp-notify__list i{color:var(--qs-gold);margin-top:3px}
 
 @media(min-width:1024px){
   body.kymeet-app .appnav.kapp-tabbar{display:none!important}
-  body.kymeet-app footer.qs-foot.qs-foot--qissa{padding-bottom:48px}
+  body.kymeet-app footer.qs-foot.qs-foot--qissa{padding-bottom:18px}
   body.kymeet-app .qs-note-card{width:180px}
   body.kymeet-app .qs-blog-card{width:340px}
   body.kymeet-app .qs-rev-card{width:360px}
