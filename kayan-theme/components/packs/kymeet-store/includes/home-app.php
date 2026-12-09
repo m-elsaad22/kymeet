@@ -58,7 +58,8 @@ function kymeet_home_campaign_slides() {
 	$slides = array(
 		array(
 			'type'   => 'video',
-			'video'  => $u . 'kymeet-hero-video.mp4',
+			// Compressed local MP4 (~768KB @ 960×540). Avoid Instagram embeds for hero autoplay.
+			'video'  => $u . 'kymeet-hero-video-light.mp4',
 			'image'  => $u . 'kymeet-hero-musk-1536x857.jpg',
 			'url'    => $shop,
 			'brand'  => 'KYMEET',
