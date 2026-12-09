@@ -1,7 +1,13 @@
-<?php $ThemeTree = new ThemeTree;
-$ThemeTree->folderpath = str_replace('/*','',$ThemeTree->folderpath);
-$PathSaved = $ThemeTree->folderpath."Database/DB/*.*";
-$packsDB = glob($PathSaved);
-foreach ($packsDB as $pack) {
-	require($pack);
+<?php
+$kayan_db_tree = ( isset( $GLOBALS['ThemeTree'] ) && $GLOBALS['ThemeTree'] instanceof ThemeTree )
+	? $GLOBALS['ThemeTree']
+	: new ThemeTree();
+$kayan_db_folder = str_replace( '/*', '', $kayan_db_tree->folderpath );
+$PathSaved       = $kayan_db_folder . 'Database/DB/*.*';
+$packsDB         = glob( $PathSaved );
+if ( ! is_array( $packsDB ) ) {
+	$packsDB = array();
+}
+foreach ( $packsDB as $pack ) {
+	require $pack;
 }
