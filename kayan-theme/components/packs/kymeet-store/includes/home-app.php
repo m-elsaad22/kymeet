@@ -325,17 +325,27 @@ function kymeet_home_term_thumb( $term ) {
 	if ( ! $term instanceof WP_Term ) {
 		return '';
 	}
-	if ( 'product_cat' === $term->taxonomy ) {
-		$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
-		if ( $thumb_id ) {
+	$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+	if ( $thumb_id ) {
+		$url = wp_get_attachment_image_url( $thumb_id, 'large' );
+		if ( ! $url ) {
 			$url = wp_get_attachment_image_url( $thumb_id, 'woocommerce_thumbnail' );
-			if ( $url ) {
-				return $url;
-			}
+		}
+		if ( $url ) {
+			return $url;
 		}
 	}
 	$img = get_term_meta( $term->term_id, 'kymeet_brand_image', true );
-	return is_string( $img ) ? trim( $img ) : '';
+	if ( is_string( $img ) && trim( $img ) ) {
+		return trim( $img );
+	}
+	if ( function_exists( 'kymeet_brand_logo_map' ) ) {
+		$map = kymeet_brand_logo_map();
+		if ( ! empty( $map[ $term->slug ] ) ) {
+			return $map[ $term->slug ];
+		}
+	}
+	return '';
 }
 
 
@@ -929,13 +939,15 @@ function kymeet_render_home_app() {
 	echo '</div>';
 	echo '<div class="qs-brand-grid qs-brand-grid--3">';
 	foreach ( $shop_by_brand as $b ) {
-		$url = add_query_arg(
-			array(
-				'kymeet_chip'  => 'brand',
-				'kymeet_brand' => $b['slug'],
-			),
-			$shop
-		);
+		$url = function_exists( 'kymeet_brand_landing_url' )
+			? kymeet_brand_landing_url( $b['slug'] )
+			: add_query_arg(
+				array(
+					'kymeet_chip'  => 'brand',
+					'kymeet_brand' => $b['slug'],
+				),
+				$shop
+			);
 		echo '<a class="qs-brand-tile qs-brand-tile--qissa" href="' . esc_url( $url ) . '">';
 		echo '<span class="qs-brand-tile__logo">';
 		echo '<img class="skip-lazy" src="' . esc_url( $b['image'] ) . '" alt="' . esc_attr( $b['en'] ) . '" loading="lazy" decoding="async" data-no-lazy="1" width="120" height="120">';
@@ -952,7 +964,9 @@ function kymeet_render_home_app() {
 			continue;
 		}
 		$lab  = $brands[ $slug ];
-		$link = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
+		$link = function_exists( 'kymeet_brand_landing_url' )
+			? kymeet_brand_landing_url( $slug )
+			: add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
 		kymeet_home_pair_collection(
 			'qs-col-' . $slug,
 			$en ? ( $lab[0] . ' collection' ) : ( 'مجموعة ' . $lab[1] ),
@@ -963,9 +977,10 @@ function kymeet_render_home_app() {
 	}
 
 	/* 9. Category circles */
+	$perfumes_cat = function_exists( 'kymeet_cat_landing_url' ) ? kymeet_cat_landing_url( 'perfumes' ) : '';
 	$cats = array(
 		array( $en ? 'Incense burner' : 'مبخرة', 'Mabkhara', add_query_arg( 's', 'مبخر', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-mabkhara-1.webp' ),
-		array( $en ? 'Perfumes' : 'عطور', 'Perfume', add_query_arg( 'orderby', 'popularity', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-perfumes-1.webp' ),
+		array( $en ? 'Perfumes' : 'عطور', 'Perfume', $perfumes_cat ? $perfumes_cat : add_query_arg( 'orderby', 'popularity', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-perfumes-1.webp' ),
 		array( $en ? 'Bakhoor' : 'بخور', 'Bakhoor', add_query_arg( 's', 'بخور', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-bakhoor-1.webp' ),
 		array( $en ? 'Gift box' : 'بوكس', 'Box', add_query_arg( 's', 'بوكس', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-box-1.webp' ),
 		array( $en ? 'Beauty & Care' : 'العناية والجمال', 'Beauty & Care', add_query_arg( 's', 'عناية', $shop ), 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-beauty-1.webp' ),
@@ -984,15 +999,26 @@ function kymeet_render_home_app() {
 		echo '</span><span class="qs-cat__label"><b>' . esc_html( $c[0] ) . '</b><small>' . esc_html( $c[1] ) . '</small></span></a>';
 	}
 	echo '</div>';
-	echo '<div class="qs-cat-more-wrap"><a class="qs-more qs-more--fill" href="' . esc_url( $shop ) . '">' . esc_html( $en ? 'Show more' : 'عرض المزيد' ) . ' <i class="fas fa-chevron-down"></i></a></div>';
+	$cats_more = $perfumes_cat ? $perfumes_cat : home_url( '/shop-by-brand/' );
+	echo '<div class="qs-cat-more-wrap"><a class="qs-more qs-more--fill" href="' . esc_url( $cats_more ) . '">' . esc_html( $en ? 'Show more' : 'عرض المزيد' ) . ' <i class="fas fa-chevron-down"></i></a></div>';
 	echo '</section>';
 
 	/* 10. For Her / For Him */
+	$him_url = '';
+	$him_term = taxonomy_exists( 'product_cat' ) ? get_term_by( 'name', 'رجالي', 'product_cat' ) : false;
+	if ( $him_term && ! is_wp_error( $him_term ) ) {
+		$him_link = get_term_link( $him_term );
+		$him_url  = is_wp_error( $him_link ) ? '' : $him_link;
+	}
+	if ( ! $him_url ) {
+		$him_url = add_query_arg( 'kymeet_chip', 'men', $shop );
+	}
+	$her_url = add_query_arg( 'kymeet_chip', 'women', $shop );
 	echo '<section class="qs-gender" id="qs-gender">';
-	echo '<a class="qs-gender__card qs-gender__card--her" href="' . esc_url( add_query_arg( 'kymeet_chip', 'women', $shop ) ) . '">';
+	echo '<a class="qs-gender__card qs-gender__card--her" href="' . esc_url( $her_url ) . '">';
 	echo '<img src="' . esc_url( 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-her-1.webp' ) . '" alt="' . esc_attr( $en ? 'For Her' : 'لها' ) . '" loading="lazy" decoding="async">';
 	echo '<span class="screen-reader-text">' . esc_html( $en ? 'For Her' : 'لها' ) . '</span></a>';
-	echo '<a class="qs-gender__card qs-gender__card--him" href="' . esc_url( add_query_arg( 'kymeet_chip', 'men', $shop ) ) . '">';
+	echo '<a class="qs-gender__card qs-gender__card--him" href="' . esc_url( $him_url ) . '">';
 	echo '<img src="' . esc_url( 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/cat-him-1.webp' ) . '" alt="' . esc_attr( $en ? 'For Him' : 'له' ) . '" loading="lazy" decoding="async">';
 	echo '<span class="screen-reader-text">' . esc_html( $en ? 'For Him' : 'له' ) . '</span></a>';
 	echo '</section>';
@@ -1063,7 +1089,10 @@ function kymeet_render_home_app() {
 	$ibraq = kymeet_home_brand_rows( 'ibraq' );
 	$ibimg = ! empty( $ibraq[0]['image'] ) ? $ibraq[0]['image'] : ( $featured[0]['image'] ?? '' );
 	echo '<section class="qs-promo" id="qs-promo-ibraq">';
-	echo '<a class="qs-promo__banner" href="' . esc_url( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ) ) . '">';
+	$ibraq_url = function_exists( 'kymeet_brand_landing_url' )
+		? kymeet_brand_landing_url( 'ibraq' )
+		: add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop );
+	echo '<a class="qs-promo__banner" href="' . esc_url( $ibraq_url ) . '">';
 	if ( $ibimg ) {
 		echo '<img src="' . esc_url( $ibimg ) . '" alt="IBRAQ" loading="lazy">';
 	}
@@ -1071,7 +1100,7 @@ function kymeet_render_home_app() {
 	echo '<span class="qs-promo__inner">';
 	echo '<span class="qs-promo__mark"><b>IBRAQ</b><i></i><em>إبراق</em></span>';
 	echo '<span class="qs-promo__row"><strong>' . esc_html( $en ? 'IBRAQ (Ibrahim Al Qurashi)' : 'ابراق (ابراهيم القرشي)' ) . '</strong>';
-	echo kymeet_home_see_more( add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ), $en ); // phpcs:ignore
+	echo kymeet_home_see_more( $ibraq_url, $en ); // phpcs:ignore
 	echo '</span></span></a></section>';
 
 	/* 19. Content video 3 */
@@ -1086,7 +1115,7 @@ function kymeet_render_home_app() {
 		kymeet_home_pair_collection(
 			'qs-ibraq',
 			$en ? 'IBRAQ collection' : 'مجموعة إبراق',
-			add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ),
+			function_exists( 'kymeet_brand_landing_url' ) ? kymeet_brand_landing_url( 'ibraq' ) : add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => 'ibraq' ), $shop ),
 			$ibraq,
 			$en
 		);
@@ -1098,7 +1127,9 @@ function kymeet_render_home_app() {
 			continue;
 		}
 		$lab  = $brands[ $slug ];
-		$link = add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
+		$link = function_exists( 'kymeet_brand_landing_url' )
+			? kymeet_brand_landing_url( $slug )
+			: add_query_arg( array( 'kymeet_chip' => 'brand', 'kymeet_brand' => $slug ), $shop );
 		kymeet_home_pair_collection(
 			'qs-col-' . $slug . '-2',
 			$en ? ( $lab[0] . ' collection' ) : ( 'مجموعة ' . $lab[1] ),

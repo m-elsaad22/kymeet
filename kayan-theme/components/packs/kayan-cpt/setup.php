@@ -61,6 +61,9 @@ if ( ! function_exists( 'kayan_cpt_register' ) ) {
 			'rest_base'     => 'faqs',
 		) );
 
+		$brand_rewrite = ( class_exists( 'WooCommerce' ) )
+			? array( 'slug' => 'legacy-brand', 'with_front' => false )
+			: array( 'slug' => 'brand', 'with_front' => false );
 		register_taxonomy( 'perfume_brand', array( 'perfumes' ), array(
 			'labels'            => array(
 				'name'          => 'العلامات التجارية',
@@ -73,9 +76,10 @@ if ( ! function_exists( 'kayan_cpt_register' ) ) {
 			),
 			'hierarchical'      => false,
 			'public'            => true,
+			'publicly_queryable'=> ! class_exists( 'WooCommerce' ),
 			'show_admin_column' => true,
 			'show_in_rest'      => true,
-			'rewrite'           => array( 'slug' => 'brand', 'with_front' => false ),
+			'rewrite'           => $brand_rewrite,
 		) );
 		register_taxonomy( 'perfume_category', array( 'perfumes' ), array(
 			'labels'            => array(

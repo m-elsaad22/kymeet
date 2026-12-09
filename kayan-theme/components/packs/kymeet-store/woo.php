@@ -398,20 +398,50 @@ function kymeet_wc_tools_page() {
 
 # أرشيف المتجر / التصنيف / العلامة / الوسم بتصميم KYMEET (المحتوى من WooCommerce)
 function kymeet_wc_render_archive() {
-	$en    = kymeet_store_is_en();
-	$title = function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : '';
-	// phpcs:ignore WordPress.Security.NonceVerification
-	if ( isset( $_GET['kx_offers'] ) ) {
-		$title = $en ? 'Offers' : 'العروض';
+	$en   = kymeet_store_is_en();
+	$term = get_queried_object();
+	$is_term_landing = ( $term instanceof WP_Term )
+		&& in_array( $term->taxonomy, array( 'product_brand', 'product_cat' ), true );
+
+	if ( $is_term_landing && function_exists( 'kymeet_render_term_landing_hero' ) ) {
+		kymeet_render_term_landing_hero( $term );
+	} elseif ( function_exists( 'is_shop' ) && is_shop() && ! is_search() ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$chip = isset( $_GET['kymeet_chip'] ) ? sanitize_key( wp_unslash( $_GET['kymeet_chip'] ) ) : '';
+		if ( '' === $chip || 'all' === $chip ) {
+			if ( function_exists( 'kymeet_render_shop_directory' ) ) {
+				kymeet_render_shop_directory();
+			}
+		} else {
+			$title = function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : ( $en ? 'All products' : 'جميع المنتجات' );
+			// phpcs:ignore WordPress.Security.NonceVerification
+			if ( isset( $_GET['kx_offers'] ) ) {
+				$title = $en ? 'Offers' : 'العروض';
+			}
+			echo '<section class="kapp-shop-head"><div class="wrap">';
+			echo '<h1 class="kapp-shop-head__title">' . esc_html( $title ) . '</h1>';
+			echo '<p class="kapp-shop-head__crumb"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( $en ? 'Home' : 'الرئيسية' ) . '</a><span aria-hidden="true"> / </span><span>' . esc_html( $title ) . '</span></p>';
+			echo '</div></section>';
+		}
+	} else {
+		$title = function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification
+		if ( isset( $_GET['kx_offers'] ) ) {
+			$title = $en ? 'Offers' : 'العروض';
+		}
+		echo '<section class="kapp-shop-head"><div class="wrap">';
+		echo '<h1 class="kapp-shop-head__title">' . esc_html( $title ) . '</h1>';
+		echo '<p class="kapp-shop-head__crumb"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( $en ? 'Home' : 'الرئيسية' ) . '</a><span aria-hidden="true"> / </span><span>' . esc_html( $title ) . '</span></p>';
+		echo '</div></section>';
 	}
-	echo '<section class="kapp-shop-head"><div class="wrap">';
-	echo '<h1 class="kapp-shop-head__title">' . esc_html( $title ) . '</h1>';
-	echo '<p class="kapp-shop-head__crumb"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( $en ? 'Home' : 'الرئيسية' ) . '</a><span aria-hidden="true"> / </span><span>' . esc_html( $title ) . '</span></p>';
-	echo '</div></section>';
+
 	echo '<section class="sec kapp-shop-body"><div class="wrap"><div class="woocommerce kx-wc">';
 	echo kymeet_wc_filter_bar(); // phpcs:ignore
 	woocommerce_content();
 	echo '</div></div></section>';
+	if ( function_exists( 'kymeet_render_float_filter_bar' ) && ( $is_term_landing || ( function_exists( 'is_shop' ) && is_shop() ) ) ) {
+		kymeet_render_float_filter_bar();
+	}
 }
 
 # ═══ نوتات العطر (Top / Heart / Base) كتبويب في صفحة المنتج ═══

@@ -102,13 +102,15 @@ function kymeet_render_brands_bar() {
 	echo '<div class="qs-brands-bar__track">';
 	$loop = array_merge( $items, $items );
 	foreach ( $loop as $it ) {
-		$url = add_query_arg(
-			array(
-				'kymeet_chip'  => 'brand',
-				'kymeet_brand' => $it['slug'],
-			),
-			$shop
-		);
+		$url = function_exists( 'kymeet_brand_landing_url' )
+			? kymeet_brand_landing_url( $it['slug'] )
+			: add_query_arg(
+				array(
+					'kymeet_chip'  => 'brand',
+					'kymeet_brand' => $it['slug'],
+				),
+				$shop
+			);
 		echo '<a class="qs-brands-bar__item" href="' . esc_url( $url ) . '">';
 		echo '<img class="qs-brands-bar__img skip-lazy" src="' . esc_url( $it['image'] ) . '" alt="' . esc_attr( $it['name'] ) . '" loading="lazy" decoding="async" data-no-lazy="1" width="160" height="56">';
 		echo '</a>';
@@ -201,9 +203,9 @@ function kymeet_render_menu_panel() {
 	echo '<nav class="kapp-menu__nav">';
 	$links = array(
 		array( $home, $en ? 'Home' : 'الرئيسية', 'fas fa-house' ),
-		array( $shop, $en ? 'Shop' : 'المتجر', 'fas fa-bag-shopping' ),
+		array( home_url( '/shop-by-brand/' ), $en ? 'Brands' : 'البراندات', 'fas fa-tags' ),
+		array( function_exists( 'kymeet_cat_landing_url' ) && kymeet_cat_landing_url( 'perfumes' ) ? kymeet_cat_landing_url( 'perfumes' ) : $shop, $en ? 'Categories' : 'التصنيفات', 'fas fa-border-all' ),
 		array( add_query_arg( 'kymeet_chip', 'feat', $shop ), $en ? 'Featured' : 'مختارات مميزة', 'fas fa-star' ),
-		array( home_url( '/shop-by-brand/' ), $en ? 'Shop by brand' : 'تسوق حسب البراند', 'fas fa-tags' ),
 		array( $acc, $en ? 'My account' : 'حسابي', 'fas fa-user' ),
 	);
 	foreach ( $links as $l ) {
@@ -262,15 +264,18 @@ function kymeet_render_shop_chips() {
 			)
 		);
 		if ( ! is_wp_error( $terms ) ) {
+			$on_tax = ( function_exists( 'is_tax' ) && is_tax( $tax ) ) ? get_queried_object() : null;
 			foreach ( $terms as $term ) {
-				$on  = ( $brand === $term->slug ) ? ' on' : '';
-				$url = add_query_arg(
-					array(
-						'kymeet_chip'  => 'brand',
-						'kymeet_brand' => $term->slug,
-					),
-					$base
-				);
+				$on  = ( $brand === $term->slug || ( $on_tax instanceof WP_Term && (int) $on_tax->term_id === (int) $term->term_id ) ) ? ' on' : '';
+				$url = function_exists( 'kymeet_brand_landing_url' )
+					? kymeet_brand_landing_url( $term->slug )
+					: add_query_arg(
+						array(
+							'kymeet_chip'  => 'brand',
+							'kymeet_brand' => $term->slug,
+						),
+						$base
+					);
 				$out .= '<a class="kapp-chip' . $on . '" role="tab" href="' . esc_url( $url ) . '">' . esc_html( $term->name ) . '</a>';
 			}
 		}
