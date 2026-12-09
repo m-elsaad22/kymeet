@@ -8,20 +8,13 @@ function kymeet_home_query( $extra = array() ) {
 	if ( ! function_exists( 'kymeet_wc_active' ) || ! kymeet_wc_active() ) {
 		return array();
 	}
-	$cache_key = 'kymeet_hq_' . md5( wp_json_encode( $extra ) );
-	$cached    = get_transient( $cache_key );
-	if ( is_array( $cached ) ) {
-		return $cached;
-	}
 	$q = new WP_Query(
 		array_merge(
 			array(
-				'post_type'              => 'product',
-				'post_status'            => 'publish',
-				'posts_per_page'         => 12,
-				'no_found_rows'          => true,
-				'update_post_meta_cache' => true,
-				'update_post_term_cache' => true,
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'posts_per_page' => 12,
+				'no_found_rows'  => true,
 			),
 			$extra
 		)
@@ -33,48 +26,43 @@ function kymeet_home_query( $extra = array() ) {
 		}
 	}
 	wp_reset_postdata();
-	set_transient( $cache_key, $rows, 5 * MINUTE_IN_SECONDS );
 	return $rows;
 }
 
-/**
- * Bust short-lived homepage product query cache when catalog changes.
- */
-function kymeet_home_query_bust_cache() {
-	global $wpdb;
-	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_kymeet_hq_%' OR option_name LIKE '_transient_timeout_kymeet_hq_%'" );
-}
-add_action( 'save_post_product', 'kymeet_home_query_bust_cache' );
-add_action( 'woocommerce_update_product', 'kymeet_home_query_bust_cache' );
-add_action( 'woocommerce_new_product', 'kymeet_home_query_bust_cache' );
 
 /**
- * Campaign hero slides (Qissa-style). Prefer compressed frames; video loads on play.
+ * Temporary campaign hero slides (Qissa-style) until store uploads own creatives.
+ * Replace URLs in Appearance > Customize or by editing this array.
  */
 function kymeet_home_campaign_slides() {
 	$shop = function_exists( 'kymeet_app_shop_url' ) ? kymeet_app_shop_url() : home_url( '/shop/' );
-	// Prefer ~1536w hero frames (~230KB) over -scaled 2560w (~500KB+). Video stays poster-first.
-	$u = 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/';
+	// KYMEET campaign media (Media Library) — video + banners, Qissa-style full-bleed hero.
 	$slides = array(
 		array(
 			'type'   => 'video',
-			// Compressed local MP4 (~768KB @ 960×540). Avoid Instagram embeds for hero autoplay.
-			'video'  => $u . 'kymeet-hero-video-light.mp4',
-			'image'  => $u . 'kymeet-hero-musk-1536x857.jpg',
+			'video'  => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-video.mp4',
+			'image'  => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-musk-scaled.jpg',
 			'url'    => $shop,
 			'brand'  => 'KYMEET',
 			'title'  => 'عطور كيميت',
 		),
 		array(
 			'type'  => 'image',
-			'image' => $u . 'kymeet-hero-offers-1536x857.jpg',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-musk-scaled.jpg',
+			'url'   => $shop,
+			'brand' => 'KYMEET',
+			'title' => 'توزيعات مسك كيميت',
+		),
+		array(
+			'type'  => 'image',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-offers-scaled.jpg',
 			'url'   => $shop,
 			'brand' => 'KYMEET',
 			'title' => 'عروض كُميت',
 		),
 		array(
 			'type'  => 'image',
-			'image' => $u . 'kymeet-hero-desert-1536x857.jpg',
+			'image' => 'https://kymeet-perfumes.com/wp-content/uploads/2026/12/kymeet-hero-desert-scaled.jpg',
 			'url'   => $shop,
 			'brand' => 'KYMEET',
 			'title' => 'فقط في كيميت',
@@ -243,7 +231,7 @@ function kymeet_home_pair_collection( $id, $title, $link, $rows, $en = false ) {
 	if ( $title ) {
 		kymeet_home_sec_head( $title, $link, $en );
 	}
-	kymeet_home_rail( 'qs-rail-' . $id, $rows, 6, 'qs-rail--pair' );
+	kymeet_home_rail( 'qs-rail-' . $id, $rows, 8, 'qs-rail--pair' );
 	echo '</section>';
 }
 
@@ -813,15 +801,11 @@ function kymeet_render_home_app() {
 			echo '<a class="qs-hero__slide' . ( 0 === $i ? ' is-on' : '' ) . ( 'video' === $type ? ' qs-hero__slide--video' : '' ) . '" href="' . esc_url( $href ) . '" data-qs-type="' . esc_attr( $type ) . '">';
 			echo '<span class="qs-hero__media">';
 			if ( 'video' === $type && $video ) {
-				// Poster paints first; ~7.5MB MP4 loads only when the slide actually plays.
-				echo '<video class="qs-hero__video" muted playsinline preload="none"';
+				echo '<video class="qs-hero__video" muted playsinline preload="' . ( 0 === $i ? 'auto' : 'metadata' ) . '"';
 				if ( $img ) {
 					echo ' poster="' . esc_url( $img ) . '"';
 				}
-				echo ' data-qs-src="' . esc_url( $video ) . '"></video>';
-				if ( $img ) {
-					echo '<img class="qs-hero__img qs-hero__img--poster skip-lazy" src="' . esc_url( $img ) . '" alt="' . esc_attr( $title ) . '" loading="' . ( 0 === $i ? 'eager' : 'lazy' ) . '" decoding="async" data-no-lazy="1" data-skip-lazy="1">';
-				}
+				echo '><source src="' . esc_url( $video ) . '" type="video/mp4"></video>';
 			} elseif ( $img ) {
 				echo '<img class="qs-hero__img skip-lazy" src="' . esc_url( $img ) . '" alt="' . esc_attr( $title ) . '" loading="' . ( 0 === $i ? 'eager' : 'lazy' ) . '" decoding="async" data-no-lazy="1" data-skip-lazy="1">';
 			}
@@ -1194,32 +1178,13 @@ function kymeet_render_home_app() {
 			var IMAGE_MS=3000;
 			function clearTimer(){ if(t){clearTimeout(t); t=null;} }
 			function activeVideo(){ return slides[i] ? slides[i].querySelector('video') : null; }
-			function ensureVideoSrc(v){
-				if(!v) return;
-				var src=v.getAttribute('data-qs-src');
-				if(!src) return;
-				if(!v.getAttribute('src') && !v.querySelector('source')){
-					v.setAttribute('src', src);
-					try{v.load()}catch(e){}
-				}
-			}
 			function syncVideo(active){
 				slides.forEach(function(s,k){
 					var v=s.querySelector('video');
 					if(!v) return;
 					v.onended=null;
 					if(k===active){
-						ensureVideoSrc(v);
-						var poster=s.querySelector('.qs-hero__img--poster');
-						try{
-							v.currentTime=0;
-							var p=v.play();
-							if(p&&p.then){
-								p.then(function(){ if(poster) poster.style.display='none'; }).catch(function(){});
-							}else if(poster){
-								poster.style.display='none';
-							}
-						}catch(e){}
+						try{v.currentTime=0;var p=v.play(); if(p&&p.catch)p.catch(function(){})}catch(e){}
 					}else{
 						try{v.pause()}catch(e){}
 					}

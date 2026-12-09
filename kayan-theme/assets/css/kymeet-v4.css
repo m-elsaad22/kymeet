@@ -545,15 +545,6 @@ body.kymeet-app .qs-hero__video {
   background: #111;
   pointer-events: none;
 }
-body.kymeet-app .qs-hero__slide--video .qs-hero__media {
-  position: relative;
-}
-body.kymeet-app .qs-hero__img--poster {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
 body.kymeet-app .qs-hero__slide--video .qs-hero__copy {
   text-shadow: 0 2px 16px rgba(0,0,0,.55);
 }

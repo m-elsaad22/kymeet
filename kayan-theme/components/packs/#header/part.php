@@ -37,14 +37,17 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 
 		do_action('BeforeWPHead');
 
-		# RUKN v3 FONTS — Cairo + Tajawal (legacy only; KYMEET uses local IBM Plex)
+		# RUKN v3 FONTS — Cairo + Tajawal
+		echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
+		echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
 		if ( ! $kymeet_mode ) {
-			echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
-			echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
-			echo '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">';
+		echo '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">';
 		}
 
 		# ═══ v1.4.2: تحميل Font Awesome بلا اعتماد على jQuery ═══
+		# كان يُحمَّل عبر data-loader-href الذي يحتاج jQuery ليحوّله إلى href؛
+		# أي فشل/تأخّر في jQuery أو الكاش = كل الأيقونات مربعات فارغة.
+		# النمط أدناه غير حاجب للعرض ويعمل بلا JS إطلاقاً، مع بديل داخل noscript.
 		$yc__fa_url = get_template_directory_uri().'/components/styles/FontAwesome/css/all.min.css';
 		echo '<link rel="stylesheet" href="'.esc_url( $yc__fa_url ).'" />';
 		echo '<link rel="stylesheet" href="'.esc_url( get_template_directory_uri().'/components/styles/fa-free-fixes.css?v=1.4.26' ).'" />';
@@ -74,6 +77,9 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 		echo $kayan_wp_head;
 
 
+		if ( $kymeet_mode ) {
+			echo '<link rel="stylesheet" href="' . esc_url( $this->StylesURL . 'FontAwesome/css/all.min.css' ) . '">';
+		}
 		$Styles['forms'] = 'forms.css';
 
        	$ips = ( is_array( get_option( "open_css" ) ) ) ? get_option( "open_css" ) : array();
@@ -89,13 +95,26 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 		}
 
 		if( isset( $ips[ $_SERVER['REMOTE_ADDR'] ]) ) {
-			if ( ! $kymeet_mode ) {
-				echo '<style>';
-					$this->Part('fonts');
-				echo '</style>';
-			}
+			echo '<style>';
+				$this->Part('fonts');
+			echo '</style>';
 			if ( $kymeet_mode ) {
-				// Store CSS already enqueued once via Enqueues/setup.php (wp_head above).
+				$assets_uri = get_template_directory_uri() . '/assets/css/';
+				echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'tokens.css?v=' . filemtime( get_template_directory() . '/assets/css/tokens.css' ) ) . '" />';
+				echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'typography.css?v=' . filemtime( get_template_directory() . '/assets/css/typography.css' ) ) . '" />';
+				echo '<link rel="stylesheet" data-style-ajax="kymeet" type="text/css" href="'.$this->StylesURL.'kymeet.css?v='.filemtime( $this->StylesPath.'kymeet.css' ).'" />';
+				$kapp_css = $this->StylesPath . 'kymeet-app.css';
+				if ( is_readable( $kapp_css ) ) {
+					echo '<link rel="stylesheet" data-style-ajax="kymeet-app" type="text/css" href="' . esc_url( $this->StylesURL . 'kymeet-app.css?v=' . filemtime( $kapp_css ) ) . '" />';
+				}
+				$v4_css = get_template_directory() . '/assets/css/kymeet-v4.css';
+				if ( is_readable( $v4_css ) ) {
+					echo '<link rel="stylesheet" data-style-ajax="kymeet-v4" type="text/css" href="' . esc_url( $assets_uri . 'kymeet-v4.css?v=' . filemtime( $v4_css ) ) . '" />';
+				}
+				$qissa_fix = get_template_directory() . '/assets/css/kymeet-qissa-fix.css';
+				if ( is_readable( $qissa_fix ) ) {
+					echo '<link rel="stylesheet" data-style-ajax="kymeet-qissa-fix" type="text/css" href="' . esc_url( $assets_uri . 'kymeet-qissa-fix.css?v=' . filemtime( $qissa_fix ) ) . '" />';
+				}
 				$Styles = array();
 			}
 			if(isset($Styles)){
@@ -111,11 +130,29 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 			echo '<link rel="stylesheet" data-style-ajax="rukn-v3" type="text/css" href="'.$this->StylesURL.'rukn-v3.css?v='.rand().'" />';
 			}
 		}else{
-			if ( $kymeet_mode ) {
-				// Enqueues already printed tokens/typography/app/v4/qissa in wp_head — skip legacy kymeet.css + Alexandria/Jakarta fonts.
-			} else {
 		    echo '<style>';
 				$this->Part('fonts');
+				if ( $kymeet_mode ) {
+					$assets_uri = get_template_directory_uri() . '/assets/css/';
+					echo '</style>';
+					echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'tokens.css?v=' . filemtime( get_template_directory() . '/assets/css/tokens.css' ) ) . '" />';
+					echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'typography.css?v=' . filemtime( get_template_directory() . '/assets/css/typography.css' ) ) . '" />';
+					/* Link (do not inline) kymeet.css — inlining ~85KB blocks first paint. */
+					echo '<link rel="stylesheet" href="' . esc_url( $this->StylesURL . 'kymeet.css?v=' . filemtime( $this->StylesPath . 'kymeet.css' ) ) . '" />';
+					$kapp_css = $this->StylesPath . 'kymeet-app.css';
+					if ( is_readable( $kapp_css ) ) {
+						echo '<link rel="stylesheet" href="' . esc_url( $this->StylesURL . 'kymeet-app.css?v=' . filemtime( $kapp_css ) ) . '" />';
+					}
+					$v4_css = get_template_directory() . '/assets/css/kymeet-v4.css';
+					if ( is_readable( $v4_css ) ) {
+						echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'kymeet-v4.css?v=' . filemtime( $v4_css ) ) . '" />';
+					}
+					$qissa_fix = get_template_directory() . '/assets/css/kymeet-qissa-fix.css';
+					if ( is_readable( $qissa_fix ) ) {
+						echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'kymeet-qissa-fix.css?v=' . filemtime( $qissa_fix ) ) . '" />';
+					}
+					echo '<style>';
+				} else {
 				if(isset($Styles)){
 					foreach ($Styles as $skey => $meky) {
 		    			require ($this->StylesPath.$meky);
@@ -125,8 +162,8 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 		    	require ($this->StylesPath."/hover.css");
 		    	require ($this->StylesPath."/responsive.css");
 		    	require ($this->StylesPath."/rukn-v3.css");
+				}
 		    echo '</style>';
-			}
 		}
 
 		do_action('AfterWPHead');
