@@ -338,6 +338,37 @@ function kymeet_home_term_thumb( $term ) {
 	return is_string( $img ) ? trim( $img ) : '';
 }
 
+
+function kymeet_home_bestseller_rows() {
+	return kymeet_home_query(
+		array(
+			'posts_per_page' => 12,
+			'meta_key'       => 'total_sales',
+			'orderby'        => 'meta_value_num',
+			'order'          => 'DESC',
+		)
+	);
+}
+
+function kymeet_home_available_rows() {
+	return kymeet_home_query(
+		array(
+			'posts_per_page' => 12,
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+			),
+			'meta_query'     => array(
+				array(
+					'key'   => '_stock_status',
+					'value' => 'instock',
+				),
+			),
+		)
+	);
+}
+
+
 function kymeet_home_featured_rows() {
 	if ( ! taxonomy_exists( 'product_visibility' ) ) {
 		return array();
@@ -788,6 +819,37 @@ function kymeet_render_home_app() {
 		kymeet_render_brands_bar();
 	}
 
+	/* Primary product rails: Best Seller → Available → New Arrivals */
+	$best = function_exists( 'kymeet_home_bestseller_rows' ) ? kymeet_home_bestseller_rows() : array();
+	if ( ! $best ) {
+		$best = $featured ? $featured : $latest;
+	}
+	$available = function_exists( 'kymeet_home_available_rows' ) ? kymeet_home_available_rows() : array();
+	if ( ! $available ) {
+		$available = $latest;
+	}
+	kymeet_home_pair_collection(
+		'qs-bestsellers',
+		$en ? 'Best sellers' : 'الأكثر مبيعًا',
+		add_query_arg( 'orderby', 'popularity', $shop ),
+		$best,
+		$en
+	);
+	kymeet_home_pair_collection(
+		'qs-available',
+		$en ? 'Available products' : 'المنتجات المتاحة',
+		$shop,
+		$available,
+		$en
+	);
+	kymeet_home_pair_collection(
+		'qs-new-arrivals',
+		$en ? 'New arrivals' : 'الوافد الجديد',
+		add_query_arg( 'orderby', 'date', $shop ),
+		$latest,
+		$en
+	);
+
 	/* 5. Half-price / deals — Hersh-style 2-card auto slider */
 	kymeet_home_pair_collection(
 		'qs-deals',
@@ -961,13 +1023,7 @@ function kymeet_render_home_app() {
 		$en
 	);
 
-	kymeet_home_pair_collection(
-		'qs-new',
-		$en ? 'New' : 'جديد',
-		add_query_arg( 'orderby', 'date', $shop ),
-		$latest,
-		$en
-	);
+	/* New arrivals already shown near top as qs-new-arrivals — skip duplicate rail */
 
 	kymeet_home_pair_collection(
 		'qs-offers',
