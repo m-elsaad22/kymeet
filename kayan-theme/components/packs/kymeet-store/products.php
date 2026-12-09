@@ -442,17 +442,19 @@ function kymeet_store_hero_slider() {
 	return $out . '</div>';
 }
 
-# ═══ العلامات التجارية: صورة لكل علامة + كروت الرئيسية ═══
-add_action( 'perfume_brand_add_form_fields', 'kymeet_brand_field_add' );
-add_action( 'perfume_brand_edit_form_fields', 'kymeet_brand_field_edit' );
-add_action( 'created_perfume_brand', 'kymeet_brand_field_save' );
-add_action( 'edited_perfume_brand', 'kymeet_brand_field_save' );
+# ═══ العلامات التجارية: صورة لكل علامة + كروت الرئيسية (Woo product_brand + legacy) ═══
+foreach ( array( 'perfume_brand', 'product_brand' ) as $kymeet_brand_tax ) {
+	add_action( $kymeet_brand_tax . '_add_form_fields', 'kymeet_brand_field_add' );
+	add_action( $kymeet_brand_tax . '_edit_form_fields', 'kymeet_brand_field_edit' );
+	add_action( 'created_' . $kymeet_brand_tax, 'kymeet_brand_field_save' );
+	add_action( 'edited_' . $kymeet_brand_tax, 'kymeet_brand_field_save' );
+}
 add_action( 'admin_enqueue_scripts', 'kymeet_brand_assets' );
 
 function kymeet_brand_assets( $hook ) {
 	if ( in_array( $hook, array( 'edit-tags.php', 'term.php' ), true ) ) {
 		$s = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( $s && 'perfume_brand' === $s->taxonomy ) {
+		if ( $s && in_array( $s->taxonomy, array( 'perfume_brand', 'product_brand' ), true ) ) {
 			wp_enqueue_media();
 		}
 	}
@@ -461,7 +463,7 @@ function kymeet_brand_assets( $hook ) {
 function kymeet_brand_field_html( $val ) {
 	$h  = '<input type="text" id="kymeet_brand_image" name="kymeet_brand_image" value="' . esc_attr( $val ) . '" class="regular-text" placeholder="رابط الصورة أو رقمها"> ';
 	$h .= '<button type="button" class="button" id="kymeet_brand_pick">اختيار صورة</button>';
-	$h .= '<p class="description">تظهر داخل كارت العلامة في الصفحة الرئيسية. إن تُركت فارغة تُستخدم صورة أول عطر من العلامة.</p>';
+	$h .= '<p class="description">شعار البراند في الصفحة الرئيسية وصفحة البراند. الوصف القصير يُعدَّل من حقل «الوصف» أعلاه. إن تُركت الصورة فارغة تُستخدم صورة أول منتج.</p>';
 	$h .= '<script>document.getElementById("kymeet_brand_pick").addEventListener("click",function(){var f=wp.media({multiple:false});f.on("select",function(){document.getElementById("kymeet_brand_image").value=f.state().get("selection").first().toJSON().url});f.open()});</script>';
 	return $h;
 }

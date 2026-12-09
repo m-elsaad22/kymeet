@@ -935,7 +935,11 @@ function kymeet_render_home_app() {
 	echo '<div class="qs-brands-shop__head">';
 	echo '<a class="qs-brands-shop__arrow" href="' . esc_url( $brands_page ) . '" aria-label="' . esc_attr( $en ? 'Shop by brand' : 'تسوق حسب البراند' ) . '"><i class="fas fa-chevron-left" aria-hidden="true"></i></a>';
 	echo '<h2 class="qs-brands-shop__title">' . esc_html( $en ? 'Shop by Brand' : 'تسوق حسب البراند' ) . '</h2>';
-	echo '<p class="qs-brands-shop__sub">' . esc_html( $en ? 'Discover our selected collection from the finest perfume houses' : 'اكتشف مجموعتنا المختارة من أفخم دور العطور العالمية' ) . '</p>';
+	$brands_intro = function_exists( 'kymeet_app_content_get' ) ? kymeet_app_content_get( 'brands_intro_ar', 'brands_intro_en' ) : '';
+	if ( '' === $brands_intro ) {
+		$brands_intro = $en ? 'Discover our selected collection from the finest perfume houses' : 'اكتشف مجموعتنا المختارة من أفخم دور العطور العالمية';
+	}
+	echo '<p class="qs-brands-shop__sub">' . esc_html( $brands_intro ) . '</p>';
 	echo '</div>';
 	echo '<div class="qs-brand-grid qs-brand-grid--3">';
 	foreach ( $shop_by_brand as $b ) {

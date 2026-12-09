@@ -26,16 +26,18 @@ if ( ! function_exists( 'kayan_cpt_register' ) ) {
 	}
 
 	function kayan_cpt_register() {
+		$wc_on = class_exists( 'WooCommerce' );
 		register_post_type( 'perfumes', array(
 			'labels'        => kayan_cpt_labels( 'العطور', 'عطر' ),
-			'public'        => ! class_exists( 'WooCommerce' ),
-			'show_ui'       => ! class_exists( 'WooCommerce' ),
-			'has_archive'   => 'perfumes',
+			'public'        => ! $wc_on,
+			'show_ui'       => ! $wc_on,
+			'show_in_menu'  => ! $wc_on,
+			'has_archive'   => $wc_on ? false : 'perfumes',
 			'menu_position' => 5,
 			'menu_icon'     => 'dashicons-products',
 			'rewrite'       => array( 'slug' => 'perfume', 'with_front' => false ),
 			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes' ),
-			'show_in_rest'  => true,
+			'show_in_rest'  => ! $wc_on,
 			'rest_base'     => 'perfumes',
 		) );
 		register_post_type( 'reviews', array(
@@ -61,7 +63,7 @@ if ( ! function_exists( 'kayan_cpt_register' ) ) {
 			'rest_base'     => 'faqs',
 		) );
 
-		$brand_rewrite = ( class_exists( 'WooCommerce' ) )
+		$brand_rewrite = $wc_on
 			? array( 'slug' => 'legacy-brand', 'with_front' => false )
 			: array( 'slug' => 'brand', 'with_front' => false );
 		register_taxonomy( 'perfume_brand', array( 'perfumes' ), array(
@@ -75,10 +77,12 @@ if ( ! function_exists( 'kayan_cpt_register' ) ) {
 				'search_items'  => 'بحث في العلامات',
 			),
 			'hierarchical'      => false,
-			'public'            => true,
-			'publicly_queryable'=> ! class_exists( 'WooCommerce' ),
-			'show_admin_column' => true,
-			'show_in_rest'      => true,
+			'public'            => ! $wc_on,
+			'publicly_queryable'=> ! $wc_on,
+			'show_ui'           => ! $wc_on,
+			'show_in_menu'      => ! $wc_on,
+			'show_admin_column' => ! $wc_on,
+			'show_in_rest'      => ! $wc_on,
 			'rewrite'           => $brand_rewrite,
 		) );
 		register_taxonomy( 'perfume_category', array( 'perfumes' ), array(
@@ -92,9 +96,11 @@ if ( ! function_exists( 'kayan_cpt_register' ) ) {
 				'search_items'  => 'بحث في التصنيفات',
 			),
 			'hierarchical'      => true,
-			'public'            => true,
-			'show_admin_column' => true,
-			'show_in_rest'      => true,
+			'public'            => ! $wc_on,
+			'show_ui'           => ! $wc_on,
+			'show_in_menu'      => ! $wc_on,
+			'show_admin_column' => ! $wc_on,
+			'show_in_rest'      => ! $wc_on,
 			'rewrite'           => array( 'slug' => 'perfume-category', 'with_front' => false, 'hierarchical' => true ),
 		) );
 	}

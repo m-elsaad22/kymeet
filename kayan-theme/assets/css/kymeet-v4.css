@@ -1791,14 +1791,21 @@ body.kymeet-app .kapp-land__stage{position:relative;min-height:200px;aspect-rati
 body.kymeet-app .kapp-land__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(1.05)}
 body.kymeet-app .kapp-land__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(176,141,75,.12) 0%,rgba(60,45,20,.45) 100%);pointer-events:none}
 body.kymeet-app .kapp-land__overlay-title{position:relative;z-index:2;margin:0 16px 18px;color:#fff;font-size:clamp(26px,7vw,40px);font-weight:900;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.45);align-self:flex-end;width:100%;text-align:start}
-body.kymeet-app .kapp-land__badge{position:relative;z-index:2;margin-bottom:-36px;width:88px;height:88px;border-radius:999px;background:#fff;border:3px solid var(--qs-gold,#C9A35A);box-shadow:0 10px 28px rgba(176,141,75,.28);display:flex;align-items:center;justify-content:center;overflow:hidden}
+body.kymeet-app .kapp-land__badge{position:relative;z-index:2;margin-bottom:-28px;width:88px;height:88px;border-radius:999px;background:#fff;border:3px solid var(--qs-gold,#C9A35A);box-shadow:0 10px 28px rgba(176,141,75,.28);display:flex;align-items:center;justify-content:center;overflow:hidden}
 body.kymeet-app .kapp-land__badge img{width:72%;height:72%;object-fit:contain}
-body.kymeet-app .kapp-land__bar{background:var(--qs-gold,#C9A35A);color:#fff!important;padding:44px 16px 14px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-body.kymeet-app .kapp-land--brand .kapp-land__bar{padding-top:48px}
-body.kymeet-app .kapp-land__bar-title{margin:0;font-size:22px;font-weight:800;letter-spacing:.04em;color:#fff!important}
+/* Tall gold brand title bar removed — name lives in meta below the badge */
+body.kymeet-app .kapp-land__bar{display:none!important}
 body.kymeet-app .kapp-land-meta{background:#fff;padding:14px 0 8px;border-bottom:1px solid var(--qs-border)}
+body.kymeet-app .kapp-land-meta--brand{padding-top:36px;text-align:center}
 body.kymeet-app .kapp-land-meta .wrap{max-width:var(--qs-max);margin:0 auto;padding:0 16px}
-body.kymeet-app .kapp-land-meta__title{margin:0 0 6px;font-size:22px;font-weight:800}
+body.kymeet-app .kapp-land-meta__title{margin:0 0 6px;font-size:22px;font-weight:800;color:var(--qs-text,#111)}
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__title{
+  display:inline-block;margin:0 0 8px;padding:6px 16px;border-radius:999px;
+  background:var(--qs-gold,#C9A35A);color:#fff!important;font-size:15px;font-weight:800;letter-spacing:.04em
+}
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__crumb,
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__count,
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__desc{justify-content:center;text-align:center;margin-inline:auto}
 body.kymeet-app .kapp-land-meta__crumb{margin:0;font-size:12px;color:var(--qs-muted);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 body.kymeet-app .kapp-land-meta__crumb a{color:var(--qs-muted);text-decoration:none}
 body.kymeet-app .kapp-land-meta__crumb a:hover{color:var(--qs-gold)}

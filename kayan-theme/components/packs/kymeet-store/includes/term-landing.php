@@ -324,19 +324,14 @@ function kymeet_render_term_landing_hero( $term ) {
 	echo '<span class="kapp-land__shade" aria-hidden="true"></span>';
 	if ( $is_brand && $badge ) {
 		echo '<div class="kapp-land__badge"><img class="skip-lazy" src="' . esc_url( $badge ) . '" alt="' . esc_attr( $label ) . '" decoding="async" data-no-lazy="1" width="120" height="120"></div>';
-	} else {
+	} elseif ( ! $is_brand ) {
 		echo '<h1 class="kapp-land__overlay-title">' . esc_html( $label ) . '</h1>';
 	}
 	echo '</div>';
-	if ( $is_brand ) {
-		echo '<div class="kapp-land__bar"><h1 class="kapp-land__bar-title">' . esc_html( $label ) . '</h1></div>';
-	}
 	echo '</section>';
 
-	echo '<section class="kapp-land-meta"><div class="wrap">';
-	if ( ! $is_brand ) {
-		echo '<h1 class="kapp-land-meta__title">' . esc_html( $label ) . '</h1>';
-	}
+	echo '<section class="kapp-land-meta' . ( $is_brand ? ' kapp-land-meta--brand' : '' ) . '"><div class="wrap">';
+	echo '<h1 class="kapp-land-meta__title">' . esc_html( $label ) . '</h1>';
 	echo '<p class="kapp-land-meta__crumb">';
 	echo '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( $en ? 'Home' : 'الرئيسية' ) . '</a>';
 	echo '<span aria-hidden="true"> › </span>';

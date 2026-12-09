@@ -427,7 +427,11 @@ function kymeet_render_app_footer() {
 	echo '<footer class="qs-foot qs-foot--qissa">';
 	echo '<div class="qs-foot__brand">';
 	echo '<img class="qs-foot__logo skip-lazy" src="' . esc_url( $logo_word ) . '" alt="' . esc_attr( $alt ) . '" width="180" height="52" decoding="async" data-no-lazy="1">';
-	echo '<p class="qs-foot__slogan">' . esc_html( $en ? 'A perfume for every moment' : 'لكل لحظة عطر يحكيها' ) . '</p>';
+	$slogan = function_exists( 'kymeet_app_content_get' ) ? kymeet_app_content_get( 'footer_blurb_ar', 'footer_blurb_en' ) : '';
+	if ( '' === $slogan ) {
+		$slogan = $en ? 'A perfume for every moment' : 'لكل لحظة عطر يحكيها';
+	}
+	echo '<p class="qs-foot__slogan">' . esc_html( $slogan ) . '</p>';
 	echo '</div>';
 
 	$mail = (string) get_option( 'admin_email' );
