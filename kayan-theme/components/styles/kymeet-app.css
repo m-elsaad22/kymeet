@@ -92,9 +92,9 @@ body.kymeet-app footer:not(.kymeet-site-footer) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  padding: 8px 16px;
+  gap: 8px;
+  min-height: 0;
+  padding: 4px 12px;
   background: var(--bg-soft);
   color: var(--text);
   border-bottom: 1px solid var(--border);
@@ -1132,8 +1132,17 @@ body.kymeet-app.kymeet-shop .kapp-shop-body {
   padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
 }
 
-body.kymeet-app.kymeet-shop .kx-filters {
-  display: none;
+body.kymeet-app.kymeet-shop .kx-filters,
+body.kymeet-app.kymeet-land .kx-filters,
+body.kymeet-app .kx-wc > form.kx-filters {
+  display: none !important;
+}
+body.kymeet-app.kymeet-shop .kx-filters.is-open,
+body.kymeet-app.kymeet-land .kx-filters.is-open,
+body.kymeet-app .kx-wc > form.kx-filters.is-open {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 body.kymeet-app .kapp-main {

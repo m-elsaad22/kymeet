@@ -84,7 +84,9 @@ class ThemeTree {
 		}
 	}
 	public function Initialize() {
-		do_action('Initialize');
+		// WP-CLI / WP Toolkit can lose the functions.php global; re-bind before packs run.
+		$GLOBALS['ThemeTree'] = $this;
+		do_action( 'Initialize' );
 	}
 }
 $ThemeTree = new ThemeTree;

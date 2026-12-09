@@ -1,246 +1,1873 @@
-body.kymeet-app{--gold:#1A6BD8;--gold-600:#0F4CA8;--gold-400:#3D8AF0;--ivory:#F7FAFF;--cream:#F3F7FF;--tile-bg:#F4F8FF;--grad-gold-soft:linear-gradient(180deg,#F7FAFF,#E7F1FF)}
-body.kymeet-app,body.kymeet-app :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,li,small,b,strong,em,div,span):not(.fas):not(.far):not(.fab):not(.fa){font-family:var(--kapp-font-ui-ar,"IBM Plex Sans Arabic","Cairo",sans-serif)!important}
+/**
+ * KYMEET homepage — Qissa / Emarati Scents visual system
+ * Gold luxury (qissa1) + carousel density (emaratiscents). Keeps enqueue handle kymeet-v4.
+ */
+
+@font-face{font-family:ThmanyahSans;src:url("../fonts/thmanyah/ThmanyahSans-Regular-NTPOWdsf.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:ThmanyahSans;src:url("../fonts/thmanyah/ThmanyahSans-Medium-CPVv6aiC.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:ThmanyahSans;src:url("../fonts/thmanyah/ThmanyahSans-Bold-0Nuz4xF3.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:ThmanyahSans;src:url("../fonts/thmanyah/ThmanyahSans-Black-DLuMjaoT.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+
+body.kymeet-app{
+  --qs-gold:#C9A35A;
+  --qs-gold-dark:#B08D4B;
+  --qs-cream:#F7F7FA;
+  --qs-hero-grad:linear-gradient(135deg,#fdfcfb 0%,#e2d1c3 100%);
+  --qs-text:#111111;
+  --qs-muted:#6B7280;
+  --qs-border:#E5E7EB;
+  --qs-white:#FFFFFF;
+  --qs-radius:12px;
+  --qs-radius-lg:16px;
+  --qs-shadow:0 4px 15px rgba(0,0,0,.05);
+  --qs-shadow-lg:0 16px 32px rgba(0,0,0,.08);
+  --qs-max:1440px;
+  --gold:var(--qs-gold);
+  --gold-600:var(--qs-gold-dark);
+  --gold-400:#D4BD8A;
+  --ivory:var(--qs-cream);
+  --cream:#FBF8F3;
+  --tile-bg:#FAFAFA;
+  background:var(--qs-white);
+  color:var(--qs-text);
+}
+body.kymeet-app,body.kymeet-app :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,li,small,b,strong,em,div,span):not(.fas):not(.far):not(.fab):not(.fa):not(.fa-brands):not(.fa-solid):not(.fa-regular){
+  font-family:ThmanyahSans,var(--kapp-font-ui-ar,"IBM Plex Sans Arabic","Cairo",sans-serif)!important;
+}
 body.kymeet-app .woocommerce-store-notice,body.kymeet-app p.demo_store{display:none!important}
 body.kymeet-app .screen-reader-text,body.kymeet-app #cartCount{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 body.kymeet-app .kapp-brand__mark[hidden]{display:none!important}
-body.kymeet-app .btn-gold,body.kymeet-app .prod-actions .add{background:#0F4CA8!important;color:#fff!important;border-color:#0F4CA8!important}
-body.kymeet-home .kapp-main{max-width:1180px!important}
-body.kymeet-home .kapp-main>:not(.kymeet-v4){display:none!important}
-body.kymeet-home .kapp-main>.v4-mq{display:block!important}
-body.kymeet-app .kapp-hdr{display:flex;flex-direction:column;align-items:stretch;gap:0;height:auto;min-height:0;padding:0;background:#fff!important;border-bottom:1px solid rgba(15,76,168,.14)!important;position:sticky;top:0;z-index:60}
-.v4-hrow{display:flex;align-items:center;gap:12px;padding:10px 16px;width:100%}
-.v4-top{display:flex;justify-content:flex-end;align-items:center;gap:18px;min-height:36px;padding:6px 18px;background:#062A63;color:#fff;font-size:13px;font-weight:600;overflow:auto;white-space:nowrap}
-.v4-top a{color:#fff}
-.v4-hnav{display:flex;gap:18px;font-weight:700;font-size:14px;overflow:auto;white-space:nowrap;padding:4px 16px 10px;border-top:1px solid #eef3fb;scrollbar-width:none}
-.v4-hnav a{color:#0A1A3D;padding:8px 0;border-bottom:2px solid transparent;flex:none}
-.v4-hnav a:hover{color:#0F4CA8;border-bottom-color:#0F4CA8}
-.v4-search{flex:1;display:flex;align-items:center;gap:8px;height:46px;max-width:420px;border:1px solid #d5deee;border-radius:12px;padding:0 14px;background:#fff;min-width:140px;color:#5C6B8A}
-.v4-search:focus-within{border-color:#0F4CA8;box-shadow:0 0 0 3px rgba(15,76,168,.12)}
-.v4-search input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:#0A1A3D}
-.kapp-hdr__actions{display:flex;align-items:center;margin-inline-start:auto}
-.v4-act{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:68px;min-height:48px;padding:0 10px;background:none;border:0;border-inline-start:1px solid #e6eef8;color:#0A1A3D;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
-.v4-badge{position:absolute;top:0;inset-inline-end:6px;background:#0F4CA8;color:#fff;border-radius:9px;min-width:16px;height:16px;font-size:10px;line-height:16px;text-align:center;padding:0 4px}
-.v4-badge[hidden]{display:none!important}
-.kymeet-v4{padding:8px 16px 8px;color:#0A1A3D;max-width:1180px;margin:0 auto;min-width:0}
-.v4-hero__stage{border-radius:28px;background:radial-gradient(120% 140% at 100% 0%,#3D8AF0,#0F4CA8 46%,#062A63);color:#fff;box-shadow:0 24px 50px rgba(6,42,99,.18)}
-.v4-hero__view{position:relative;min-height:440px}
-.v4-slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:center;padding:36px 42px;opacity:0;visibility:hidden;transition:opacity .45s ease}
-.v4-slide.is-on{opacity:1;visibility:visible}
-.v4-kicker{letter-spacing:.42em;font-size:12px;font-weight:700;opacity:.85;margin:0 0 12px;color:rgba(255,255,255,.92)}
-.v4-hero__copy,.v4-hero__copy h2,.v4-hero__copy p,.v4-hero__copy .v4-kicker{color:#fff}
-.v4-hero__copy h2{margin:0;font-weight:800;font-size:clamp(22px,3.6vw,48px);line-height:1.2;max-width:none;color:#fff}
-.v4-hero__copy p{margin:14px 0 22px;max-width:42ch;color:rgba(255,255,255,.92);font-size:16px}
-.v4-btn,.v4-more{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:12px;font-weight:700}
-.v4-btn{background:#fff;color:#0A1A3D}
-.v4-hero__card{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;max-height:390px;background:#fff;color:#0A1A3D;border-radius:24px;padding:16px 16px 28px;text-align:center;box-sizing:border-box}
-.v4-hero__card img{max-height:230px;width:auto;max-width:100%;object-fit:contain}
-.v4-hero__card strong{margin-top:8px;letter-spacing:.02em;line-height:1.3;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v4-hero__card em{font-style:normal;color:#0F4CA8;font-weight:800;margin-top:4px;line-height:1.3}
-.v4-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#0F4CA8;border:0;z-index:2}
-.v4-prev{right:auto;left:calc(48% - 56px)}.v4-next{left:22px}
-.v4-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
-.v4-dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.55)}
-.v4-dots button.is-on{width:22px;background:#fff}
-.v4-cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;padding:26px 0 8px}
-.v4-cat{display:flex;flex-direction:column;align-items:center;gap:8px;color:#0A1A3D;text-align:center;font-size:13px;font-weight:700;min-width:0}
-.v4-cat b{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.v4-pod{position:relative;width:100%;max-width:112px;height:118px;display:grid;place-items:center}
-.v4-pod img,.v4-pod .v4-ph{position:relative;z-index:1;max-width:72%;max-height:92px;object-fit:contain}
-.v4-pod i{position:absolute;left:12%;right:12%;bottom:6px;height:16px;border-radius:50%;background:#0F4CA8;box-shadow:0 8px 0 rgba(15,76,168,.18);z-index:0}
-.v4-cat:hover .v4-pod img{transform:translateY(-4px)}
-.v4-spots{display:grid;gap:14px;margin-top:8px}
-.v4-spot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;min-height:210px;padding:22px;border-radius:22px;background:radial-gradient(120% 140% at 100% 0%,#5E9EF5,#1A6BD8 42%,#0B3A85);color:#fff;overflow:hidden}
-.v4-spot--flip{background:radial-gradient(120% 140% at 0% 0%,#3D8AF0,#12306B 52%,#0A1A3D)}
-.v4-spot img{max-height:180px;width:auto;max-width:100%;object-fit:contain;justify-self:center}
-/* Copy sits on the navy gradient — force white (global h1–h4 navy otherwise wins). */
-.v4-spot>div{background:transparent;color:#fff;border-radius:0;padding:0;box-shadow:none}
-.v4-spot small{letter-spacing:.18em;font-weight:700;opacity:1;color:#fff}
-.v4-spot h3{margin:8px 0 14px;font-size:clamp(22px,5.2vw,40px);line-height:1.15;overflow-wrap:anywhere;color:#fff}
-.v4-spot .v4-btn{background:#fff;color:#0A1A3D}
-.v4-bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-.v4-bag{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px;border-radius:18px 18px 28px 28px;background:#0F4CA8;color:#fff;box-shadow:0 10px 0 #062A63;font-weight:800}
-.v4-bag b{font-size:18px}
-.v4-bag small{font-weight:600;opacity:.85}
-.v4-modal{position:fixed;inset:0;z-index:90;background:rgba(5,16,40,.62);align-items:center;justify-content:center;padding:18px}
-body.kymeet-home .kapp-main>.v4-modal{display:none!important}
-body.kymeet-home .kapp-main>.v4-modal.is-on{display:flex!important}
-.v4-modal__card{width:min(420px,100%);border-radius:28px;padding:42px 24px 28px;text-align:center;color:#0A1A3D;background:linear-gradient(180deg,#F7FAFF 0%,#E7F1FF 55%,#D6E8FF 100%);position:relative;box-shadow:0 24px 60px rgba(0,0,0,.28);border:1px solid rgba(15,76,168,.16)}
-.v4-modal__card .v4-kicker{color:#0F4CA8}
-.v4-modal__card h2{margin:6px 0 10px;font-size:clamp(32px,8vw,46px);line-height:1.1;color:#0A1A3D}
-.v4-modal__card p{margin:0 0 18px;color:#33415C}
-.v4-modal__card .v4-btn{background:#0F4CA8;color:#fff}
-.v4-modal__x{position:absolute;top:12px;left:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(15,76,168,.12);color:#0A1A3D;cursor:pointer}
-.v4-strip{margin:18px 0 8px;border-radius:16px;background:linear-gradient(90deg,#062A63,#0F4CA8 55%,#3D8AF0);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px}
-.v4-strip h3,.v4-strip p{margin:0;color:#fff}
-.v4-strip h3{font-size:clamp(20px,2.4vw,30px);font-weight:700}
-.v4-strip p{margin:4px 0 0;opacity:.92}
-.v4-strip .v4-btn{background:#fff;color:#0A1A3D}
-.v4-mq{overflow:hidden;background:#F4F8FF;border-block:1px solid rgba(15,76,168,.12);color:#0A1A3D}
-.v4-mq__track{display:flex;gap:28px;width:max-content;animation:v4mq 32s linear infinite;padding:0 12px}
-.v4-mq span{font-weight:700;font-size:13px;padding:12px 0;white-space:nowrap}
-.v4-mq span:before{content:"·";margin-inline-end:28px;color:#0F4CA8}
-@keyframes v4mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
-.v4-sec{padding:34px 0 8px}
-.v4-sec--soft{background:#F4F8FF;border-radius:24px;padding:28px 18px;margin-top:18px}
-.v4-sec__h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
-.v4-sec h2,.v4-brand h2{margin:0;font-weight:800;font-size:clamp(28px,3vw,40px)}
-.v4-sec p,.v4-brand p{margin:4px 0 0;color:#5C6B8A;font-size:14px}
-.v4-more{border:1.5px solid #0A1A3D;color:#0A1A3D;background:#fff}
-.v4-more--light{border-color:#fff;color:#fff;background:transparent}
-.v4-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.v4-chips a{padding:8px 14px;border-radius:999px;border:1px solid rgba(15,76,168,.28);font-weight:700;color:#0A1A3D;background:#fff}
-.v4-chips a:hover{background:#0F4CA8;color:#fff;border-color:#0F4CA8}
-.v4-rail{position:relative;min-width:0;max-width:100%}
-.v4-track{display:flex;gap:14px;width:100%;max-width:100%;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
-.v4-track::-webkit-scrollbar{display:none}
-.v4-rail__btn{position:absolute;top:34%;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#0F4CA8;box-shadow:0 6px 16px rgba(6,42,99,.16);z-index:3;cursor:pointer}
-.v4-rail__btn.prev{right:-8px}.v4-rail__btn.next{left:-8px}
-.v4-card{position:relative;flex:0 0 210px;scroll-snap-align:start;background:#fff;border:1px solid rgba(15,76,168,.14);border-radius:18px;padding:10px 10px 14px;display:flex;flex-direction:column}
-.v4-moretile{align-items:center;justify-content:center;min-height:280px;font-weight:800;color:#0F4CA8;border-style:dashed}
-.v4-card__img{height:210px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#F4F8FF);border-radius:14px;overflow:hidden;position:relative;z-index:0;flex:0 0 auto}
-.v4-card__img img{max-height:180px;max-width:100%;object-fit:contain}
-.v4-ph{width:72px;height:120px;border-radius:16px;background:#E7F1FF}
-.v4-card__body{display:flex;flex-direction:column;gap:6px;padding-top:10px;flex:1;position:relative;z-index:1;background:#fff;border-radius:0 0 12px 12px;min-width:0}
-.v4-card__body>a{display:block;min-width:0;max-width:100%;overflow:hidden;text-decoration:none;color:inherit}
-.v4-card small{color:#0F4CA8;font-weight:700;letter-spacing:.08em;font-size:11px;line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.v4-card h3{margin:0;font-size:13px;line-height:1.3;min-height:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v4-card b{font-size:16px;line-height:1.3}
-.v4-add{margin-top:auto;height:40px;border-radius:10px;border:1px solid #0A1A3D;background:#fff;color:#0A1A3D;font-weight:700}
-.v4-add:hover{background:#0A1A3D;color:#fff}
-.v4-fav{position:absolute;top:16px;left:16px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#0A1A3D;z-index:2}
-.v4-fav.active{color:#0F4CA8}
-.v4-brand{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:22px;align-items:center;margin-top:22px;padding:26px;border-radius:24px;background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;min-width:0;max-width:100%;overflow:hidden}
-.v4-brand h2{color:#fff;letter-spacing:.08em}
-.v4-brand p{color:rgba(255,255,255,.88);margin:8px 0}
-.v4-bcount{display:block;margin-bottom:14px;font-weight:700}
-.v4-brand .v4-card{color:#0A1A3D}
-.v4-deals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.v4-deal{position:relative;overflow:hidden;min-height:220px;border-radius:22px;padding:22px;color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(96px,.8fr);grid-template-areas:"kicker media" "title media" "cta media";gap:8px 12px;align-items:center;background:radial-gradient(120% 140% at 100% 0%,#3D8AF0,#0F4CA8 50%,#062A63)}
-.v4-deal--deep{background:radial-gradient(120% 140% at 100% 0%,#2457B2,#0A1A3D 60%,#050E24)}
-.v4-deal>*{position:relative;z-index:1;min-width:0}
-.v4-deal small,.v4-deal h3{color:#fff}
-.v4-deal small{grid-area:kicker;letter-spacing:.16em;font-weight:700;opacity:.92;display:block}
-.v4-deal h3{grid-area:title;margin:0;font-size:clamp(18px,2.6vw,32px);max-width:none;line-height:1.25}
-.v4-deal .v4-btn{grid-area:cta;background:#fff;color:#0A1A3D;justify-self:start;margin-top:6px}
-.v4-brand__copy,.v4-brand__copy h2,.v4-brand__copy p,.v4-bcount{color:#fff}
-.v4-brand__copy p{color:rgba(255,255,255,.92)}
-.v4-foot h5,.v4-foot__copy,.v4-logo{color:#fff}
-.v4-card h3,.v4-card b{color:#0A1A3D}
-.v4-sec h2{color:#0A1A3D}
-.v4-bag,.v4-bag b,.v4-bag small{color:#fff}
-.v4-deal img{grid-area:media;position:static;inset:auto;height:auto;max-height:160px;width:auto;max-width:100%;object-fit:contain;justify-self:center;align-self:center}
-.v4-usp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 12px}
-.v4-usp article{display:flex;gap:12px;align-items:center;border:1px solid rgba(15,76,168,.16);border-radius:16px;padding:16px;background:#fff}
-.v4-usp i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#E7F1FF;color:#0F4CA8;flex:none}
-.v4-usp b{display:block}
-.v4-usp span{color:#5C6B8A;font-size:13px}
+body.kymeet-app .btn-gold,body.kymeet-app .prod-actions .add{background:var(--qs-gold)!important;color:#fff!important;border-color:var(--qs-gold)!important}
+
+/* Hide legacy kapp home chrome when Qissa home is active */
+body.kymeet-home .kapp-home-top,body.kymeet-home .kapp-pill-nav,body.kymeet-home .kapp-banner,body.kymeet-home .kapp-sec{display:none!important}
+
+/* ── Announce / top bar ── */
+.kapp-announce,.qs-top{
+  background:var(--qs-cream);color:var(--qs-muted);padding:8px 16px;font-size:13px;
+  display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;
+}
+.kapp-announce p{margin:0;flex:1}
+.kapp-announce__x{border:0;background:transparent;color:var(--qs-muted);cursor:pointer;font-size:16px}
+
+/* ── Sticky header (Qissa) ── */
+body.kymeet-app .kapp-hdr{
+  display:flex;flex-direction:column;align-items:stretch;gap:0;height:auto;min-height:0;padding:0;
+  background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--qs-border)!important;
+  position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:padding .35s ease,box-shadow .35s ease;
+}
+body.kymeet-app .kapp-hdr.is-scrolled{box-shadow:0 4px 30px rgba(0,0,0,.06);padding:0}
+.qs-hrow{display:flex;align-items:center;gap:14px;padding:14px 20px;width:100%;max-width:var(--qs-max);margin:0 auto;box-sizing:border-box}
+body.kymeet-app .kapp-hdr.is-scrolled .qs-hrow{padding:8px 20px}
+body.kymeet-app .kapp-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--qs-text);flex:none}
+body.kymeet-app .kapp-brand__img{width:auto;height:52px;max-width:140px;object-fit:contain;transition:height .35s ease}
+body.kymeet-app .kapp-hdr.is-scrolled .kapp-brand__img{height:40px}
+body.kymeet-app .kapp-brand__name{font-weight:900;font-size:22px;letter-spacing:.04em}
+.qs-search{flex:1;display:flex;align-items:center;gap:8px;height:44px;max-width:480px;border:1px solid var(--qs-border);border-radius:999px;padding:0 16px;background:var(--qs-cream);min-width:120px;color:var(--qs-muted)}
+.qs-search:focus-within{border-color:var(--qs-gold);background:#fff;box-shadow:0 0 0 3px rgba(201,163,90,.18)}
+.qs-search input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:var(--qs-text)}
+.kapp-hdr__actions{display:flex;align-items:center;margin-inline-start:auto;gap:4px}
+.qs-act{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:48px;padding:0 8px;background:none;border:0;color:var(--qs-text);font-size:11px;font-weight:600;text-decoration:none;cursor:pointer}
+.qs-act i{font-size:18px;color:var(--qs-text)}
+.qs-act:hover,.qs-act:hover i{color:var(--qs-gold)}
+.qs-badge-count{position:absolute;top:2px;inset-inline-end:8px;background:var(--qs-gold);color:#fff;border-radius:9px;min-width:16px;height:16px;font-size:10px;line-height:16px;text-align:center;padding:0 4px}
+.qs-badge-count[hidden]{display:none!important}
+.qs-hnav{display:flex;gap:22px;font-weight:600;font-size:14px;overflow:auto;white-space:nowrap;padding:0 20px 12px;max-width:var(--qs-max);margin:0 auto;width:100%;box-sizing:border-box;scrollbar-width:none}
+.qs-hnav::-webkit-scrollbar{display:none}
+.qs-hnav a{color:var(--qs-text);padding:6px 0;border-bottom:2px solid transparent;flex:none;text-decoration:none}
+.qs-hnav a:hover{color:var(--qs-gold);border-bottom-color:var(--qs-gold)}
+
+/* ── Main ── */
+.qs-main,.kapp-main.qs-main{max-width:none!important;padding:0!important;margin:0;width:100%}
+.qs-main img{max-width:100%;height:auto;display:block}
+.qs-muted{color:var(--qs-muted);padding:12px 16px}
+.qs-muted--on-dark{color:rgba(255,255,255,.75)}
+
+/* ── Buttons ── */
+.qs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.qs-btn--primary{background:var(--qs-gold);color:#fff}
+.qs-btn--primary:hover{background:var(--qs-gold-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(201,163,90,.35)}
+.qs-btn--ghost{background:transparent;color:var(--qs-text);border:1.5px solid rgba(17,17,17,.2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-btn--ghost:hover{border-color:var(--qs-gold);color:var(--qs-gold)}
+.qs-see-all{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--qs-text);text-decoration:none;white-space:nowrap;flex:none}
+.qs-see-all:hover{color:var(--qs-gold);opacity:.9}
+.qs-see-all--light{color:#fff}
+.qs-see-all--light:hover{color:#fff;opacity:.85}
+
+/* ── Hero (full-bleed cream — Qissa) ── */
+.qs-hero{position:relative;overflow:hidden;background:var(--qs-hero-grad);margin:0}
+.qs-hero__stage{position:relative;min-height:clamp(360px,62vw,640px);max-width:var(--qs-max);margin:0 auto}
+.qs-hero__slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px;padding:36px 28px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s ease;pointer-events:none}
+.qs-hero__slide.is-on{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
+.qs-hero__media{display:flex;align-items:center;justify-content:center;min-width:0;height:100%}
+.qs-hero__img,.qs-hero__media .qs-ph{max-height:min(480px,70vw);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 40px rgba(0,0,0,.12));animation:qsFloat 5.5s ease-in-out infinite}
+.qs-hero__copy{color:var(--qs-text);z-index:2;max-width:520px;min-width:0}
+.qs-hero__copy--solo{max-width:640px;margin:0 auto;text-align:center}
+.qs-hero__kicker{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.28em;color:var(--qs-gold);text-transform:uppercase}
+.qs-hero__title{margin:0;font-size:clamp(28px,5vw,64px);font-weight:900;line-height:1.12;color:var(--qs-text);max-width:100%}
+.qs-hero__desc{margin:14px 0 22px;font-size:clamp(14px,2.2vw,18px);color:var(--qs-muted);line-height:1.5;max-width:42ch}
+.qs-hero__cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qs-hero__arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--qs-text);box-shadow:var(--qs-shadow);cursor:pointer}
+.qs-hero__prev{inset-inline-start:12px}
+.qs-hero__next{inset-inline-end:12px}
+.qs-hero__dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+.qs-hero__dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(17,17,17,.25);cursor:pointer;padding:0}
+.qs-hero__dots button.is-on{width:22px;background:var(--qs-gold)}
+@keyframes qsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ── Category circles ── */
+.qs-cats{padding:28px 16px 8px;max-width:var(--qs-max);margin:0 auto}
+.qs-cats__scroll{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:22px;overflow-x:auto;padding:4px 4px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qs-cats__scroll::-webkit-scrollbar{display:none}
+@media(min-width:900px){.qs-cats__scroll{justify-content:center;flex-wrap:wrap;overflow:visible}}
+.qs-cat{display:flex;flex-direction:column;align-items:center;gap:10px;flex:0 0 auto;width:88px;text-decoration:none;color:var(--qs-text);font-weight:600;font-size:12px;text-align:center}
+.qs-cat__ring{width:84px;height:84px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.08);background:#fff;display:grid;place-items:center;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.qs-cat__ring img{width:100%;height:100%;object-fit:cover}
+.qs-cat__ring i{font-size:28px;color:var(--qs-gold)}
+.qs-cat:hover .qs-cat__ring{border-color:var(--qs-gold);transform:translateY(-5px);box-shadow:0 14px 28px rgba(201,163,90,.25)}
+.qs-cat:hover .qs-cat__label{color:var(--qs-gold)}
+.qs-cat__label{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+
+/* ── Brand marquee strip ── */
+.qs-brands{overflow:hidden;background:#111;color:#fff;border-block:1px solid #000;padding:0}
+.qs-brands__track{display:flex;gap:48px;width:max-content;animation:qsMarquee 28s linear infinite;padding:14px 20px}
+.qs-brands__item{font-weight:800;font-size:13px;letter-spacing:.18em;white-space:nowrap;color:#fff;text-decoration:none;opacity:.92}
+.qs-brands__item:hover{color:var(--qs-gold)}
+@keyframes qsMarquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+[dir=rtl] .qs-brands__track{animation-name:qsMarqueeRtl}
+@keyframes qsMarqueeRtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── Sections ── */
+.qs-sec{padding:36px 16px 12px;max-width:var(--qs-max);margin:0 auto}
+.qs-sec--soft{background:var(--qs-cream);border-radius:0;max-width:none;padding:36px max(16px,calc((100% - var(--qs-max))/2 + 16px)) 28px}
+.qs-sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.qs-sec__title{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800;color:var(--qs-text);line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip;max-width:none;flex:1;min-width:0}
+.qs-sec__sub{margin:6px 0 0;color:var(--qs-muted);font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52ch}
+
+/* ── Product card (Qissa + Emarati) ── */
+.qs-card{position:relative;background:#fff;border:1px solid #F0F1F2;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--qs-shadow);transition:transform .35s cubic-bezier(.175,.885,.32,1.275),box-shadow .35s ease;min-width:0}
+.qs-card:hover{transform:translateY(-6px);box-shadow:var(--qs-shadow-lg)}
+.qs-card__media{position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden}
+.qs-card__thumb{display:block;width:100%;height:100%}
+.qs-card__img,.qs-card__media .qs-ph{width:100%;height:100%;object-fit:contain;padding:12px;box-sizing:border-box;transition:transform .55s ease}
+.qs-card:hover .qs-card__img{transform:scale(1.04)}
+.qs-ph{display:block;background:linear-gradient(180deg,#fafafa,#f0ebe3)}
+.qs-badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;color:#fff;letter-spacing:.3px}
+.qs-badge--sale{background:linear-gradient(135deg,#ff416c,#ff4b2b);box-shadow:0 4px 10px rgba(255,75,43,.3)}
+.qs-badge--tag{background:linear-gradient(135deg,#11998e,#38ef7d)}
+.qs-card__wish{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#94a3b8;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.qs-card__wish:hover,.qs-card__wish.active{color:var(--qs-gold)}
+.qs-card__atc{position:absolute;left:12px;right:12px;bottom:-56px;z-index:2;height:42px;border:0;border-radius:10px;background:var(--qs-gold);color:#fff;font-weight:700;cursor:pointer;transition:bottom .35s ease;box-shadow:0 4px 15px rgba(201,163,90,.35)}
+.qs-card:hover .qs-card__atc{bottom:14px}
+.qs-card__body{padding:10px 10px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;background:#fff}
+.qs-card__vendor{font-size:11px;font-weight:800;text-transform:uppercase;color:#111;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-card__name{text-decoration:none;color:inherit;min-width:0}
+.qs-card__name h3{margin:0;font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--qs-text)}
+.qs-card__price{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;margin-top:4px}
+.qs-card__now{font-size:15px;font-weight:800;color:var(--qs-text);white-space:nowrap}
+.qs-card__now small{font-size:11px;font-weight:700}
+.qs-card__old{font-size:12px;color:#969696;white-space:nowrap}
+.qs-card--more{align-items:center;justify-content:center;min-height:280px;text-decoration:none;color:var(--qs-gold);font-weight:800;gap:8px;border-style:dashed;background:#fffaf2}
+.qs-card--more span{font-size:16px}
+
+/* Grid (Qissa density) */
+.qs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:600px){.qs-grid{gap:16px}}
+@media(min-width:900px){.qs-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(min-width:1200px){.qs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
+
+/* Horizontal rail (Emarati carousels) */
+.qs-rail{position:relative;min-width:0}
+.qs-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.qs-track::-webkit-scrollbar{display:none}
+.qs-track>.qs-card,.qs-track>.qs-card--more{flex:0 0 168px;scroll-snap-align:start}
+@media(min-width:768px){.qs-track>.qs-card,.qs-track>.qs-card--more{flex-basis:210px}}
+@media(min-width:1100px){.qs-track>.qs-card,.qs-track>.qs-card--more{flex-basis:240px}}
+.qs-rail__btn{position:absolute;top:38%;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.42);color:#fff;cursor:pointer;display:grid;place-items:center}
+.qs-rail__btn--prev{inset-inline-start:4px}
+.qs-rail__btn--next{inset-inline-end:4px}
+.qs-rail__btn:hover{background:rgba(0,0,0,.62)}
+
+/* Brand blocks */
+.qs-brand{margin:18px 12px;padding:22px 16px 10px;border-radius:18px;background:linear-gradient(135deg,var(--qs-b1,#1a1a1a),var(--qs-b2,#333));color:#fff;max-width:calc(var(--qs-max) - 24px);margin-inline:auto}
+.qs-brand__head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;padding:0 4px}
+.qs-brand__title{margin:0;font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:.06em;color:#fff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-brand__desc{margin:8px 0 0;color:rgba(255,255,255,.88);font-size:14px;max-width:42ch;line-height:1.4}
+.qs-brand__count{display:inline-block;margin-top:8px;font-weight:700;font-size:13px;opacity:.9}
+.qs-brand .qs-card{color:var(--qs-text)}
+.qs-brand .qs-card__name h3,.qs-brand .qs-card__now,.qs-brand .qs-card__vendor{color:var(--qs-text)}
+
+/* Price bags */
+.qs-bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qs-bag{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px;border-radius:16px 16px 28px 28px;background:var(--qs-gold);color:#fff;text-decoration:none;box-shadow:0 8px 0 var(--qs-gold-dark);font-weight:800;transition:transform .25s ease}
+.qs-bag:hover{transform:translateY(-3px);color:#fff}
+.qs-bag b{font-size:16px;white-space:nowrap}
+.qs-bag small{font-weight:600;opacity:.9}
+
+/* USP */
+.qs-usp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:var(--qs-max);margin:28px auto 20px;padding:0 16px}
+.qs-usp__item{display:flex;gap:12px;align-items:center;border:1px solid var(--qs-border);border-radius:14px;padding:16px;background:#fff}
+.qs-usp__item i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#FFF6E8;color:var(--qs-gold);flex:none}
+.qs-usp__item b{display:block;color:var(--qs-text);font-size:14px}
+.qs-usp__item span{color:var(--qs-muted);font-size:12px}
+
+/* Footer (Qissa gold) */
 body.kymeet-app footer.kymeet-site-footer{display:none!important}
-body.kymeet-app footer.v4-foot{display:block!important}
-.v4-foot{background:#062A63;color:#fff;margin-top:20px;padding:36px 20px calc(96px + env(safe-area-inset-bottom,0px))}
-.v4-foot__grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
-.v4-foot h5{margin:0 0 14px;font-weight:600}
-.v4-foot ul{list-style:none;margin:0;padding:0}
-.v4-foot li,.v4-foot p{margin:0 0 10px;color:rgba(255,255,255,.86);font-size:14px}
-.v4-foot a,.v4-foot button{color:#fff;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:inherit}
-.v4-logo{display:inline-block;font-weight:800;letter-spacing:.28em;font-size:22px;color:#fff;margin-bottom:12px}
-.v4-logo i{font-style:normal;color:#B9D4FF}
-.v4-foot__copy{max-width:1180px;margin:18px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:13px}
-.v4-prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:#3D8AF0;z-index:80;pointer-events:none}
-.v4-sec--shelf .v4-card{border:0;border-top:5px solid #0F4CA8;border-radius:6px 6px 18px 18px;box-shadow:0 10px 24px rgba(6,42,99,.08)}
-.v4-sec--line{background:transparent}
-.v4-sec--line .v4-card{flex-basis:176px;background:#F4F8FF;border:0;border-radius:999px 999px 18px 18px;padding-top:16px}
-.v4-sec--line .v4-card__img{background:transparent;height:180px}
-.v4-sec--spot .v4-card{flex-basis:248px;border-radius:28px;border-color:transparent;box-shadow:0 16px 30px rgba(15,76,168,.12)}
-.v4-sec--wide .v4-card{flex-basis:300px;background:linear-gradient(180deg,#fff,#E7F1FF);border-radius:8px}
-.v4-sec--wide .v4-card__img{height:250px}
-.v4-brand--gissah{border-radius:0 56px 0 56px}
-.v4-brand--ibraq{grid-template-columns:1fr;text-align:center}
-.v4-brand--ibraq .v4-brand__copy{display:flex;flex-direction:column;align-items:center}
-.v4-brand--paris-corner .v4-brand__copy{order:2}
-.v4-brand--rayhaan{border-radius:0}
-.v4-brand--rayhaan h2{letter-spacing:.2em}
-.v4-land{margin:12px 16px 4px;border-radius:24px;min-height:220px;padding:28px;color:#fff;display:grid;gap:16px;align-items:center}
-.v4-land--wide{grid-template-columns:1.15fr .85fr;background:linear-gradient(105deg,#062A63,#1A6BD8)}
-.v4-land--center{justify-items:center;text-align:center;background:radial-gradient(circle at 50% 0,#7EB0FF,#0B3A85 58%)}
-.v4-land--split{grid-template-columns:.8fr 1.2fr;background:linear-gradient(120deg,#12306B,#2457B2)}
-.v4-land--band{background:#E8F1FF;color:#0A1A3D;border:1px solid rgba(15,76,168,.18)}
-.v4-land--feat{background:linear-gradient(135deg,#0F4CA8 0%,#062A63 72%)}
-.v4-land--shop{background:#fff;color:#0A1A3D;border:1px solid rgba(15,76,168,.16);min-height:0}
-.v4-land h1{margin:0 0 8px;font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1}
-.v4-land p{margin:0;max-width:36ch}
-.v4-land img{max-height:200px;width:auto;max-width:100%;object-fit:contain;justify-self:center}
-.v4-land--band .v4-kicker,.v4-land--shop .v4-kicker{color:#0F4CA8}
-.v4-ribbon{display:inline-flex;margin:12px 16px 0;padding:8px 16px;border-radius:999px;background:#0F4CA8;color:#fff;font-weight:800;letter-spacing:.08em}
-.v4-ribbon--ibraq{background:#062A63}
-.v4-ribbon--rayhaan{background:#0A1A3D}
-.v4-ribbon--paris-corner{background:#12306B}
-.v4-land + .kapp-shop-head .kapp-shop-head__title{display:none}
-.v4-ribbon + .phero{color:#fff}
-.v4-ribbon + .phero a{color:inherit}
-.v4-ribbon--gissah + .phero{background:#062A63}
-.v4-ribbon--ibraq + .phero{background:#0B3A85}
-.v4-ribbon--paris-corner + .phero{background:#12306B}
-.v4-ribbon--rayhaan + .phero{background:#E8F1FF;color:#0A1A3D}
-@media(max-width:720px){.v4-land,.v4-land--wide,.v4-land--split{grid-template-columns:1fr}.v4-land{margin:8px 12px}}
-@media(min-width:1024px){.v4-foot{padding-bottom:28px}}
+body.kymeet-app footer.qs-foot{display:block!important}
+.qs-foot{background:var(--qs-gold);color:#fff;margin-top:12px;padding:40px 20px calc(96px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
+.qs-foot:before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:rgba(255,255,255,.3)}
+.qs-foot__grid{max-width:var(--qs-max);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.qs-foot h5{margin:0 0 14px;font-weight:800;font-size:16px;color:#fff}
+.qs-foot ul{list-style:none;margin:0;padding:0}
+.qs-foot li,.qs-foot p{margin:0 0 10px;color:rgba(255,255,255,.92);font-size:14px}
+.qs-foot a,.qs-foot button{color:#fff;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:inherit;text-decoration:none}
+.qs-foot a:hover,.qs-foot button:hover{opacity:.85}
+.qs-logo{display:inline-block;font-weight:900;letter-spacing:.22em;font-size:22px;color:#fff;margin-bottom:12px;text-decoration:none}
+.qs-logo i{font-style:normal;color:#fff;opacity:.75}
+.qs-foot__copy{max-width:var(--qs-max);margin:18px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:13px;color:rgba(255,255,255,.9)}
+
+/* Mobile bottom nav — Qissa floating pill */
+body.kymeet-app .appnav.kapp-tabbar{
+  bottom:calc(env(safe-area-inset-bottom) + 10px)!important;left:14px!important;right:14px!important;width:auto!important;
+  height:62px!important;border-radius:30px!important;border:1px solid rgba(255,255,255,.6)!important;
+  background:rgba(255,255,255,.82)!important;backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
+  box-shadow:0 14px 34px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.75)!important;
+  display:flex!important;align-items:center;justify-content:space-around;padding:0 6px!important;z-index:70;
+}
+body.kymeet-app .appnav .an-i{color:#94a3b8!important;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;text-decoration:none;padding:8px 0}
+body.kymeet-app .appnav .an-i i{font-size:18px}
+body.kymeet-app .appnav .an-i.on,body.kymeet-app .appnav .an-i:hover{color:var(--qs-gold)!important}
+@media(min-width:1024px){
+  body.kymeet-app .appnav.kapp-tabbar{display:none!important}
+  .qs-foot{padding-bottom:36px}
+}
+
+/* Responsive */
 @media(max-width:1000px){
-body.kymeet-app .kapp-hdr{padding:0}
-.v4-hrow{flex-wrap:wrap;padding:8px 12px}
-.v4-search{order:5;flex:1 1 100%;max-width:none}
-.v4-act span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.v4-act{min-width:44px;border:0;padding:0 4px}
-.v4-cats{grid-template-columns:repeat(4,minmax(0,1fr))}
-.v4-usp{grid-template-columns:1fr 1fr}
-.v4-deals,.v4-foot__grid{grid-template-columns:1fr 1fr}
-.v4-brand{grid-template-columns:minmax(0,1fr);padding:18px 14px}
+  .qs-usp{grid-template-columns:1fr 1fr}
+  .qs-foot__grid{grid-template-columns:1fr 1fr}
+  .qs-bags{grid-template-columns:1fr 1fr}
+  .qs-hnav{display:none}
 }
 @media(max-width:720px){
-.kymeet-v4{padding:6px 12px}
-/* Hero: content-sized stage so product card stays inside blue block */
-.v4-hero__stage{overflow:hidden}
-.v4-hero__view{min-height:0;height:auto}
-.v4-slide{position:relative;inset:auto;display:none;opacity:1;visibility:visible;grid-template-columns:minmax(0,1fr);align-content:start;padding:14px 12px 16px;gap:10px}
-.v4-slide.is-on{display:grid}
-.v4-hero__copy{min-width:0;max-width:100%}
-.v4-hero__copy h2{font-size:clamp(13px,3.6vw,16px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin:0;word-break:keep-all}
-.v4-hero__copy p{font-size:clamp(10px,2.8vw,11px);line-height:1.3;margin:4px 0 8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all}
-.v4-hero__copy .v4-kicker{margin-bottom:4px;font-size:10px;letter-spacing:.22em}
-.v4-hero__copy .v4-btn{height:38px;padding:0 14px}
-.v4-hero__card{max-height:none;height:auto;padding:10px 12px 14px;min-width:0}
-.v4-hero__card img{max-height:112px}
-.v4-hero__card strong{font-size:13px;letter-spacing:.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.v4-arrow{top:auto;bottom:72px;transform:none;width:34px;height:34px}
-.v4-prev{left:auto;right:10px}.v4-next{left:10px}
-.v4-dots{bottom:10px}
-.v4-strip{flex-direction:column;align-items:flex-start}
-.v4-usp,.v4-foot__grid,.v4-bags{grid-template-columns:1fr 1fr}
-.v4-deals{grid-template-columns:1fr;gap:12px}
-/* Spots: keep light nested panel readable */
-.v4-spot{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:0;padding:12px;gap:10px}
-.v4-spot img{max-height:110px}
-.v4-spot>div{padding:0}
-.v4-spot small,.v4-spot h3{color:#fff}
-.v4-spot h3{font-size:clamp(18px,5vw,26px);margin:6px 0 10px;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Brand chips: horizontal row, labels stay one line */
-.v4-cats{display:flex;grid-template-columns:none;gap:10px;padding:16px 0 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.v4-cats::-webkit-scrollbar{display:none}
-.v4-cat{font-size:11px;flex:0 0 auto;width:78px}
-.v4-cat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.v4-pod{max-width:78px;height:86px}
-/* Product cards: no brand/title collision with image */
-.v4-card{flex-basis:156px;min-width:0}
-.v4-card__img{height:140px}
-.v4-card__img img{max-height:120px}
-.v4-card__body{padding-top:8px;gap:4px}
-.v4-card small,.v4-card h3,.v4-card__body>a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.v4-card h3{min-height:0;font-size:12.5px}
-.v4-brand .v4-card__body{background:#fff}
-/* Prefer swipe; arrows overlap cards on narrow rails */
-.v4-rail__btn{display:none}
-/* Deals: stack image above copy — no overlap, white text */
-.v4-deal{min-height:0;padding:14px;grid-template-columns:1fr;grid-template-areas:"media" "kicker" "title" "cta";justify-items:center;text-align:center}
-.v4-deal img{max-height:100px;margin-bottom:4px}
-.v4-deal h3{font-size:16px;line-height:1.3}
-.v4-deal small,.v4-deal h3{color:#fff}
-.v4-deal .v4-btn{justify-self:center}
+  .qs-hrow{flex-wrap:wrap;padding:10px 12px;gap:10px}
+  .qs-search{order:5;flex:1 1 100%;max-width:none}
+  .qs-act span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .qs-act{min-width:44px}
+  body.kymeet-app .kapp-brand__name{font-size:18px}
+  body.kymeet-app .kapp-brand__img{height:40px}
+  .qs-hero__stage{min-height:0}
+  .qs-hero__slide{position:relative;inset:auto;display:none;opacity:1;visibility:visible;pointer-events:auto;grid-template-columns:1fr;padding:20px 14px 48px;gap:12px}
+  .qs-hero__slide.is-on{display:grid}
+  .qs-hero__title{font-size:clamp(20px,6.2vw,28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qs-hero__desc{font-size:13px;margin:8px 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .qs-hero__img,.qs-hero__media .qs-ph{max-height:220px;animation:none}
+  .qs-hero__arrow{top:auto;bottom:14px;transform:none;width:34px;height:34px}
+  .qs-hero__prev{inset-inline-start:10px}
+  .qs-hero__next{inset-inline-end:10px}
+  .qs-rail__btn{display:none}
+  .qs-card:hover .qs-card__atc{bottom:10px}
+  .qs-card__atc{bottom:10px;opacity:.96;font-size:12px;height:36px}
+  .qs-track>.qs-card,.qs-track>.qs-card--more{flex-basis:156px}
+  .qs-brand{margin:12px 8px;padding:16px 10px 6px}
+  .qs-brand__title{font-size:20px}
+  .qs-brand__desc{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+  .qs-usp,.qs-foot__grid,.qs-bags{grid-template-columns:1fr 1fr}
+  .qs-sec__title{font-size:18px}
+  .qs-sec__sub{font-size:12px}
+}
+
+/* Force readable text — never inherit navy-on-dark from legacy rules */
+.qs-hero__title,.qs-hero__desc,.qs-hero__kicker,.qs-sec__title,.qs-card__name h3,.qs-card__now,.qs-card__vendor{color:inherit}
+.qs-brand__title,.qs-brand__desc,.qs-brand__count,.qs-foot h5,.qs-foot a,.qs-foot p,.qs-foot li,.qs-logo,.qs-bag,.qs-bag b,.qs-bag small{color:#fff}
+html body.kymeet-app .qs-hero__title,html body.kymeet-app .qs-sec__title,html body.kymeet-app .qs-card__name h3{color:var(--qs-text)!important}
+html body.kymeet-app .qs-brand__title,html body.kymeet-app .qs-brand__desc,html body.kymeet-app .qs-foot h5{color:#fff!important}
+
+/* ── Qissa pixel-close additions: cards, reels, videos, gender, promo ── */
+.qs-more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--qs-text);text-decoration:none;white-space:nowrap;flex:none}
+.qs-more:hover{color:var(--qs-gold)}
+.qs-more--fill{justify-content:center;width:100%;padding:12px;border:1px solid var(--qs-border);border-radius:999px;background:#fff}
+.qs-sec--flush{padding-inline:0}
+.qs-sec--video{padding-top:20px;padding-bottom:8px}
+.qs-sec--reels{padding-bottom:8px}
+
+.qs-card__badges{position:absolute;top:10px;inset-inline-start:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.qs-pill{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;color:#fff;line-height:1.2;letter-spacing:.2px}
+.qs-pill--sale{background:#E53935}
+.qs-pill--tag{background:#111}
+.qs-pill--trend{background:#F5C518;color:#111}
+.qs-pill--brown{background:#8B6914}
+.qs-pill--new{background:#111;gap:4px}
+.qs-pill--new:before{content:"★";color:var(--qs-gold);font-size:10px}
+.qs-pill--offer{background:#C0392B}
+.qs-card__oos{position:absolute;inset-inline:10px;bottom:10px;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:10px;background:rgba(17,17,17,.78);color:#fff;font-size:12px;font-weight:700}
+.qs-card__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:6px}
+.qs-card__price{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+html body.kymeet-app .qs-card__now{color:var(--qs-gold)!important}
+.qs-card__old{text-decoration:line-through;color:#969696;font-size:11px;font-weight:600}
+.qs-card__acts{display:flex;align-items:center;gap:8px;flex:none}
+.qs-card__bag{width:38px;height:38px;border-radius:50%;border:0;background:var(--qs-gold);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(201,163,90,.35);flex:none}
+.qs-card__bag:hover{background:var(--qs-gold-dark)}
+.qs-card__bag--off{background:#CBD5E1;box-shadow:none;cursor:default}
+.qs-heart{width:36px;height:36px;border-radius:50%;border:1.5px solid #E5E7EB;background:#fff;color:#94a3b8;display:grid;place-items:center;cursor:pointer}
+.qs-heart:hover,.qs-heart.active{color:var(--qs-gold);border-color:var(--qs-gold)}
+
+/* Hero overlay copy (banner style) */
+.qs-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.45));pointer-events:none;z-index:1}
+.qs-hero__brand{display:block;font-size:12px;font-weight:800;letter-spacing:.28em;color:var(--qs-gold);margin-bottom:6px}
+.qs-hero__price{display:inline-block;margin-top:10px;font-weight:800;color:var(--qs-gold)}
+
+/* Logo strip */
+.qs-logo-strip{overflow:hidden;background:#111;padding:12px 0;margin:0}
+.qs-logo-strip__track{display:flex;gap:36px;width:max-content;animation:qsMarquee 32s linear infinite;padding:0 16px}
+.qs-logo-strip__item{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#fff;white-space:nowrap;opacity:.92}
+.qs-logo-strip__item b{font-size:13px;letter-spacing:.16em;font-weight:800}
+.qs-logo-strip__item small{font-size:11px;opacity:.75}
+.qs-logo-strip__item:hover{color:var(--qs-gold)}
+[dir=rtl] .qs-logo-strip__track{animation-name:qsMarqueeRtl}
+
+/* Video reels carousel — tall rounded players (host chrome cropped) */
+.qs-reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qs-reels::-webkit-scrollbar{display:none}
+.qs-reel{flex:0 0 148px;scroll-snap-align:start;text-decoration:none;color:#fff}
+.qs-reel__media{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1a1a1a;box-shadow:var(--qs-shadow-lg)}
+.qs-reel__media iframe{position:absolute;left:50%;top:50%;width:180%;height:130%;border:0;pointer-events:none;transform:translate(-50%,-50%);max-width:none}
+.qs-reel__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none;z-index:1}
+.qs-reel__play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:2}
+@media(min-width:768px){.qs-reel{flex-basis:180px}}
+
+/* Wide content video — rounded player (host chrome cropped) */
+.qs-video{max-width:720px;margin:0 auto}
+.qs-video__frame{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#111;box-shadow:var(--qs-shadow-lg)}
+.qs-video__frame iframe{position:absolute;left:50%;top:50%;width:140%;height:140%;border:0;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
+.qs-video__fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(17,17,17,.08),rgba(17,17,17,.35));color:#fff;text-decoration:none;z-index:2}
+.qs-video__play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+@media(max-width:720px){
+  .qs-video__frame{aspect-ratio:4/5;border-radius:18px}
+  .qs-video__frame iframe{width:180%;height:130%}
+}
+
+/* Brand logo grid — Qissa 3×3 */
+.qs-sec--brands{background:#fff;padding:28px 0 22px}
+.qs-brands-shop{max-width:var(--qs-max);margin:0 auto;padding:0 16px}
+.qs-brands-shop__head{position:relative;text-align:center;margin-bottom:18px;padding:0 44px}
+.qs-brands-shop__arrow{position:absolute;inset-inline-start:0;top:4px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#111;text-decoration:none;background:#fff;border:1px solid #ececec;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .25s ease,border-color .25s ease}
+.qs-brands-shop__arrow:hover{transform:translateX(-3px);border-color:var(--qs-gold);color:var(--qs-gold)}
+.qs-brands-shop__title{margin:0;font-size:clamp(22px,5.2vw,30px);font-weight:800;color:#111;line-height:1.25}
+.qs-brands-shop__sub{margin:8px 0 0;font-size:clamp(13px,3.4vw,15px);color:#8b8f97;line-height:1.55;max-width:34em;margin-inline:auto}
+.qs-brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0}
+.qs-brand-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(min-width:600px){.qs-brand-grid--3{gap:16px}}
+.qs-brand-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:16px;background:#fff;border:1px solid #F0F1F2;text-decoration:none;color:var(--qs-text);box-shadow:var(--qs-shadow);transition:transform .3s ease,box-shadow .3s ease}
+.qs-brand-tile--qissa{gap:10px;padding:16px 10px 14px;border-radius:18px;border:1px solid #efefef;box-shadow:0 2px 12px rgba(0,0,0,.04);background:#fff}
+.qs-brand-tile:hover,.qs-brand-tile--qissa:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.08);color:var(--qs-text)}
+.qs-brand-tile__logo{width:72px;height:72px;border-radius:0;overflow:visible;background:transparent;display:grid;place-items:center}
+.qs-brand-tile--qissa .qs-brand-tile__logo{width:100%;height:68px}
+@media(min-width:600px){.qs-brand-tile--qissa .qs-brand-tile__logo{height:88px}}
+.qs-brand-tile__logo img{width:100%;height:100%;object-fit:contain;object-position:center}
+.qs-brand-tile--qissa .qs-brand-tile__logo img{max-width:86%;max-height:86%}
+.qs-brand-tile__logo b{font-size:28px;color:var(--qs-gold)}
+.qs-brand-tile__name{font-weight:800;font-size:13px;letter-spacing:.06em}
+.qs-brand-tile__ar{font-size:13px;font-weight:800;color:#111;text-align:center;line-height:1.3}
+.qs-gold-bar{display:flex;align-items:center;justify-content:center;margin:14px 16px 0;height:44px;border-radius:12px;background:var(--qs-gold);color:#fff;text-decoration:none;font-size:18px}
+.qs-gold-bar:hover{background:var(--qs-gold-dark);color:#fff}
+.qs-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;max-width:var(--qs-max);margin:0 auto}
+.qs-pills::-webkit-scrollbar{display:none}
+.qs-chip{flex:none;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--qs-border);color:var(--qs-text);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.qs-chip:hover{border-color:var(--qs-gold);color:var(--qs-gold)}
+
+/* Category circle grid */
+.qs-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;justify-items:center}
+.qs-cat-grid .qs-cat{width:auto;max-width:110px}
+.qs-cat-grid .qs-cat__ring{width:96px;height:96px;box-shadow:0 0 0 4px rgba(201,163,90,.18),0 10px 24px rgba(0,0,0,.08)}
+.qs-cat__label{display:flex;flex-direction:column;align-items:center;gap:2px}
+.qs-cat__label b{font-size:13px;font-weight:800}
+.qs-cat__label small{font-size:11px;color:var(--qs-muted);font-weight:600}
+.qs-cat-more-wrap{margin-top:18px}
+
+/* For Him / For Her */
+.qs-gender{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:var(--qs-max);margin:12px auto;padding:0 16px}
+.qs-gender__card{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;display:block;text-decoration:none;color:#fff;background:#111}
+.qs-gender__card img{width:100%;height:100%;object-fit:cover;object-position:center center}
+.qs-gender__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.qs-gender__txt{position:absolute;inset-inline:16px;bottom:18px;z-index:1;display:flex;flex-direction:column}
+.qs-gender__txt b{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.1}
+.qs-gender__txt small{font-size:13px;opacity:.9;font-weight:600}
+
+/* Spotlight product */
+.qs-spotlight{max-width:var(--qs-max);margin:8px auto 16px;padding:0 16px}
+.qs-spotlight__card{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center;padding:18px;border-radius:18px;background:#fff;border:1px solid #F0F1F2;box-shadow:var(--qs-shadow);text-decoration:none;color:var(--qs-text)}
+.qs-spotlight__media{display:flex;justify-content:center}
+.qs-spotlight__img{max-height:220px;width:auto;object-fit:contain}
+.qs-spotlight__copy{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.qs-spotlight__copy small{font-weight:800;color:var(--qs-gold);letter-spacing:.06em}
+.qs-spotlight__copy b{font-size:clamp(18px,3vw,24px);line-height:1.25}
+.qs-spotlight__copy em{font-style:normal;font-weight:800;color:var(--qs-gold);font-size:18px}
+
+/* Promo banner */
+.qs-promo{max-width:var(--qs-max);margin:12px auto;padding:0 16px}
+.qs-promo__banner{position:relative;display:block;border-radius:20px;overflow:hidden;min-height:200px;background:#1a1a1a;text-decoration:none;color:#fff}
+.qs-promo__banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.qs-promo__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.25))}
+.qs-promo__inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;padding:28px 22px;min-height:200px;justify-content:center}
+.qs-promo__mark{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.12em}
+.qs-promo__mark i{width:28px;height:1px;background:rgba(255,255,255,.6)}
+.qs-promo__row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qs-promo__row strong{font-size:clamp(16px,3vw,22px)}
+.qs-promo .qs-more{color:#fff}
+
+@media(max-width:720px){
+  .qs-spotlight__card{grid-template-columns:1fr;text-align:center}
+  .qs-spotlight__copy{align-items:center}
+  .qs-gender__card{border-radius:16px}
+  .qs-brand-grid:not(.qs-brand-grid--3){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qs-cat-grid .qs-cat__ring{width:86px;height:86px}
+  .qs-reel{flex-basis:132px}
+}
+
+
+/* KYMEET 1.7.4 — clean native video players (no third-party player branding) */
+body.kymeet-app .qs-native-video{display:block;width:100%;height:100%;object-fit:cover;background:#111;border:0}
+body.kymeet-app .qs-video__frame .qs-native-video{position:absolute;inset:0}
+body.kymeet-app .qs-reel__media .qs-native-video--reel{position:absolute;inset:0}
+body.kymeet-app .qs-reel__media{position:relative}
+body.kymeet-app .qs-video__frame{position:relative;overflow:hidden}
+
+
+/* Elementor integration: keep page-builder sections full width and RTL-safe. */
+body.kayan-elementor-compatible { direction: rtl; }
+.kayan-elementor-main { display: block; width: 100%; min-width: 0; }
+.kayan-elementor-main > .elementor { width: 100%; }
+.kayan-elementor-main .elementor-section.elementor-section-boxed > .elementor-container {
+	max-width: var(--container-width, 1200px);
+}
+.kayan-elementor-main--full,
+.kayan-elementor-full-width .kayan-elementor-main { max-width: none; }
+body.elementor-editor-active .kapp-hdr,
+body.elementor-editor-active .kapp-announce { z-index: 1; }
+
+/* ============================================================
+   KYMEET × QISSA visual parity patch (temporary campaign media)
+   ============================================================ */
+
+/* Gold top ticker like Qissa — compact height */
+body.kymeet-app .kapp-announce,
+body.kymeet-app .qs-top,
+body.kymeet-app .qs-ticker {
+  background: #C9A35A !important;
+  color: #fff !important;
+  min-height: 0 !important;
+  padding: 4px 12px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em;
+  line-height: 1.25 !important;
+  text-align: center;
+  border: 0 !important;
+}
+body.kymeet-app .kapp-announce p,
+body.kymeet-app .qs-top p {
+  margin: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+body.kymeet-app .kapp-announce a,
+body.kymeet-app .qs-top a { color: #fff !important; text-decoration: none; }
+body.kymeet-app .kapp-announce__x {
+  color: rgba(255,255,255,.85) !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+}
+
+/* Header: clean white, centered logo emphasis */
+body.kymeet-app .kapp-hdr,
+body.kymeet-app header.kapp-hdr {
+  background: #fff !important;
+  border-bottom: 1px solid #eee !important;
+  box-shadow: none !important;
+}
+body.kymeet-app .kapp-brand {
+  margin-inline: auto;
+}
+body.kymeet-app .kapp-brand__img {
+  height: 48px !important;
+  max-width: 150px !important;
+}
+@media (max-width: 768px) {
+  body.kymeet-app .qs-hrow {
+    justify-content: center;
+    position: relative;
+  }
+  body.kymeet-app .kapp-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  body.kymeet-app .kapp-hdr__actions {
+    margin-inline-start: auto;
+  }
+}
+
+/* Hero: full-bleed campaign banners (Qissa style) */
+body.kymeet-app .qs-hero {
+  background: #f7f5f2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.kymeet-app .qs-hero__stage {
+  min-height: clamp(220px, 58vw, 420px) !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+}
+body.kymeet-app .qs-hero__slide {
+  grid-template-columns: 1fr !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+body.kymeet-app .qs-hero__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+body.kymeet-app .qs-hero__img,
+body.kymeet-app .qs-hero__media img,
+body.kymeet-app .qs-hero__video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+}
+body.kymeet-app .qs-hero__video {
+  display: block;
+  background: #111;
+  pointer-events: none;
+}
+body.kymeet-app .qs-hero__slide--video .qs-hero__copy {
+  text-shadow: 0 2px 16px rgba(0,0,0,.55);
+}
+body.kymeet-app .qs-hero__shade { display: none !important; }
+body.kymeet-app .qs-hero__copy {
+  position: absolute;
+  bottom: 16px;
+  inset-inline-start: 16px;
+  inset-inline-end: 16px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.45);
+  z-index: 2;
+}
+body.kymeet-app .qs-hero__brand {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .9;
+  margin-bottom: 4px;
+}
+body.kymeet-app .qs-hero__title {
+  display: block;
+  font-size: clamp(18px, 4.5vw, 28px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+body.kymeet-app .qs-hero__price { display: none !important; }
+body.kymeet-app .qs-hero__dots {
+  bottom: 10px !important;
+}
+body.kymeet-app .qs-hero__dots button {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.45);
+  border: 0;
+}
+body.kymeet-app .qs-hero__dots button.is-on {
+  background: #C9A35A;
+  width: 18px;
+  border-radius: 999px;
+}
+
+/* Brand logo strip — horizontal scroll like Qissa */
+body.kymeet-app .qs-logo-strip {
+  background: #fff;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+body.kymeet-app .qs-logo-strip__track {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 6px 20px 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+body.kymeet-app .qs-logo-strip__track::-webkit-scrollbar { display: none; }
+body.kymeet-app .qs-logo-strip__item {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: #222;
+  min-width: 72px;
+  opacity: .88;
+}
+body.kymeet-app .qs-logo-strip__item b {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+body.kymeet-app .qs-logo-strip__item small {
+  font-size: 11px;
+  color: #888;
+  font-weight: 500;
+}
+body.kymeet-app .qs-logo-strip__item:hover { opacity: 1; color: #C9A35A; }
+
+/* Section headers — Qissa style */
+body.kymeet-app .qs-sec {
+  padding: 22px 16px 8px !important;
+  background: #fff;
+}
+body.kymeet-app .qs-sec__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+body.kymeet-app .qs-sec__title {
+  margin: 0 !important;
+  font-size: clamp(18px, 4.2vw, 24px) !important;
+  font-weight: 800 !important;
+  color: #111 !important;
+  line-height: 1.3;
+}
+body.kymeet-app .qs-more,
+body.kymeet-app .qs-see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1.5px solid #C9A35A;
+  border-radius: 999px;
+  color: #333 !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  background: #fff;
+}
+body.kymeet-app .qs-more:hover,
+body.kymeet-app .qs-see-all:hover {
+  background: #C9A35A;
+  color: #fff !important;
+}
+
+/* Product cards — closer to Qissa */
+body.kymeet-app .qs-card {
+  background: #fff !important;
+  border: 1px solid #f0f0f0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.04) !important;
+  position: relative;
+}
+body.kymeet-app .qs-card__media {
+  position: relative;
+  background: #fafafa;
+  aspect-ratio: 1 / 1.05;
+}
+body.kymeet-app .qs-card__thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+body.kymeet-app .qs-card__img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 10px;
+  box-sizing: border-box;
+}
+body.kymeet-app .qs-pill--sale {
+  background: #e53935 !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  padding: 4px 8px !important;
+  top: 10px;
+  inset-inline-end: 10px;
+}
+body.kymeet-app .qs-pill--trend {
+  background: #f5c518 !important;
+  color: #111 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  padding: 3px 8px !important;
+}
+body.kymeet-app .qs-card__wish {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+body.kymeet-app .qs-card__body {
+  padding: 10px 12px 14px !important;
+}
+body.kymeet-app .qs-card__name h3 {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.kymeet-app .qs-card__now {
+  color: #C9A35A !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+body.kymeet-app .qs-card__old {
+  color: #9ca3af !important;
+  font-size: 11.5px !important;
+  text-decoration: line-through;
+}
+body.kymeet-app .qs-card__bag {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: #C9A35A !important;
+  color: #fff !important;
+  border: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(201,163,90,.35);
+}
+body.kymeet-app .qs-card__bag--off {
+  background: #d1d5db !important;
+  box-shadow: none !important;
+}
+body.kymeet-app .qs-card__oos {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: #e53935;
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px;
+}
+
+/* Grid tighter like mobile Qissa */
+body.kymeet-app .qs-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+/* Bottom tab bar — Qissa-like floating pill */
+body.kymeet-app .kapp-tabbar,
+body.kymeet-app .qs-tabbar,
+body.kymeet-app nav.kapp-tabs {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(255,255,255,.94) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 999px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,.12) !important;
+  border: 1px solid rgba(0,0,0,.04) !important;
+  z-index: 100 !important;
+  padding: 6px 8px !important;
+  display: flex !important;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 420px;
+  margin: 0 auto;
+}
+body.kymeet-app .kapp-tabbar a,
+body.kymeet-app .qs-tabbar a,
+body.kymeet-app nav.kapp-tabs a {
+  color: #9ca3af !important;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none !important;
+  min-width: 48px;
+  padding: 6px 4px;
+}
+body.kymeet-app .kapp-tabbar a.is-active,
+body.kymeet-app .kapp-tabbar a.active,
+body.kymeet-app .qs-tabbar a.is-active,
+body.kymeet-app nav.kapp-tabs a.is-active {
+  color: #C9A35A !important;
+}
+body.kymeet-app .kapp-tabbar a.is-active i,
+body.kymeet-app .kapp-tabbar a.active i {
+  background: #C9A35A;
+  color: #fff !important;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(201,163,90,.4);
+}
+
+/* Safe space above floating bar */
+body.kymeet-app .qs-main,
+body.kymeet-app main.kapp-main {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Brand campaign banner blocks */
+body.kymeet-app .qs-campaign {
+  margin: 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background: #1a1a1a;
+}
+body.kymeet-app .qs-campaign img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+body.kymeet-app .qs-campaign__cta {
+  position: absolute;
+  bottom: 16px;
+  inset-inline-start: 16px;
+  background: #C9A35A;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+
+/* Pink / accent video+product section like Qissa */
+body.kymeet-app .qs-sec--blush {
+  background: #f8e9ef !important;
+  padding-bottom: 20px !important;
+}
+body.kymeet-app .qs-sec--blush .qs-sec__title { color: #111 !important; }
+
+
+
+
+/* Search sheet above minimal header + promo strip */
+body.kymeet-app .kapp-sheet:not([hidden]) {
+  inset: 0 !important;
+  z-index: 80 !important;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+  background: #fff !important;
+}
+body.kymeet-app .kapp-sheet__bar {
+  margin-bottom: 10px;
+}
+
+
+
+
+/* Minimal header: taller bar, solid background, bigger centered name */
+body.kymeet-app .kapp-hdr.kapp-hdr--minimal {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff !important;
+  border-bottom: 1px solid rgba(17,17,17,.06);
+  box-shadow: 0 1px 0 rgba(0,0,0,.03);
+}
+body.kymeet-app .kapp-hdr--minimal .qs-hrow--branded {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0 !important;
+  min-height: 72px !important;
+  padding: 18px 16px !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+body.kymeet-app .kapp-hdr--minimal.is-scrolled .qs-hrow--branded {
+  min-height: 64px !important;
+  padding: 14px 16px !important;
+}
+body.kymeet-app .kapp-hdr--minimal .kapp-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  text-decoration: none;
+}
+body.kymeet-app .kapp-hdr--minimal .kapp-brand__word {
+  height: 56px !important;
+  width: auto !important;
+  max-width: min(320px, 82vw) !important;
+  object-fit: contain;
+  display: block;
+}
+body.kymeet-app .kapp-hdr--minimal.is-scrolled .kapp-brand__word {
+  height: 48px !important;
+}
+body.kymeet-app .kapp-hdr--minimal .kapp-brand:has(.kapp-brand__word:not([hidden])) .kapp-brand__name {
+  display: none !important;
+}
+body.kymeet-app .kapp-hdr--minimal .kapp-brand__name {
+  display: none;
+  font-size: clamp(32px, 9vw, 44px);
+  font-weight: 900;
+  letter-spacing: .06em;
+  color: var(--qs-gold, #c9a35a);
+  line-height: 1;
+}
+body.kymeet-app .kapp-hdr--minimal .kapp-brand__word[hidden] ~ .kapp-brand__name {
+  display: inline-block !important;
+}
+body.kymeet-app .kapp-hdr--minimal .kapp-logo-side,
+body.kymeet-app .kapp-hdr--minimal .kapp-hdr__spacer,
+body.kymeet-app .kapp-hdr--minimal .qs-hdr-search,
+body.kymeet-app .kapp-hdr--minimal .kapp-hdr__actions,
+body.kymeet-app .kapp-hdr--minimal .qs-search,
+body.kymeet-app .kapp-hdr--minimal .qs-hnav {
+  display: none !important;
+}
+@media (max-width: 1023px) {
+  body.kymeet-app .kapp-hdr--minimal .qs-hrow--branded {
+    min-height: 68px !important;
+    padding: 16px 14px !important;
+  }
+  body.kymeet-app .kapp-hdr--minimal .kapp-brand__word {
+    height: 50px !important;
+    max-width: min(280px, 84vw) !important;
+  }
+  body.kymeet-app .kapp-hdr--minimal .kapp-brand__name {
+    font-size: clamp(30px, 9.5vw, 40px);
+  }
+}
+
+/* Hide hero overlay titles on campaign slides */
+body.kymeet-app .qs-hero__copy,
+body.kymeet-app .qs-hero__brand,
+body.kymeet-app .qs-hero__title {
+  display: none !important;
+}
+
+/* Brands bar directly under header */
+body.kymeet-app .qs-brands-bar {
+  background: #fff;
+  border-bottom: 1px solid rgba(17,17,17,.06);
+  overflow: hidden;
+  direction: ltr;
+}
+body.kymeet-app .qs-brands-bar__track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  padding: 10px 18px;
+  animation: qsBrandsMarquee 12s linear infinite;
+}
+body.kymeet-app .qs-brands-bar:hover .qs-brands-bar__track {
+  animation-play-state: paused;
+}
+body.kymeet-app .qs-brands-bar__item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  text-decoration: none;
+  opacity: .92;
+}
+body.kymeet-app .qs-brands-bar__item:hover { opacity: 1; }
+body.kymeet-app .qs-brands-bar__img {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  filter: none;
+}
+@keyframes qsBrandsMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.kymeet-app .qs-brands-bar__track { animation: none; flex-wrap: nowrap; overflow: auto; width: 100%; }
+}
+@media (max-width: 1023px) {
+  body.kymeet-app .qs-brands-bar__track { gap: 20px; padding: 8px 14px; }
+  body.kymeet-app .qs-brands-bar__img { height: 30px; max-width: 120px; }
+  body.kymeet-app .qs-brands-bar__item { height: 38px; }
+}
+
+
+/* KYMEET Qissa fixes — brands bg, compact cards, hide hero controls */
+body.kymeet-app .qs-brands-bar {
+  background: #fff !important;
+  border-bottom: 1px solid rgba(17,17,17,.06) !important;
+  overflow: hidden;
+  direction: ltr;
+}
+
+/* Deals + Qissa compact cards */
+body.kymeet-app .qs-sec--deals {
+  background: #fff !important;
+  padding: 16px 0 8px !important;
+}
+body.kymeet-app .qs-sec--deals .qs-sec__head {
+  padding-inline: 14px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+body.kymeet-app .qs-sec--deals .qs-sec__title,
+body.kymeet-app .qs-sec__title {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  font-size: clamp(16px, 4.4vw, 20px) !important;
+  line-height: 1.35 !important;
+}
+body.kymeet-app .qs-sec--deals .qs-more { flex: none; }
+body.kymeet-app .qs-sec--deals .qs-rail { padding-inline: 0; }
+body.kymeet-app .qs-sec--deals .qs-track {
+  display: flex !important;
+  gap: 10px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory;
+  padding: 2px 14px 14px !important;
+  -webkit-overflow-scrolling: touch;
+}
+body.kymeet-app .qs-sec--deals .qs-track > .qs-card,
+body.kymeet-app .qs-card--qissa {
+  flex: 0 0 calc((100vw - 38px) / 2.05) !important;
+  max-width: 168px !important;
+  width: calc((100vw - 38px) / 2.05) !important;
+  scroll-snap-align: start;
+  border-radius: 14px !important;
+  border: 1px solid #eee !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06) !important;
+  background: #fff !important;
+}
+@media (min-width: 768px) {
+  body.kymeet-app .qs-sec--deals .qs-track > .qs-card,
+  body.kymeet-app .qs-card--qissa {
+    flex-basis: 168px !important;
+    max-width: 168px !important;
+    width: 168px !important;
+  }
+}
+body.kymeet-app .qs-card--qissa .qs-card__media {
+  aspect-ratio: 1 / 1.05;
+  background: #fff;
+}
+body.kymeet-app .qs-card--qissa .qs-card__img {
+  padding: 8px !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__body {
+  padding: 8px 10px 10px !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__name {
+  display: block;
+  text-align: center;
+}
+body.kymeet-app .qs-card--qissa .qs-card__name h3 {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #111 !important;
+}
+body.kymeet-app .qs-card__rule {
+  border: 0;
+  border-top: 1px solid #ececec;
+  margin: 8px 0;
+}
+body.kymeet-app .qs-card--qissa .qs-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 0 !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+  gap: 1px;
+  min-width: 0;
+}
+body.kymeet-app .qs-card--qissa .qs-card__now {
+  color: #C9A35A !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+body.kymeet-app .qs-card__cur {
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A35A;
+}
+body.kymeet-app .qs-card--qissa .qs-card__old {
+  font-size: 10.5px !important;
+  color: #9ca3af !important;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+body.kymeet-app .qs-card--qissa .qs-card__acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  direction: ltr;
+}
+body.kymeet-app .qs-card--qissa .qs-card__bag {
+  width: 34px !important;
+  height: 34px !important;
+  box-shadow: 0 3px 10px rgba(201,163,90,.32) !important;
+}
+body.kymeet-app .qs-card .qs-heart--inline,
+body.kymeet-app .qs-card__acts .prod-wish,
+body.kymeet-app .qs-card__acts .qs-heart {
+  position: static !important;
+  top: auto !important;
+  inset: auto !important;
+  inset-inline-start: auto !important;
+  inset-inline-end: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #e5e7eb !important;
+  background: #fff !important;
+  color: #64748b !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  box-shadow: none !important;
+  z-index: auto !important;
+}
+body.kymeet-app .qs-card__acts .prod-wish.active,
+body.kymeet-app .qs-card__acts .qs-heart.active,
+body.kymeet-app .qs-card__acts .prod-wish:hover,
+body.kymeet-app .qs-card__acts .qs-heart:hover {
+  color: #C9A35A !important;
+  border-color: #C9A35A !important;
+  background: #fff !important;
+}
+body.kymeet-app .qs-card__wish { display: none !important; }
+body.kymeet-app .qs-card__badges {
+  inset-inline-start: auto !important;
+  inset-inline-end: 8px !important;
+  align-items: flex-end !important;
+}
+
+/* Hide hero manual controls — auto timing only */
+body.kymeet-app .qs-hero__arrow,
+body.kymeet-app .qs-hero__dots,
+body.kymeet-app .qs-hero__prev,
+body.kymeet-app .qs-hero__next {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+body.kymeet-app .qs-hero {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+
+/* Card polish — tighter Qissa product cards */
+body.kymeet-app .qs-card--qissa {
+  overflow: hidden;
+}
+body.kymeet-app .qs-card--qissa .qs-card__media {
+  aspect-ratio: 1 / 1.02 !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__img {
+  padding: 6px !important;
+  object-fit: contain !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__body {
+  padding: 6px 9px 9px !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__name h3 {
+  font-size: 12px !important;
+  letter-spacing: -.01em;
+}
+body.kymeet-app .qs-card__rule {
+  margin: 6px 0 !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__now {
+  font-size: 13.5px !important;
+}
+body.kymeet-app .qs-card--qissa .qs-card__bag,
+body.kymeet-app .qs-card__acts .prod-wish,
+body.kymeet-app .qs-card__acts .qs-heart {
+  width: 32px !important;
+  height: 32px !important;
+}
+body.kymeet-app .qs-sec--deals .qs-track > .qs-card,
+body.kymeet-app .qs-card--qissa {
+  flex: 0 0 calc((100vw - 36px) / 2.12) !important;
+  max-width: 158px !important;
+  width: calc((100vw - 36px) / 2.12) !important;
+}
+@media (min-width: 768px) {
+  body.kymeet-app .qs-sec--deals .qs-track > .qs-card,
+  body.kymeet-app .qs-card--qissa {
+    flex-basis: 158px !important;
+    max-width: 158px !important;
+    width: 158px !important;
+  }
+}
+body.kymeet-app .qs-brands-bar__track {
+  animation-duration: 12s !important;
+}
+
+
+/* GISSAH / قصة — Hersh-style two-card auto slider */
+body.kymeet-app .qs-sec--pair {
+  background: #fff !important;
+  padding: 18px 0 10px !important;
+}
+body.kymeet-app .qs-sec--pair .qs-sec__head {
+  padding-inline: 16px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body.kymeet-app .qs-sec--pair .qs-sec__title {
+  font-size: clamp(18px, 4.8vw, 24px) !important;
+  font-weight: 800 !important;
+  color: #111 !important;
+}
+body.kymeet-app .qs-sec--pair .qs-more {
+  flex: none;
+  border: 1.5px solid #C9A35A;
+  color: #8a6b2e;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #fff;
+  gap: 6px;
+}
+body.kymeet-app .qs-sec--pair .qs-more:hover {
+  background: #C9A35A;
+  color: #fff;
+}
+body.kymeet-app .qs-rail--pair {
+  padding-inline: 0;
+}
+body.kymeet-app .qs-rail--pair .qs-track {
+  display: flex !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory;
+  padding: 4px 16px 16px !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.kymeet-app .qs-rail--pair .qs-track::-webkit-scrollbar { display: none; }
+body.kymeet-app .qs-rail--pair .qs-track > .qs-card {
+  flex: 0 0 calc((100vw - 44px) / 2) !important;
+  max-width: 200px !important;
+  width: calc((100vw - 44px) / 2) !important;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  body.kymeet-app .qs-rail--pair .qs-track > .qs-card {
+    flex-basis: 200px !important;
+    max-width: 200px !important;
+    width: 200px !important;
+  }
+}
+
+
+/* Featured picks — centered Qissa coverflow */
+body.kymeet-app .qs-sec--featured{
+  background: linear-gradient(180deg,#f7f5f1 0%,#fff 70%) !important;
+  padding: 26px 0 20px !important;
+}
+body.kymeet-app .qs-feat-head{
+  text-align:center;
+  padding: 0 20px 14px;
+  max-width: var(--qs-max);
+  margin: 0 auto;
+}
+body.kymeet-app .qs-feat-head__pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid rgba(201,163,90,.45);
+  color:#C9A35A;
+  font-size:12px;
+  font-weight:700;
+  background:#fff;
+  margin-bottom:10px;
+}
+body.kymeet-app .qs-feat-head__title{
+  margin:0;
+  font-size:clamp(24px,6vw,32px);
+  font-weight:800;
+  color:#111;
+  line-height:1.2;
+}
+body.kymeet-app .qs-feat-head__sub{
+  margin:8px auto 0;
+  max-width:28em;
+  color:#8b8f97;
+  font-size:13px;
+  line-height:1.55;
+}
+body.kymeet-app .qs-feat{
+  max-width:100%;
+}
+body.kymeet-app .qs-feat__track{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline: calc((100vw - min(78vw, 300px)) / 2);
+  padding: 8px calc((100vw - min(78vw, 300px)) / 2) 6px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+body.kymeet-app .qs-feat__track::-webkit-scrollbar{display:none}
+body.kymeet-app .qs-feat-card{
+  flex:0 0 min(78vw, 300px);
+  scroll-snap-align:center;
+  perspective:1000px;
+  border:0;
+  background:transparent;
+}
+body.kymeet-app .qs-feat-card__flip{
+  position:relative;
+  width:100%;
+  min-height:440px;
+  transform-style:preserve-3d;
+  transition:transform .55s ease;
+}
+body.kymeet-app .qs-feat-card.is-flipped .qs-feat-card__flip{
+  transform:rotateY(180deg);
+}
+body.kymeet-app .qs-feat-card__face{
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  background:#fff;
+  border:1px solid #efefef;
+  box-shadow:0 10px 28px rgba(0,0,0,.08);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  padding:14px 14px 16px;
+  display:flex;
+  flex-direction:column;
+}
+body.kymeet-app .qs-feat-card__face--back{
+  transform:rotateY(180deg);
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:28px 20px;
+}
+body.kymeet-app .qs-feat-card__wish{
+  position:absolute;
+  top:12px;
+  inset-inline-start:12px;
+  z-index:3;
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid #e8e8e8;background:#fff;color:#64748b;
+  display:grid;place-items:center;
+}
+body.kymeet-app .qs-feat-card__badges{
+  position:absolute;
+  top:12px;
+  inset-inline-end:12px;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+}
+body.kymeet-app .qs-feat-card__sale{
+  background:#e11d2e;color:#fff;
+  font-size:12px;font-weight:800;
+  padding:4px 9px;border-radius:999px;
+}
+body.kymeet-app .qs-feat-card__new{
+  background:#111;color:#fff;
+  font-size:11px;font-weight:700;
+  padding:4px 9px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:4px;
+}
+body.kymeet-app .qs-feat-card__new i{color:#C9A35A;font-size:10px}
+body.kymeet-app .qs-feat-card__media{
+  display:flex;align-items:center;justify-content:center;
+  height:210px;margin-top:18px;text-decoration:none;
+}
+body.kymeet-app .qs-feat-card__img{
+  max-height:100%;max-width:86%;width:auto;object-fit:contain;
+}
+body.kymeet-app .qs-feat-card__info{
+  margin-top:auto;
+  text-align:start;
+  padding:4px 2px 10px;
+}
+body.kymeet-app .qs-feat-card__brand{
+  display:block;
+  color:#C9A35A;
+  font-size:12.5px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+body.kymeet-app .qs-feat-card__name{text-decoration:none;color:#111}
+body.kymeet-app .qs-feat-card__name h3{
+  margin:0;font-size:18px;font-weight:800;line-height:1.25;
+}
+body.kymeet-app .qs-feat-card__price{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px;
+}
+body.kymeet-app .qs-feat-card__price b{
+  font-size:20px;font-weight:800;color:#111;
+}
+body.kymeet-app .qs-feat-card__price b small{font-size:13px;font-weight:700}
+body.kymeet-app .qs-feat-card__price s{
+  color:#9ca3af;font-size:13px;
+}
+body.kymeet-app .qs-feat-card__cta{
+  display:flex;align-items:center;gap:10px;
+}
+body.kymeet-app .qs-feat-card__notes{
+  flex:none;width:44px;height:44px;border-radius:12px;
+  border:1.5px solid #C9A35A;background:#fff;color:#C9A35A;
+  display:grid;place-items:center;font-size:16px;
+}
+body.kymeet-app .qs-feat-card__bag{
+  flex:1;height:44px;border:0;border-radius:12px;
+  background:#C9A35A;color:#fff;font-weight:800;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;cursor:pointer;
+}
+body.kymeet-app .qs-feat-card__bag:hover{background:#b8924c;color:#fff}
+body.kymeet-app .qs-feat-card__close{
+  position:absolute;top:12px;inset-inline-end:12px;
+  width:34px;height:34px;border-radius:50%;border:1px solid #eee;background:#fff;
+}
+body.kymeet-app .qs-feat-card__pyramid h3{margin:8px 0;font-size:20px}
+body.kymeet-app .qs-feat-card__pyramid p{color:#6b7280;font-size:13px;line-height:1.6;margin:0 0 14px}
+body.kymeet-app .qs-feat-card__more{
+  display:inline-flex;padding:10px 16px;border-radius:999px;
+  background:#C9A35A;color:#fff;text-decoration:none;font-weight:700;font-size:13px;
+}
+body.kymeet-app .qs-feat__dots{
+  display:flex;justify-content:center;align-items:center;gap:7px;
+  padding:14px 16px 4px;
+}
+body.kymeet-app .qs-feat__dot{
+  width:7px;height:7px;border-radius:999px;border:0;
+  background:#d5d5d5;padding:0;cursor:pointer;transition:width .25s ease, background .25s ease;
+}
+body.kymeet-app .qs-feat__dot.is-on{
+  width:22px;background:#C9A35A;
+}
+@media (min-width:768px){
+  body.kymeet-app .qs-feat__track{
+    scroll-padding-inline: calc((100% - 320px) / 2);
+    padding-inline: calc((100% - 320px) / 2);
+  }
+  body.kymeet-app .qs-feat-card{flex-basis:320px}
+}
+
+
+/* Qissa sections: notes / blog / reviews / footer v2 */
+body.kymeet-app .qs-hscroll{
+  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  padding:4px 16px 18px;scrollbar-width:none;overscroll-behavior-x:contain;
+}
+body.kymeet-app .qs-hscroll::-webkit-scrollbar{display:none}
+body.kymeet-app .qs-hscroll > *{scroll-snap-align:start;flex:0 0 auto}
+
+/* Notes */
+body.kymeet-app .qs-notes{padding:28px 0 8px;background:linear-gradient(180deg,#fff 0%,#faf9f7 100%)}
+body.kymeet-app .qs-notes__intro{max-width:var(--qs-max);margin:0 auto;padding:0 16px 16px;text-align:center}
+body.kymeet-app .qs-notes__eyebrow{display:inline-block;color:var(--qs-gold);font-size:13px;font-weight:700;margin-bottom:8px}
+body.kymeet-app .qs-notes__title{margin:0 0 10px;font-size:clamp(22px,5vw,30px);font-weight:900;color:var(--qs-text);line-height:1.25}
+body.kymeet-app .qs-notes__title:after{content:"";display:block;width:54px;height:3px;border-radius:999px;background:var(--qs-gold);margin:10px auto 0}
+body.kymeet-app .qs-notes__desc{margin:12px auto 0;max-width:34em;color:var(--qs-muted);font-size:14px;line-height:1.6}
+body.kymeet-app .qs-notes__quiz{
+  display:block;position:relative;overflow:hidden;margin:8px 16px 18px;padding:22px 20px 24px;
+  border-radius:22px;text-decoration:none;color:#fff;
+  background:linear-gradient(145deg,#1c1a22 0%,#2a2433 55%,#17141c 100%);
+  box-shadow:0 18px 40px rgba(20,16,28,.28);
+}
+body.kymeet-app .qs-notes__quiz-tag{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:rgba(201,163,90,.18);color:#E8D5A8;font-size:12px;font-weight:700;margin-bottom:14px;
+}
+body.kymeet-app .qs-notes__quiz-title{display:block;font-size:clamp(22px,5.5vw,28px);font-weight:900;margin:0 0 8px;color:#fff}
+body.kymeet-app .qs-notes__quiz-text{display:block;color:rgba(255,255,255,.78);font-size:13px;line-height:1.65;max-width:28em;margin-bottom:16px}
+body.kymeet-app .qs-notes__quiz-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;
+  border-radius:14px;background:var(--qs-gold);color:#fff;font-weight:800;font-size:14px;
+}
+body.kymeet-app .qs-notes__quiz-dots{position:absolute;inset-inline-start:18px;bottom:18px;display:flex}
+body.kymeet-app .qs-notes__quiz-dots img{
+  width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #2a2433;margin-inline-end:-12px;
+}
+@media(max-width:720px){
+  body.kymeet-app .qs-notes__quiz{padding-bottom:78px}
+  body.kymeet-app .qs-notes__quiz-dots{inset-inline-start:auto;inset-inline-end:18px}
+}
+body.kymeet-app .qs-note-card{
+  width:min(46vw,168px);background:#f4f1ea;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;
+  box-shadow:0 8px 22px rgba(0,0,0,.05);
+}
+body.kymeet-app .qs-note-card__media{display:block;aspect-ratio:1.15/1;overflow:hidden}
+body.kymeet-app .qs-note-card__media img{width:100%;height:100%;object-fit:cover;display:block}
+body.kymeet-app .qs-note-card__body{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px 14px;text-align:center}
+body.kymeet-app .qs-note-card__body b{font-size:15px;font-weight:800;color:var(--qs-text)}
+body.kymeet-app .qs-note-card__body small{color:var(--qs-muted);font-size:12px}
+
+/* Blog */
+body.kymeet-app .qs-blog{padding:18px 0 10px;background:#f9f9f7}
+body.kymeet-app .qs-blog__intro{max-width:var(--qs-max);margin:0 auto;padding:0 16px 14px;text-align:center}
+body.kymeet-app .qs-blog__eyebrow{display:inline-flex;align-items:center;gap:6px;color:#b08d4b;font-size:13px;font-weight:700;margin-bottom:8px}
+body.kymeet-app .qs-blog__title{margin:0 0 10px;font-size:clamp(22px,5vw,30px);font-weight:900;color:var(--qs-text);line-height:1.3}
+body.kymeet-app .qs-blog__desc{margin:0 auto 14px;max-width:34em;color:var(--qs-muted);font-size:14px;line-height:1.6}
+body.kymeet-app .qs-blog__all{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;
+  border:1px solid #1f2937;background:#fbf8f3;color:#111;text-decoration:none;font-weight:700;font-size:13px;
+}
+body.kymeet-app .qs-blog-card{
+  width:min(82vw,320px);background:#fff;border-radius:22px;overflow:hidden;
+  box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+body.kymeet-app .qs-blog-card__media{display:block;position:relative;aspect-ratio:16/10;overflow:hidden}
+body.kymeet-app .qs-blog-card__media img{width:100%;height:100%;object-fit:cover;display:block}
+body.kymeet-app .qs-blog-card__badge{
+  position:absolute;top:12px;inset-inline-end:12px;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:#111;font-size:12px;font-weight:700;
+}
+body.kymeet-app .qs-blog-card__badge i{color:var(--qs-gold)}
+body.kymeet-app .qs-blog-card__body{padding:14px 16px 16px}
+body.kymeet-app .qs-blog-card__body h3{margin:0 0 8px;font-size:17px;font-weight:800;line-height:1.35}
+body.kymeet-app .qs-blog-card__body h3 a{color:var(--qs-text);text-decoration:none}
+body.kymeet-app .qs-blog-card__body p{margin:0 0 12px;color:var(--qs-muted);font-size:13px;line-height:1.6}
+body.kymeet-app .qs-blog-card__meta{display:flex;gap:14px;color:#8b919a;font-size:12px}
+body.kymeet-app .qs-blog-card__meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* Reviews */
+body.kymeet-app .qs-reviews{padding:22px 0 8px;background:#fff}
+body.kymeet-app .qs-reviews__intro{max-width:var(--qs-max);margin:0 auto;padding:0 16px 12px;text-align:center}
+body.kymeet-app .qs-reviews__eyebrow{display:inline-block;color:var(--qs-gold);font-size:13px;font-weight:700;margin-bottom:8px}
+body.kymeet-app .qs-reviews__title{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;color:#152238;line-height:1.3}
+body.kymeet-app .qs-reviews__summary{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;
+  max-width:420px;margin:14px auto 16px;padding:14px 18px;border:1px solid #e5e7eb;border-radius:16px;background:#fff;
+}
+body.kymeet-app .qs-reviews__stars{display:inline-flex;gap:3px;color:var(--qs-gold)}
+body.kymeet-app .qs-reviews__summary b{font-size:28px;font-weight:900;color:#152238;line-height:1}
+body.kymeet-app .qs-reviews__summary span{width:100%;text-align:center;color:var(--qs-muted);font-size:13px}
+body.kymeet-app .qs-rev-card{
+  width:min(86vw,340px);background:#fff;border-radius:20px;padding:16px;box-shadow:0 14px 30px rgba(0,0,0,.08);
+  display:flex;flex-direction:column;gap:12px;
+}
+body.kymeet-app .qs-rev-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+body.kymeet-app .qs-rev-card__top time{color:#9aa3af;font-size:12px}
+body.kymeet-app .qs-rev-card__rate{display:inline-flex;align-items:center;gap:3px;color:var(--qs-gold)}
+body.kymeet-app .qs-rev-card__rate .fa-quote-right{margin-inline-start:6px}
+body.kymeet-app .qs-rev-card__text{margin:0;color:#243247;font-size:14px;line-height:1.7;text-align:start}
+body.kymeet-app .qs-rev-card__who{display:flex;align-items:center;gap:10px}
+body.kymeet-app .qs-rev-card__avatar{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--qs-gold);color:#fff;font-weight:800;font-size:13px;flex:none;
+}
+body.kymeet-app .qs-rev-card__who b{display:block;font-size:14px;color:#152238}
+body.kymeet-app .qs-rev-card__who small{color:#7b8798;font-size:12px}
+body.kymeet-app .qs-rev-card__prod{
+  display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#f3f4f6;text-decoration:none;color:inherit;
+}
+body.kymeet-app .qs-rev-card__prod img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:#fff}
+body.kymeet-app .qs-rev-card__prod-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+body.kymeet-app .qs-rev-card__prod-info em{font-style:normal;color:var(--qs-gold);font-size:12px;font-weight:700}
+body.kymeet-app .qs-rev-card__prod-info b{font-size:13px;color:#152238;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.kymeet-app .qs-rev-card__price{display:flex;align-items:center;gap:8px;font-size:13px}
+body.kymeet-app .qs-rev-card__price strong{color:#111}
+body.kymeet-app .qs-rev-card__price s{color:#9aa3af}
+body.kymeet-app .qs-rev-card__go{
+  width:34px;height:34px;border-radius:50%;background:#1f2937;color:#fff;display:grid;place-items:center;flex:none;
+}
+
+/* Footer Qissa gold — ends at copyright (no tall empty pad) */
+body.kymeet-app footer.qs-foot.qs-foot--qissa{
+  background:linear-gradient(180deg,#c9a35a 0%,#b08d4b 100%)!important;
+  color:#fff;margin-top:8px;padding:28px 18px 14px;
+  text-align:center;position:relative;overflow:hidden;
+}
+body.kymeet-app .qs-foot--qissa .qs-foot__grid{display:none}
+body.kymeet-app .qs-foot__brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:18px}
+body.kymeet-app .qs-foot__logo{height:44px;width:auto;filter:brightness(0) invert(1);opacity:.95}
+body.kymeet-app .qs-foot__mark{margin:6px 0 0;font-size:clamp(34px,9vw,48px);font-weight:900;letter-spacing:.08em;color:#fff}
+body.kymeet-app .qs-foot__slogan{margin:0;color:rgba(255,255,255,.92);font-size:14px}
+body.kymeet-app .qs-foot__social{display:flex;justify-content:center;gap:12px;margin:8px 0 18px}
+body.kymeet-app .qs-foot__soc{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);
+  display:grid;place-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);
+}
+body.kymeet-app .qs-foot__contact h5{margin:0 0 12px;font-size:18px;font-weight:800;color:#fff}
+body.kymeet-app .qs-foot__contact-icons{display:flex;justify-content:center;gap:12px;margin-bottom:8px}
+body.kymeet-app .qs-foot__contact-icons a{
+  width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);
+  display:grid;place-items:center;color:#fff;text-decoration:none;
+}
+body.kymeet-app .qs-foot__phone{display:inline-block;color:#fff;text-decoration:none;font-size:20px;font-weight:800;margin-bottom:18px}
+body.kymeet-app .qs-foot__acc{display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto 18px}
+body.kymeet-app .qs-foot__details{
+  border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);overflow:hidden;
+}
+body.kymeet-app .qs-foot__details[open]{border-radius:22px;background:rgba(255,255,255,.16)}
+body.kymeet-app .qs-foot__details summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:12px 18px;font-weight:800;color:#fff;position:relative;
+}
+body.kymeet-app .qs-foot__details summary::-webkit-details-marker{display:none}
+body.kymeet-app .qs-foot__details summary i{position:absolute;inset-inline-start:18px;transition:transform .2s ease}
+body.kymeet-app .qs-foot__details[open] summary i{transform:rotate(180deg)}
+body.kymeet-app .qs-foot__details ul{list-style:none;margin:0;padding:4px 18px 16px}
+body.kymeet-app .qs-foot__details li{margin:0}
+body.kymeet-app .qs-foot__details a{
+  display:block;padding:10px 8px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;
+}
+body.kymeet-app .qs-foot__trust{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;
+  max-width:560px;margin:0 auto 12px;padding:12px 14px;border-radius:16px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);
+}
+body.kymeet-app .qs-foot__trust > span{color:#fff;font-weight:700;font-size:13px;padding-inline-end:12px;border-inline-end:1px solid rgba(255,255,255,.35)}
+body.kymeet-app .qs-foot__pay{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+body.kymeet-app .qs-foot__pay b{
+  display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 8px;border-radius:6px;
+  background:rgba(255,255,255,.92);color:#5b4630;font-size:10px;font-weight:800;letter-spacing:.02em;
+}
+body.kymeet-app .qs-foot__meta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:0 0 2px}
+body.kymeet-app .qs-foot__dev{
+  display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:700;
+}
+body.kymeet-app .qs-foot__copy{margin:0;padding:0;color:rgba(255,255,255,.92);font-size:13px;line-height:1.35}
+
+/* Floating pill appnav — icon-only Qissa */
+body.kymeet-app .appnav.kapp-tabbar.qs-appnav,
+body.kymeet-app .appnav.kapp-tabbar{
+  bottom:calc(env(safe-area-inset-bottom) + 12px)!important;left:14px!important;right:14px!important;width:auto!important;
+  max-width:440px;margin-inline:auto;height:64px!important;border-radius:999px!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  background:rgba(247,240,226,.88)!important;
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:0 14px 34px rgba(0,0,0,.16)!important;
+  display:flex!important;align-items:center;justify-content:space-around;padding:0 8px!important;z-index:90;
+}
+body.kymeet-app .appnav.qs-appnav .an-i{
+  position:relative;flex:1;display:flex;align-items:center;justify-content:center;
+  color:#6b7280!important;text-decoration:none;padding:8px 0;min-height:48px;
+}
+body.kymeet-app .appnav.qs-appnav .an-i span{display:none}
+body.kymeet-app .appnav.qs-appnav .an-i i{font-size:20px;line-height:1}
+body.kymeet-app .appnav.qs-appnav .an-i--home.on i,
+body.kymeet-app .appnav.qs-appnav .an-i--home i{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(201,163,90,.28);color:#8a6d35!important;
+}
+body.kymeet-app .appnav.qs-appnav .an-i--home.on i{
+  background:#c9a35a;color:#fff!important;box-shadow:0 6px 16px rgba(201,163,90,.35);
+}
+body.kymeet-app .appnav .qs-badge-count,
+body.kymeet-app .appnav .qs-badge-count--on{
+  position:absolute;top:4px;inset-inline-end:calc(50% - 18px);
+  min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:#e11d48;color:#fff;font-size:10px;font-weight:800;
+  display:grid;place-items:center;line-height:1;
+}
+body.kymeet-app .appnav .qs-badge-count[hidden]{display:none!important}
+
+/* Menu / notify sheets */
+body.kymeet-app .kapp-menu__nav{display:flex;flex-direction:column;padding:8px 12px 24px;gap:4px}
+body.kymeet-app .kapp-menu__nav a{
+  display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:14px;color:#111;text-decoration:none;font-weight:700;
+}
+body.kymeet-app .kapp-menu__nav a:hover{background:#f5f5f5}
+body.kymeet-app .kapp-menu__nav i{width:22px;color:var(--qs-gold);text-align:center}
+body.kymeet-app .kapp-notify__list{list-style:none;margin:0;padding:8px 16px 24px}
+body.kymeet-app .kapp-notify__list li{
+  display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #eee;color:#243247;font-size:14px;line-height:1.5;
+}
+body.kymeet-app .kapp-notify__list i{color:var(--qs-gold);margin-top:3px}
+
+@media(min-width:1024px){
+  body.kymeet-app .appnav.kapp-tabbar{display:none!important}
+  body.kymeet-app footer.qs-foot.qs-foot--qissa{padding-bottom:18px}
+  body.kymeet-app .qs-note-card{width:180px}
+  body.kymeet-app .qs-blog-card{width:340px}
+  body.kymeet-app .qs-rev-card{width:360px}
+}
+
+body.kymeet-app .qs-foot__soc i,
+body.kymeet-app .qs-foot__contact-icons a i{font-size:18px;line-height:1;color:#fff!important}
+body.kymeet-app .qs-foot__addr{margin:6px 0 0;color:rgba(255,255,255,.9);font-size:13px;line-height:1.5}
+body.kymeet-app .qs-foot__logo{filter:none;height:52px;opacity:1}
+
+body.kymeet-app .qs-foot__pay{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+body.kymeet-app .qs-foot__pay-logo{
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:4px 8px;border-radius:8px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+}
+body.kymeet-app .qs-foot__pay-logo img{display:block;height:28px;width:auto;max-width:92px;object-fit:contain}
+body.kymeet-app a.qs-foot__dev{
+  display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.3);color:#fff!important;font-size:12px;font-weight:700;text-decoration:none;
+}
+body.kymeet-app a.qs-foot__dev:hover{background:rgba(255,255,255,.24)}
+/* Gender cards already include titles in art — keep overlay light */
+body.kymeet-app .qs-gender__card--her .qs-gender__txt,
+body.kymeet-app .qs-gender__card--him .qs-gender__txt{text-shadow:0 2px 12px rgba(0,0,0,.45)}
+body.kymeet-app .qs-cat__ring img{object-fit:cover;background:#111}
+
+body.kymeet-app .qs-gender__card{position:relative;overflow:hidden;border-radius:18px}
+body.kymeet-app .qs-gender__card img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+body.kymeet-app .qs-cat__ring{background:#111}
+body.kymeet-app .qs-cat__ring img{width:100%;height:100%;object-fit:cover}
+
+/* Gender artwork is 16:9 — stack on narrow phones for readable titles */
+@media(max-width:420px){
+  body.kymeet-app .qs-gender{grid-template-columns:1fr;gap:10px}
+}
+
+/* ═══ Brand / category landings (vperfumes + Qissa) ═══ */
+body.kymeet-app .kapp-land{margin:0;padding:0;background:var(--qs-cream,#F7F7FA)}
+body.kymeet-app .kapp-land__stage{position:relative;min-height:200px;aspect-ratio:16/9;max-height:280px;overflow:hidden;background:linear-gradient(160deg,#f3ead8 0%,#e8d5b0 45%,#d4bd8a 100%);display:flex;align-items:flex-end;justify-content:center}
+body.kymeet-app .kapp-land__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(1.05)}
+body.kymeet-app .kapp-land__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(176,141,75,.12) 0%,rgba(60,45,20,.45) 100%);pointer-events:none}
+body.kymeet-app .kapp-land__overlay-title{position:relative;z-index:2;margin:0 16px 18px;color:#fff;font-size:clamp(26px,7vw,40px);font-weight:900;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.45);align-self:flex-end;width:100%;text-align:start}
+body.kymeet-app .kapp-land__badge{position:relative;z-index:2;margin-bottom:-28px;width:88px;height:88px;border-radius:999px;background:#fff;border:3px solid var(--qs-gold,#C9A35A);box-shadow:0 10px 28px rgba(176,141,75,.28);display:flex;align-items:center;justify-content:center;overflow:hidden}
+body.kymeet-app .kapp-land__badge img{width:72%;height:72%;object-fit:contain}
+/* Tall gold brand title bar removed — name lives in meta below the badge */
+body.kymeet-app .kapp-land__bar{display:none!important}
+body.kymeet-app .kapp-land-meta{background:#fff;padding:14px 0 8px;border-bottom:1px solid var(--qs-border)}
+body.kymeet-app .kapp-land-meta--brand{padding-top:36px;text-align:center}
+body.kymeet-app .kapp-land-meta .wrap{max-width:var(--qs-max);margin:0 auto;padding:0 16px}
+body.kymeet-app .kapp-land-meta__title{margin:0 0 6px;font-size:22px;font-weight:800;color:var(--qs-text,#111)}
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__title{
+  display:inline-block;margin:0 0 8px;padding:6px 16px;border-radius:999px;
+  background:var(--qs-gold,#C9A35A);color:#fff!important;font-size:15px;font-weight:800;letter-spacing:.04em
+}
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__crumb,
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__count,
+body.kymeet-app .kapp-land-meta--brand .kapp-land-meta__desc{justify-content:center;text-align:center;margin-inline:auto}
+body.kymeet-app .kapp-land-meta__crumb{margin:0;font-size:12px;color:var(--qs-muted);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+body.kymeet-app .kapp-land-meta__crumb a{color:var(--qs-muted);text-decoration:none}
+body.kymeet-app .kapp-land-meta__crumb a:hover{color:var(--qs-gold)}
+body.kymeet-app .kapp-land-meta__count{margin:8px 0 0;font-size:13px;color:#9ca3af}
+body.kymeet-app .kapp-land-meta__desc{margin:8px 0 0;font-size:14px;line-height:1.65;color:#4b5563;max-width:42rem}
+
+/* Shop directory (replaces generic “المتجر” framing) */
+body.kymeet-app .kapp-dir{padding:18px 0 8px;background:linear-gradient(180deg,#fafafa 0%,#fff 48%)}
+body.kymeet-app .kapp-dir .wrap{max-width:var(--qs-max);margin:0 auto;padding:0 16px}
+body.kymeet-app .kapp-dir__head{text-align:center;margin-bottom:16px}
+body.kymeet-app .kapp-dir__title{margin:0 0 6px;font-size:22px;font-weight:900}
+body.kymeet-app .kapp-dir__sub{margin:0 auto;max-width:28rem;color:var(--qs-muted);font-size:13px;line-height:1.55}
+body.kymeet-app .kapp-dir__h{margin:18px 0 10px;font-size:16px;font-weight:800}
+body.kymeet-app .kapp-dir__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.kymeet-app .kapp-dir__card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border:1px solid var(--qs-border);border-radius:16px;background:#fff;text-decoration:none;color:var(--qs-text);box-shadow:0 2px 10px rgba(0,0,0,.03);transition:transform .2s ease,box-shadow .2s ease}
+body.kymeet-app .kapp-dir__card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.08)}
+body.kymeet-app .kapp-dir__logo{width:64px;height:64px;border-radius:999px;background:#f6f6f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body.kymeet-app .kapp-dir__logo img{width:70%;height:70%;object-fit:contain}
+body.kymeet-app .kapp-dir__name{font-size:12px;font-weight:700;text-align:center;line-height:1.3}
+body.kymeet-app .kapp-dir__n{font-size:11px;color:#9ca3af}
+body.kymeet-app .kapp-dir__card--cat{padding:0;overflow:hidden}
+body.kymeet-app .kapp-dir__thumb{display:block;width:100%;aspect-ratio:16/10;background:linear-gradient(160deg,#f3ead8,#e2d1b0)}
+body.kymeet-app .kapp-dir__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+body.kymeet-app .kapp-dir__card--cat .kapp-dir__name{padding:8px 8px 12px}
+
+/* Floating filter / sort pill — gold to match announce / brand chrome */
+body.kymeet-app .kapp-float-bar{
+  position:fixed;z-index:55;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);display:flex;align-items:center;gap:0;min-height:44px;padding:0 4px;
+  background:var(--qs-gold,#C9A35A);color:#fff;border-radius:999px;
+  box-shadow:0 12px 28px rgba(176,141,75,.35),inset 0 1px 0 rgba(255,255,255,.22);max-width:calc(100vw - 24px)
+}
+body.kymeet-app .kapp-float-bar__btn{
+  appearance:none;border:0;background:transparent;color:#fff;display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap
+}
+body.kymeet-app .kapp-float-bar__btn i{font-size:13px;opacity:.95}
+body.kymeet-app .kapp-float-bar__sep{width:1px;height:18px;background:rgba(255,255,255,.4)}
+body.kymeet-app.kymeet-land .kx-filters,
+body.kymeet-app.kymeet-shop .kx-filters,
+body.kymeet-app .kapp-land ~ .kapp-shop-body .kx-filters,
+body.kymeet-app .kx-wc > form.kx-filters{display:none!important}
+body.kymeet-app.kymeet-land .kx-filters.is-open,
+body.kymeet-app.kymeet-shop .kx-filters.is-open,
+body.kymeet-app .kx-wc > form.kx-filters.is-open{
+  display:flex!important;flex-wrap:wrap;gap:8px;padding:12px;margin:0 0 12px;border:1px solid var(--qs-border);
+  border-radius:14px;background:#fafafa
+}
+body.kymeet-app.kymeet-land form.woocommerce-ordering,
+body.kymeet-app.kymeet-shop form.woocommerce-ordering{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body.kymeet-app.kymeet-land form.woocommerce-ordering.is-open,
+body.kymeet-app.kymeet-shop form.woocommerce-ordering.is-open{
+  position:static;width:auto;height:auto;overflow:visible;clip:auto;
+  outline:2px solid var(--qs-gold);outline-offset:4px;border-radius:8px;margin-bottom:12px
+}
+body.kymeet-app.kymeet-land .kapp-shop-body,
+body.kymeet-app.kymeet-shop .kapp-shop-body{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+body.kymeet-app .kapp-dir{padding-top:20px}
+body.kymeet-app .kapp-dir__head{position:relative;z-index:1;background:transparent}
+
+@media(min-width:720px){
+  body.kymeet-app .kapp-land__stage{max-height:340px}
+  body.kymeet-app .kapp-dir__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  body.kymeet-app .kapp-float-bar{bottom:28px}
 }
