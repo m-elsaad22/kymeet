@@ -250,6 +250,24 @@ function disable_all_scripts() {
 }
 add_action('wp_enqueue_scripts', 'disable_all_scripts', 999999);
 
+/**
+ * Storefront: drop Woo gallery / attribution extras off product pages (late + print).
+ */
+function kymeet_dequeue_storefront_extras() {
+	if ( is_admin() || ! function_exists( 'kymeet_store_active' ) || ! kymeet_store_active() ) {
+		return;
+	}
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		return;
+	}
+	foreach ( array( 'flexslider', 'sourcebuster-js', 'wc-order-attribution', 'jquery-blockui' ) as $handle ) {
+		wp_dequeue_script( $handle );
+		wp_deregister_script( $handle );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'kymeet_dequeue_storefront_extras', 1000000 );
+add_action( 'wp_print_scripts', 'kymeet_dequeue_storefront_extras', 5 );
+
 # Rank Math على الواجهة: الإخراج معطّل عبر kayan-seo/compatibility.php (تخزين فقط).
 # نحمي أصول Rank Math في الأدمن فقط — disable_all_scripts لا يعمل أصلاً في is_admin().
 # لا نُعيد فرض enqueue لأصول Rank Math على الفرونت (غير مطلوبة بعد تعطيل الواجهة).
