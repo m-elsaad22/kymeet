@@ -186,7 +186,11 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 	echo '</head>';
 	$kayan_lang_class = ( function_exists( 'kayan_i18n_is_english' ) && kayan_i18n_is_english() ) ? ' kayan-lang-en' : ' kayan-lang-ar';
 	$kymeet_app_class = $kymeet_mode ? ' kymeet-app' : '';
-	echo '<body mode="light" class="before-start '.$bodyClass.$kayan_lang_class.$kymeet_app_class.'">';
+	$kymeet_shop_class = '';
+	if ( $kymeet_mode && function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		$kymeet_shop_class = ' kymeet-shop kymeet-land';
+	}
+	echo '<body mode="light" class="before-start '.$bodyClass.$kayan_lang_class.$kymeet_app_class.$kymeet_shop_class.'">';
 	do_action('yc_hook_body_start');
 }
 

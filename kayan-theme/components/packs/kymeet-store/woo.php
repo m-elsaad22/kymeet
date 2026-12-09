@@ -402,27 +402,18 @@ function kymeet_wc_render_archive() {
 	$term = get_queried_object();
 	$is_term_landing = ( $term instanceof WP_Term )
 		&& in_array( $term->taxonomy, array( 'product_brand', 'product_cat' ), true );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$chip = isset( $_GET['kymeet_chip'] ) ? sanitize_key( wp_unslash( $_GET['kymeet_chip'] ) ) : '';
+	$shop_hub = function_exists( 'is_shop' ) && is_shop() && ! is_search() && ( '' === $chip || 'all' === $chip )
+		&& empty( $_GET['kx_offers'] ) && empty( $_GET['s'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 	if ( $is_term_landing && function_exists( 'kymeet_render_term_landing_hero' ) ) {
 		kymeet_render_term_landing_hero( $term );
-	} elseif ( function_exists( 'is_shop' ) && is_shop() && ! is_search() ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$chip = isset( $_GET['kymeet_chip'] ) ? sanitize_key( wp_unslash( $_GET['kymeet_chip'] ) ) : '';
-		if ( '' === $chip || 'all' === $chip ) {
-			if ( function_exists( 'kymeet_render_shop_directory' ) ) {
-				kymeet_render_shop_directory();
-			}
-		} else {
-			$title = function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : ( $en ? 'All products' : 'جميع المنتجات' );
-			// phpcs:ignore WordPress.Security.NonceVerification
-			if ( isset( $_GET['kx_offers'] ) ) {
-				$title = $en ? 'Offers' : 'العروض';
-			}
-			echo '<section class="kapp-shop-head"><div class="wrap">';
-			echo '<h1 class="kapp-shop-head__title">' . esc_html( $title ) . '</h1>';
-			echo '<p class="kapp-shop-head__crumb"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( $en ? 'Home' : 'الرئيسية' ) . '</a><span aria-hidden="true"> / </span><span>' . esc_html( $title ) . '</span></p>';
-			echo '</div></section>';
+	} elseif ( $shop_hub ) {
+		if ( function_exists( 'kymeet_render_shop_directory' ) ) {
+			kymeet_render_shop_directory();
 		}
+		return;
 	} else {
 		$title = function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification
@@ -439,9 +430,21 @@ function kymeet_wc_render_archive() {
 	echo kymeet_wc_filter_bar(); // phpcs:ignore
 	woocommerce_content();
 	echo '</div></div></section>';
-	if ( function_exists( 'kymeet_render_float_filter_bar' ) && ( $is_term_landing || ( function_exists( 'is_shop' ) && is_shop() ) ) ) {
+	if ( function_exists( 'kymeet_render_float_filter_bar' ) && ( $is_term_landing || ( function_exists( 'is_shop' ) && is_shop() && ! $shop_hub ) ) ) {
 		kymeet_render_float_filter_bar();
 	}
+}
+
+add_filter( 'body_class', 'kymeet_wc_archive_body_class' );
+function kymeet_wc_archive_body_class( $classes ) {
+	if ( ! is_array( $classes ) ) {
+		$classes = array();
+	}
+	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		$classes[] = 'kymeet-shop';
+		$classes[] = 'kymeet-land';
+	}
+	return $classes;
 }
 
 # ═══ نوتات العطر (Top / Heart / Base) كتبويب في صفحة المنتج ═══

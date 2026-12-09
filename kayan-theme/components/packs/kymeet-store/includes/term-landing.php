@@ -194,28 +194,17 @@ function kymeet_term_hero_image( $term ) {
 	if ( ! $term instanceof WP_Term ) {
 		return '';
 	}
-	if ( function_exists( 'kymeet_home_term_thumb' ) ) {
-		$u = kymeet_home_term_thumb( $term );
-		if ( $u ) {
-			return $u;
+	// Categories: Woo thumbnail first.
+	if ( 'product_cat' === $term->taxonomy ) {
+		$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+		if ( $thumb_id ) {
+			$u = wp_get_attachment_image_url( $thumb_id, 'large' );
+			if ( $u ) {
+				return $u;
+			}
 		}
 	}
-	$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
-	if ( $thumb_id ) {
-		$u = wp_get_attachment_image_url( $thumb_id, 'large' );
-		if ( $u ) {
-			return $u;
-		}
-	}
-	$img = get_term_meta( $term->term_id, 'kymeet_brand_image', true );
-	if ( is_string( $img ) && $img ) {
-		return $img;
-	}
-	$map = kymeet_brand_logo_map();
-	if ( ! empty( $map[ $term->slug ] ) ) {
-		return $map[ $term->slug ];
-	}
-	// First product image in term.
+	// Brands/cats: prefer a real product photo as the full-bleed hero.
 	$posts = get_posts(
 		array(
 			'post_type'              => 'product',
@@ -239,6 +228,21 @@ function kymeet_term_hero_image( $term ) {
 		if ( $u ) {
 			return $u;
 		}
+	}
+	$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+	if ( $thumb_id ) {
+		$u = wp_get_attachment_image_url( $thumb_id, 'large' );
+		if ( $u ) {
+			return $u;
+		}
+	}
+	$img = get_term_meta( $term->term_id, 'kymeet_brand_image', true );
+	if ( is_string( $img ) && $img ) {
+		return $img;
+	}
+	$map = kymeet_brand_logo_map();
+	if ( ! empty( $map[ $term->slug ] ) ) {
+		return $map[ $term->slug ];
 	}
 	return '';
 }
@@ -266,6 +270,28 @@ function kymeet_term_short_description( $term ) {
 	);
 }
 
+function kymeet_term_badge_image( $term ) {
+	if ( ! $term instanceof WP_Term ) {
+		return '';
+	}
+	$map = kymeet_brand_logo_map();
+	if ( ! empty( $map[ $term->slug ] ) ) {
+		return $map[ $term->slug ];
+	}
+	$img = get_term_meta( $term->term_id, 'kymeet_brand_image', true );
+	if ( is_string( $img ) && trim( $img ) ) {
+		return trim( $img );
+	}
+	$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+	if ( $thumb_id ) {
+		$u = wp_get_attachment_image_url( $thumb_id, 'woocommerce_thumbnail' );
+		if ( $u ) {
+			return $u;
+		}
+	}
+	return '';
+}
+
 function kymeet_render_term_landing_hero( $term ) {
 	if ( ! $term instanceof WP_Term ) {
 		return;
@@ -277,39 +303,48 @@ function kymeet_render_term_landing_hero( $term ) {
 		: ( $en ? 'Categories' : 'التصنيفات' );
 	$parent_url = $is_brand
 		? home_url( '/shop-by-brand/' )
-		: ( function_exists( 'kymeet_app_shop_url' ) ? kymeet_app_shop_url() : home_url( '/shop/' ) );
-	$img   = kymeet_term_hero_image( $term );
+		: home_url( '/shop-by-brand/' );
+	$hero  = kymeet_term_hero_image( $term );
+	$badge = $is_brand ? kymeet_term_badge_image( $term ) : '';
+	if ( ! $badge ) {
+		$badge = $hero;
+	}
 	$count = isset( $term->count ) ? (int) $term->count : 0;
 	$desc  = kymeet_term_short_description( $term );
 	$mod   = $is_brand ? 'kapp-land--brand' : 'kapp-land--cat';
+	$label = $term->name;
+	// Woo default parent category is often named "All products".
+	if ( ! $is_brand && in_array( $term->slug, array( 'perfumes', 'uncategorized' ), true ) && ( 'جميع المنتجات' === $label || 'All products' === $label ) ) {
+		$label = $en ? 'Perfumes' : 'عطور';
+	}
 
-	echo '<section class="kapp-land ' . esc_attr( $mod ) . '" aria-label="' . esc_attr( $term->name ) . '">';
+	echo '<section class="kapp-land ' . esc_attr( $mod ) . '" aria-label="' . esc_attr( $label ) . '">';
 	echo '<div class="kapp-land__stage">';
-	if ( $img ) {
-		echo '<img class="kapp-land__bg skip-lazy" src="' . esc_url( $img ) . '" alt="" decoding="async" data-no-lazy="1">';
+	if ( $hero ) {
+		echo '<img class="kapp-land__bg skip-lazy" src="' . esc_url( $hero ) . '" alt="" decoding="async" data-no-lazy="1">';
 	}
 	echo '<span class="kapp-land__shade" aria-hidden="true"></span>';
-	if ( $is_brand && $img ) {
-		echo '<div class="kapp-land__badge"><img class="skip-lazy" src="' . esc_url( $img ) . '" alt="' . esc_attr( $term->name ) . '" decoding="async" data-no-lazy="1" width="120" height="120"></div>';
+	if ( $is_brand && $badge ) {
+		echo '<div class="kapp-land__badge"><img class="skip-lazy" src="' . esc_url( $badge ) . '" alt="' . esc_attr( $label ) . '" decoding="async" data-no-lazy="1" width="120" height="120"></div>';
 	} else {
-		echo '<h1 class="kapp-land__overlay-title">' . esc_html( $term->name ) . '</h1>';
+		echo '<h1 class="kapp-land__overlay-title">' . esc_html( $label ) . '</h1>';
 	}
 	echo '</div>';
 	if ( $is_brand ) {
-		echo '<div class="kapp-land__bar"><h1 class="kapp-land__bar-title">' . esc_html( $term->name ) . '</h1></div>';
+		echo '<div class="kapp-land__bar"><h1 class="kapp-land__bar-title">' . esc_html( $label ) . '</h1></div>';
 	}
 	echo '</section>';
 
 	echo '<section class="kapp-land-meta"><div class="wrap">';
 	if ( ! $is_brand ) {
-		echo '<h1 class="kapp-land-meta__title">' . esc_html( $term->name ) . '</h1>';
+		echo '<h1 class="kapp-land-meta__title">' . esc_html( $label ) . '</h1>';
 	}
 	echo '<p class="kapp-land-meta__crumb">';
 	echo '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( $en ? 'Home' : 'الرئيسية' ) . '</a>';
 	echo '<span aria-hidden="true"> › </span>';
 	echo '<a href="' . esc_url( $parent_url ) . '">' . esc_html( $parent_label ) . '</a>';
 	echo '<span aria-hidden="true"> › </span>';
-	echo '<span>' . esc_html( $term->name ) . '</span>';
+	echo '<span>' . esc_html( $label ) . '</span>';
 	echo '</p>';
 	if ( $count > 0 ) {
 		echo '<p class="kapp-land-meta__count">' . esc_html(
@@ -317,7 +352,7 @@ function kymeet_render_term_landing_hero( $term ) {
 				/* translators: 1: count 2: term name */
 				$en ? '%1$d items in %2$s' : '%1$d عناصر في %2$s',
 				$count,
-				$term->name
+				$label
 			)
 		) . '</p>';
 	}
@@ -378,27 +413,46 @@ function kymeet_render_shop_directory() {
 		$brands = get_terms(
 			array(
 				'taxonomy'   => 'product_brand',
-				'hide_empty' => true,
-				'number'     => 24,
+				'hide_empty' => false,
+				'number'     => 36,
 				'orderby'    => 'name',
 			)
 		);
 		if ( ! is_wp_error( $brands ) && $brands ) {
+			usort(
+				$brands,
+				static function ( $a, $b ) {
+					$ac = (int) $a->count;
+					$bc = (int) $b->count;
+					if ( $ac === $bc ) {
+						return strcasecmp( $a->name, $b->name );
+					}
+					return ( $ac < $bc ) ? 1 : -1;
+				}
+			);
 			echo '<h2 class="kapp-dir__h">' . esc_html( $en ? 'Brands' : 'البراندات' ) . '</h2>';
 			echo '<div class="kapp-dir__grid kapp-dir__grid--brands">';
+			$shown = 0;
 			foreach ( $brands as $b ) {
+				if ( $shown >= 18 ) {
+					break;
+				}
 				$link = get_term_link( $b );
 				if ( is_wp_error( $link ) ) {
 					continue;
 				}
-				$img = kymeet_term_hero_image( $b );
+				$img = kymeet_term_badge_image( $b );
+				if ( ! $img ) {
+					$img = kymeet_term_hero_image( $b );
+				}
 				echo '<a class="kapp-dir__card" href="' . esc_url( $link ) . '">';
 				if ( $img ) {
-					echo '<span class="kapp-dir__logo"><img src="' . esc_url( $img ) . '" alt="" loading="lazy" width="72" height="72"></span>';
+					echo '<span class="kapp-dir__logo"><img class="skip-lazy" src="' . esc_url( $img ) . '" alt="" loading="lazy" decoding="async" data-no-lazy="1" width="72" height="72"></span>';
 				}
 				echo '<span class="kapp-dir__name">' . esc_html( $b->name ) . '</span>';
 				echo '<small class="kapp-dir__n">' . esc_html( (string) (int) $b->count ) . '</small>';
 				echo '</a>';
+				$shown++;
 			}
 			echo '</div>';
 		}

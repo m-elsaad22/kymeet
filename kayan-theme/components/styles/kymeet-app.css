@@ -1132,8 +1132,17 @@ body.kymeet-app.kymeet-shop .kapp-shop-body {
   padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
 }
 
-body.kymeet-app.kymeet-shop .kx-filters {
-  display: none;
+body.kymeet-app.kymeet-shop .kx-filters,
+body.kymeet-app.kymeet-land .kx-filters,
+body.kymeet-app .kx-wc > form.kx-filters {
+  display: none !important;
+}
+body.kymeet-app.kymeet-shop .kx-filters.is-open,
+body.kymeet-app.kymeet-land .kx-filters.is-open,
+body.kymeet-app .kx-wc > form.kx-filters.is-open {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 body.kymeet-app .kapp-main {
