@@ -512,7 +512,11 @@ function kymeet_render_app_footer() {
 	echo '</div></div>';
 
 	echo '<div class="qs-foot__meta">';
-	echo '<a class="qs-foot__dev" href="https://wa.me/201556644443" target="_blank" rel="noopener noreferrer">' . esc_html( $en ? 'Programming & development M ElSaad' : 'برمجة وتطوير M ElSaad' ) . '</a>';
+	$dev_logo = get_template_directory_uri() . '/assets/branding/m-elsaad-dev.webp';
+	$dev_ver  = file_exists( get_template_directory() . '/assets/branding/m-elsaad-dev.webp' ) ? (string) filemtime( get_template_directory() . '/assets/branding/m-elsaad-dev.webp' ) : '1';
+	echo '<a class="qs-foot__dev" href="https://wa.me/201556644443" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $en ? 'Programming and Design M ElSaad' : 'برمجة وتصميم M ElSaad' ) . '">';
+	echo '<img class="skip-lazy" src="' . esc_url( $dev_logo . '?v=' . $dev_ver ) . '" alt="' . esc_attr( $en ? 'Programming & Design M ElSaad' : 'برمجة وتصميم M ElSaad' ) . '" width="240" height="80" decoding="async" data-no-lazy="1" data-skip-lazy="1">';
+	echo '</a>';
 	echo '<p class="qs-foot__copy">© ' . esc_html( gmdate( 'Y' ) ) . ' ' . esc_html( $alt ) . '. ' . esc_html( $en ? 'All rights reserved.' : 'جميع الحقوق محفوظة.' ) . '</p>';
 	echo '</div>';
 	echo '</footer>';

@@ -1694,8 +1694,7 @@ body.kymeet-app .qs-foot__pay b{
 }
 body.kymeet-app .qs-foot__meta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:0 0 2px}
 body.kymeet-app .qs-foot__dev{
-  display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:none;
 }
 body.kymeet-app .qs-foot__copy{margin:0;padding:0;color:rgba(255,255,255,.92);font-size:13px;line-height:1.35}
 
@@ -1766,10 +1765,13 @@ body.kymeet-app .qs-foot__pay-logo{
 }
 body.kymeet-app .qs-foot__pay-logo img{display:block;height:28px;width:auto;max-width:92px;object-fit:contain}
 body.kymeet-app a.qs-foot__dev{
-  display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.3);color:#fff!important;font-size:12px;font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0;border:0;background:none;text-decoration:none;line-height:0;
 }
-body.kymeet-app a.qs-foot__dev:hover{background:rgba(255,255,255,.24)}
+body.kymeet-app a.qs-foot__dev img{
+  display:block;width:min(240px,72vw);height:auto;
+}
+body.kymeet-app a.qs-foot__dev:hover{opacity:.88}
 /* Gender cards already include titles in art — keep overlay light */
 body.kymeet-app .qs-gender__card--her .qs-gender__txt,
 body.kymeet-app .qs-gender__card--him .qs-gender__txt{text-shadow:0 2px 12px rgba(0,0,0,.45)}
