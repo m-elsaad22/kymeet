@@ -1769,7 +1769,7 @@ body.kymeet-app a.qs-foot__dev{
   padding:0;border:0;background:none;text-decoration:none;line-height:0;
 }
 body.kymeet-app a.qs-foot__dev img{
-  display:block;width:min(240px,72vw);height:auto;
+  display:block;width:min(176px,56vw);height:auto;
 }
 body.kymeet-app a.qs-foot__dev:hover{opacity:.88}
 /* Gender cards already include titles in art — keep overlay light */
