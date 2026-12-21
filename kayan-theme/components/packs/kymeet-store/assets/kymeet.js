@@ -83,13 +83,27 @@ function renderWC(){
   $('cartBody').innerHTML=wcs.items.map(x=>`<div class="ci"><div class="ci-img">${x.img?`<img src="${esc(x.img)}" alt="">`:'<i class="fas fa-gem"></i>'}</div><div class="ci-info"><b><a href="${esc(x.url)}">${esc(x.name)}</a></b><small>${esc(x.brand)}</small><div class="price">${esc(x.line)}</div><div class="qty"><button onclick="qty('${esc(x.key)}',-1)" aria-label="إنقاص">−</button><span>${x.qty}</span><button onclick="qty('${esc(x.key)}',1)" aria-label="زيادة">+</button></div></div><button class="ci-rm" onclick="removeFromCart('${esc(x.key)}')" aria-label="حذف"><i class="fas fa-trash"></i></button></div>`).join('');
   $('cartTotal').textContent=wcs.subtotal;
 }
+function trackMetaAddToCart(p,pid){
+  try{
+    if(typeof kymeetMetaTrack!=='function') return;
+    const cur=(window.KYMEET_META&&KYMEET_META.currency)||'EGP';
+    const id=String(pid||(p&&(p.pid||p.id))||'');
+    kymeetMetaTrack('AddToCart',{
+      content_ids:id?[id]:[],
+      content_name:p&&p.name?p.name:'',
+      content_type:'product',
+      value:p&&p.price!=null?Number(p.price):0,
+      currency:cur
+    });
+  }catch(err){}
+}
 function addToCart(id,e,pid){
   if(e)e.stopPropagation();
   if(WC){const p=byId(id);const n=pid||(p&&p.pid)||0;if(!n)return;
-    wcCall('add',{pid:n,qty:1}).then(s=>{if(!s)return toast('تعذّر الإضافة','حاول مرة أخرى');if(s.redirect){location.href=s.redirect;return}if(s.msg)return toast('تعذّرت الإضافة',s.msg);toast('أُضيف إلى السلة',p?`${p.name} — ${p.brand}`:'');openCart()});return}
+    wcCall('add',{pid:n,qty:1}).then(s=>{if(!s)return toast('تعذّر الإضافة','حاول مرة أخرى');if(s.redirect){location.href=s.redirect;return}if(s.msg)return toast('تعذّرت الإضافة',s.msg);trackMetaAddToCart(p,n);toast('أُضيف إلى السلة',p?`${p.name} — ${p.brand}`:'');openCart()});return}
   const p=byId(id);if(!p)return;
   const it=cart.find(x=>x.id===id);it?it.qty++:cart.push({id,qty:1});
-  updateCart();toast('أُضيف إلى السلة',`${p.name} — ${p.brand}`);
+  updateCart();trackMetaAddToCart(p,p.pid||id);toast('أُضيف إلى السلة',`${p.name} — ${p.brand}`);
 }
 function qty(id,d){if(WC){const it=wcs.items.find(x=>x.key===id);if(it)wcCall('set',{key:id,qty:it.qty+d});return}const it=cart.find(x=>x.id===id);if(!it)return;it.qty+=d;if(it.qty<1)cart=cart.filter(x=>x.id!==id);updateCart()}
 function removeFromCart(id){if(WC){wcCall('remove',{key:id});return}cart=cart.filter(x=>x.id!==id);updateCart()}
@@ -105,6 +119,27 @@ function openCart(){$('cartDrawer').classList.add('open');$('cartOverlay').class
 function closeCart(){$('cartDrawer').classList.remove('open');$('cartOverlay').classList.remove('open')}
 function checkout(e){
   e.preventDefault();
+  try{
+    if(typeof kymeetMetaTrack==='function'){
+      const cur=(window.KYMEET_META&&KYMEET_META.currency)||'EGP';
+      if(WC&&wcs.items&&wcs.items.length){
+        kymeetMetaTrack('InitiateCheckout',{
+          content_ids:wcs.items.map(x=>String(x.pid||x.id||'')).filter(Boolean),
+          num_items:wcs.count||wcs.items.length,
+          content_type:'product',
+          currency:cur
+        });
+      }else if(cart.length){
+        kymeetMetaTrack('InitiateCheckout',{
+          content_ids:cart.map(x=>String(x.id)),
+          num_items:cart.reduce((s,x)=>s+x.qty,0),
+          value:cartSum(),
+          content_type:'product',
+          currency:cur
+        });
+      }
+    }
+  }catch(err){}
   if(WC){if(!wcs.items.length){toast('السلة فارغة','أضف عطرًا أولًا');return}location.href=wcs.checkout;return}
   if(!cart.length){toast('السلة فارغة','أضف عطرًا أولًا');return}
   $('ot').textContent=money(cartSum())+' ج.م';$('om').textContent='';$('cod').showModal();

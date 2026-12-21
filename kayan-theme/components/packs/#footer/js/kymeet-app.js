@@ -241,6 +241,12 @@
           renderWish();
           openSheet('kymeet-wish');
         }
+        if (which === 'menu') {
+          openSheet('kapp-menu');
+        }
+        if (which === 'notify') {
+          openSheet('kapp-notify');
+        }
         return;
       }
       if (e.target.closest('[data-kapp-close]')) {

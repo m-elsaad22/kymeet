@@ -17,6 +17,9 @@ add_filter(
 	static function ( $classes ) {
 		if ( kymeet_app_ui_active() ) {
 			$classes[] = 'kymeet-app';
+			if ( is_front_page() || is_home() ) {
+				$classes[] = 'kymeet-home';
+			}
 			if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
 				$classes[] = 'kymeet-shop';
 			}
@@ -55,6 +58,12 @@ add_action(
 			$theme_uri . '/assets/css/kymeet-v4.css',
 			array( 'kymeet-app' ),
 			kymeet_app_ui_asset_ver( 'assets/css/kymeet-v4.css' )
+		);
+		wp_enqueue_style(
+			'kymeet-qissa-fix',
+			$theme_uri . '/assets/css/kymeet-qissa-fix.css',
+			array( 'kymeet-v4' ),
+			kymeet_app_ui_asset_ver( 'assets/css/kymeet-qissa-fix.css' )
 		);
 		wp_enqueue_script(
 			'kymeet-app',

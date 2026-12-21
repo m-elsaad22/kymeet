@@ -7,10 +7,9 @@
     default : false ;
 */
 function IsSpeed() {
-    $IsSpeed = false;
-    $user_agent = $_SERVER['HTTP_USER_AGENT'];
-    if (strpos($_SERVER['HTTP_USER_AGENT'], 'Lighthouse') !== false || strpos($_SERVER['HTTP_USER_AGENT'], 'moto g') !== false) {
-        $IsSpeed =  true;
-    }
-    return $IsSpeed;
+	$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+	if ( $user_agent === '' ) {
+		return false;
+	}
+	return ( false !== strpos( $user_agent, 'Lighthouse' ) || false !== strpos( $user_agent, 'moto g' ) );
 }

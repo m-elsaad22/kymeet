@@ -42,17 +42,7 @@ function kymeet_app_content_lines( $key_ar, $key_en = '' ) {
 	return $out;
 }
 
-add_action( 'admin_menu', 'kymeet_app_content_menu' );
-function kymeet_app_content_menu() {
-	add_submenu_page(
-		'kymeet-hf',
-		'KYMEET — المحتوى',
-		'المحتوى (App)',
-		'manage_options',
-		'kymeet-app-content',
-		'kymeet_app_content_page'
-	);
-}
+# Submenu under KYMEET hub is registered in includes/admin-hub.php.
 
 add_action( 'customize_register', 'kymeet_app_customize_register' );
 function kymeet_app_customize_register( $wp_customize ) {
@@ -99,8 +89,10 @@ function kymeet_app_content_field_defs() {
 		'trust_en'          => array( 'label' => 'Trust bullets — English (one per line)' ),
 		'newsletter_ar'     => array( 'label' => 'مقدمة النشرة — عربي' ),
 		'newsletter_en'     => array( 'label' => 'Newsletter intro — English' ),
-		'footer_blurb_ar'   => array( 'label' => 'تعريف الفوتر — عربي' ),
-		'footer_blurb_en'   => array( 'label' => 'Footer blurb — English' ),
+		'footer_blurb_ar'   => array( 'label' => 'شعار/تعريف الفوتر — عربي (تحت اللوجو)' ),
+		'footer_blurb_en'   => array( 'label' => 'Footer slogan — English' ),
+		'brands_intro_ar'   => array( 'label' => 'مقدمة قسم تسوق حسب البراند — عربي' ),
+		'brands_intro_en'   => array( 'label' => 'Shop-by-brand intro — English' ),
 	);
 }
 

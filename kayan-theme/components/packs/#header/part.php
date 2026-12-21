@@ -17,7 +17,7 @@ if( !isset($_GET['ajax']) ) {
 		if ( $kymeet_mode ) {
 			echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
 			echo '<meta charset="utf-8">';
-			echo '<meta name="theme-color" content="#FFFFFF">';
+			echo '<meta name="theme-color" content="#C9A35A">';
 			$font_preload = get_template_directory_uri() . '/assets/fonts/ibm-plex-sans-arabic/400.woff2';
 			echo '<link rel="preload" href="' . esc_url( $font_preload ) . '" as="font" type="font/woff2" crossorigin>';
 		} else {
@@ -111,6 +111,10 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 				if ( is_readable( $v4_css ) ) {
 					echo '<link rel="stylesheet" data-style-ajax="kymeet-v4" type="text/css" href="' . esc_url( $assets_uri . 'kymeet-v4.css?v=' . filemtime( $v4_css ) ) . '" />';
 				}
+				$qissa_fix = get_template_directory() . '/assets/css/kymeet-qissa-fix.css';
+				if ( is_readable( $qissa_fix ) ) {
+					echo '<link rel="stylesheet" data-style-ajax="kymeet-qissa-fix" type="text/css" href="' . esc_url( $assets_uri . 'kymeet-qissa-fix.css?v=' . filemtime( $qissa_fix ) ) . '" />';
+				}
 				$Styles = array();
 			}
 			if(isset($Styles)){
@@ -142,6 +146,10 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 					$v4_css = get_template_directory() . '/assets/css/kymeet-v4.css';
 					if ( is_readable( $v4_css ) ) {
 						echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'kymeet-v4.css?v=' . filemtime( $v4_css ) ) . '" />';
+					}
+					$qissa_fix = get_template_directory() . '/assets/css/kymeet-qissa-fix.css';
+					if ( is_readable( $qissa_fix ) ) {
+						echo '<link rel="stylesheet" href="' . esc_url( $assets_uri . 'kymeet-qissa-fix.css?v=' . filemtime( $qissa_fix ) ) . '" />';
 					}
 					echo '<style>';
 				} else {
@@ -178,7 +186,11 @@ if ( empty( $hide__theme_seo ) && class_exists( 'ThemeSeo' ) ) {
 	echo '</head>';
 	$kayan_lang_class = ( function_exists( 'kayan_i18n_is_english' ) && kayan_i18n_is_english() ) ? ' kayan-lang-en' : ' kayan-lang-ar';
 	$kymeet_app_class = $kymeet_mode ? ' kymeet-app' : '';
-	echo '<body mode="light" class="before-start '.$bodyClass.$kayan_lang_class.$kymeet_app_class.'">';
+	$kymeet_shop_class = '';
+	if ( $kymeet_mode && function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		$kymeet_shop_class = ' kymeet-shop kymeet-land';
+	}
+	echo '<body mode="light" class="before-start '.$bodyClass.$kayan_lang_class.$kymeet_app_class.$kymeet_shop_class.'">';
 	do_action('yc_hook_body_start');
 }
 

@@ -4,14 +4,11 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'admin_menu', 'kymeet_hf_menu' );
-function kymeet_hf_menu() {
-	add_menu_page( 'KYMEET — الهيدر والفوتر', 'KYMEET هيدر/فوتر', 'manage_options', 'kymeet-hf', 'kymeet_hf_page', 'dashicons-admin-appearance', 4 );
-}
+# Menu registration lives in includes/admin-hub.php (KYMEET hub).
 
 add_action( 'admin_enqueue_scripts', 'kymeet_hf_assets' );
 function kymeet_hf_assets( $hook ) {
-	if ( 'toplevel_page_kymeet-hf' === $hook ) {
+	if ( false !== strpos( (string) $hook, 'kymeet-hf' ) || false !== strpos( (string) $hook, 'kymeet-hub' ) ) {
 		wp_enqueue_media();
 	}
 }
